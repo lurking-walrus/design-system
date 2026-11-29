@@ -3,10 +3,10 @@
   "version": "0.8.1",
   "description": "Modern Neutral — a React + Tailwind CSS design system (components, tokens, Geist fonts).",
   "license": "MIT",
-  "homepage": "https://kornsour.github.io/design-system/",
+  "homepage": "https://lurking-walrus.github.io/design-system/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kornsour/design-system.git"
+    "url": "git+https://github.com/lurking-walrus/design-system.git"
   },
   "keywords": [
     "design-system",

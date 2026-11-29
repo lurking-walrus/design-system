@@ -28,7 +28,7 @@ const securityHeaders = [
  * server to apply them, and Next warns/no-ops headers() whenever it's set.
  *
  * GITHUB_PAGES_BASE_PATH is the "/<repo>" prefix a GitHub Pages *project* site
- * serves under (e.g. "/design-system" for kornsour.github.io/design-system);
+ * serves under (e.g. "/design-system" for lurking-walrus.github.io/design-system);
  * leave unset for a custom domain or a user/org root site.
  */
 const staticExport = process.env.STATIC_EXPORT === "1";

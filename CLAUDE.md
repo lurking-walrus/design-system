@@ -88,7 +88,7 @@ provenance attached via `--provenance`.
 - A merge whose publish failed partway can be retried with `workflow_dispatch` on
   Release; the npm check makes re-runs idempotent.
 - One-time setup already done: the npm Trusted Publisher is configured for this repo
-  + `release.yml` (org `kornsour`, repo `design-system`).
+  + `release.yml` (org `lurking-walrus`, repo `design-system`).
 
 ## Decisions & Docs
 
