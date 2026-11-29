@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-29
+
+### Added
+
+- New `walrus` feel: `@kornorg/design-system/themes/walrus.css`. Tusk-ivory
+  ground with deep sea-ink text in light, near-black ocean with ivory text in
+  dark, a deep teal primary (glacial teal in dark), and a 10px radius. Import
+  it in place of your current theme stylesheet to use it; no component or API
+  changes, and the existing six feels are untouched.
+
 ## [0.8.2] - 2026-11-29
 
 ### Security

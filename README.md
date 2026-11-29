@@ -5,7 +5,7 @@ package and kept in sync with [Claude Design](https://claude.ai/design) via
 `/design-sync`. Supports various themes.
 
 **[View the live showcase →](https://lurking-walrus.github.io/design-system/)** — every
-component, all six feels, light and dark, from one page. No install required.
+component, all seven feels, light and dark, from one page. No install required.
 
 ## Using it in an app
 
@@ -72,7 +72,7 @@ with one above. That's asserted in CI, not just assumed:
   (`.github/workflows/accessibility.yml`, `e2e/accessibility.spec.ts`) — ARIA
   roles/labels/state, Dialog focus trapping, keyboard operability, landmark
   structure.
-- **Every theme's color tokens are checked for WCAG contrast**: all 6 feels ×
+- **Every theme's color tokens are checked for WCAG contrast**: all 7 feels ×
   light/dark × 11 foreground/background pairs, computed directly from the
   `oklch()` token values (`scripts/check-contrast.mjs`) and asserted in
   `pnpm test` (`src/__tests__/theme-contrast.test.ts`) so a token change that
@@ -85,7 +85,7 @@ with one above. That's asserted in CI, not just assumed:
   rather than the relaxed 3:1 for large/bold text, and white text on the more
   saturated `primary`/`success`/`destructive` fills falls short of that by a
   few tenths in places. Fixing it means darkening this library's brand colors
-  across all 6 feels — a design call, not a code fix — so it's tracked
+  across all 7 feels — a design call, not a code fix — so it's tracked
   instead of silently passed or silently disabled; see
   [ADR-0014](./docs/adr/0014-accessibility-verified-in-ci.md) for the
   reasoning and exactly what's covered by which check.
@@ -136,6 +136,7 @@ The same components ship in multiple "feels" — pick one by importing its style
 | GestPlate | `@kornorg/design-system/themes/gestplate.css` | Warm-stone neutrals, teal accent, amber warmth, 8px radius — for health/wellness |
 | Sprout | `@kornorg/design-system/themes/sprout.css` | Warm cream ground, fresh spring-green primary, sunny sand accent, generous 16px radius — friendly and rounded |
 | Warm | `@kornorg/design-system/themes/warm.css` | Cream and clay neutrals, toasted-amber primary, golden warning, 10px radius — a hearth-lit look |
+| Walrus | `@kornorg/design-system/themes/walrus.css` | Tusk-ivory ground, sea-ink text, deep teal primary (glacial in dark), 10px radius — a cold-water look |
 
 `@kornorg/design-system/styles.css` re-exports Modern Neutral as the default. Some
 feels also have their own Claude Design project (see `.design-sync/NOTES.md` for which).

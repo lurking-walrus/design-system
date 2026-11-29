@@ -1,0 +1,95 @@
+/* Walrus — a cold-water look: tusk-ivory ground and deep sea-ink text in light,
+ * near-black ocean with ivory text in dark. One deep teal primary (glacial in
+ * dark), warm-ivory neutrals against cool accents, a soft 10px radius and
+ * sea-tinted shadows. Both modes are first-class. (Made for the LurkingWalrus
+ * company site, but the look is reusable by any app/site.) */
+@import "../base.css";
+@import "../fonts.css";
+
+:root {
+	--background: oklch(0.985 0.007 90);
+	--foreground: oklch(0.21 0.035 235);
+	--card: oklch(0.997 0.004 90);
+	--card-foreground: oklch(0.21 0.035 235);
+	--popover: oklch(0.997 0.004 90);
+	--popover-foreground: oklch(0.21 0.035 235);
+
+	--muted: oklch(0.955 0.011 92);
+	--muted-foreground: oklch(0.47 0.03 228);
+
+	--primary: oklch(0.45 0.085 215);
+	--primary-foreground: oklch(0.985 0.007 90);
+
+	--secondary: oklch(0.94 0.016 205);
+	--secondary-foreground: oklch(0.27 0.045 230);
+
+	--accent: oklch(0.94 0.016 205);
+	--accent-foreground: oklch(0.27 0.045 230);
+
+	--destructive: oklch(0.56 0.2 25);
+	--destructive-foreground: oklch(0.99 0 0);
+	--success: oklch(0.55 0.12 160);
+	--success-foreground: oklch(0.99 0 0);
+	--warning: oklch(0.8 0.15 80);
+	--warning-foreground: oklch(0.21 0.035 235);
+
+	--border: oklch(0.9 0.013 92);
+	--input: oklch(0.9 0.013 92);
+	--ring: oklch(0.45 0.085 215);
+	--overlay: oklch(0.21 0.035 235 / 0.5);
+
+	--radius: 0.625rem;
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	--shadow-xs: 0 1px 2px 0 oklch(0.21 0.035 235 / 0.06);
+	--shadow-sm: 0 1px 3px 0 oklch(0.21 0.035 235 / 0.1), 0 1px 2px -1px oklch(0.21 0.035 235 / 0.1);
+	--shadow-md:
+		0 4px 6px -1px oklch(0.21 0.035 235 / 0.1), 0 2px 4px -2px oklch(0.21 0.035 235 / 0.1);
+	--shadow-lg:
+		0 10px 20px -3px oklch(0.21 0.035 235 / 0.14), 0 4px 6px -4px oklch(0.21 0.035 235 / 0.14);
+
+	--font-geist-sans:
+		"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+.dark {
+	--background: oklch(0.17 0.028 232);
+	--foreground: oklch(0.95 0.012 90);
+	--card: oklch(0.21 0.031 232);
+	--card-foreground: oklch(0.95 0.012 90);
+	--popover: oklch(0.21 0.031 232);
+	--popover-foreground: oklch(0.95 0.012 90);
+
+	--muted: oklch(0.26 0.032 232);
+	--muted-foreground: oklch(0.73 0.025 215);
+
+	--primary: oklch(0.8 0.095 195);
+	--primary-foreground: oklch(0.17 0.028 232);
+
+	--secondary: oklch(0.28 0.035 232);
+	--secondary-foreground: oklch(0.95 0.012 90);
+
+	--accent: oklch(0.33 0.045 222);
+	--accent-foreground: oklch(0.95 0.012 90);
+
+	--destructive: oklch(0.68 0.19 25);
+	--destructive-foreground: oklch(0.17 0.028 232);
+	--success: oklch(0.76 0.14 165);
+	--success-foreground: oklch(0.17 0.028 232);
+	--warning: oklch(0.83 0.16 82);
+	--warning-foreground: oklch(0.17 0.028 232);
+
+	--border: oklch(1 0 0 / 0.12);
+	--input: oklch(1 0 0 / 0.16);
+	--ring: oklch(0.8 0.095 195);
+	--overlay: oklch(0 0 0 / 0.7);
+
+	--shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.4);
+	--shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.5), 0 1px 2px -1px oklch(0 0 0 / 0.5);
+	--shadow-md: 0 4px 8px -1px oklch(0 0 0 / 0.5), 0 2px 4px -2px oklch(0 0 0 / 0.5);
+	--shadow-lg: 0 12px 24px -4px oklch(0 0 0 / 0.6), 0 4px 8px -4px oklch(0 0 0 / 0.55);
+}

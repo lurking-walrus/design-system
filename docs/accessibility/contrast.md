@@ -124,6 +124,28 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | sprout | dark | `destructive-foreground` on `destructive` | 3.04:1 | 3.0:1 | ✅ pass |
 | sprout | dark | `success-foreground` on `success` | 6.52:1 | 3.0:1 | ✅ pass |
 | sprout | dark | `warning-foreground` on `warning` | 9.23:1 | 3.0:1 | ✅ pass |
+| walrus | light | `foreground` on `background` | 16.91:1 | 4.5:1 | ✅ pass |
+| walrus | light | `card-foreground` on `card` | 17.50:1 | 4.5:1 | ✅ pass |
+| walrus | light | `popover-foreground` on `popover` | 17.50:1 | 4.5:1 | ✅ pass |
+| walrus | light | `muted-foreground` on `muted` | 5.94:1 | 4.5:1 | ✅ pass |
+| walrus | light | `muted-foreground` on `background` | 6.48:1 | 4.5:1 | ✅ pass |
+| walrus | light | `primary-foreground` on `primary` | 6.85:1 | 3.0:1 | ✅ pass |
+| walrus | light | `secondary-foreground` on `secondary` | 12.60:1 | 4.5:1 | ✅ pass |
+| walrus | light | `accent-foreground` on `accent` | 12.60:1 | 4.5:1 | ✅ pass |
+| walrus | light | `destructive-foreground` on `destructive` | 5.01:1 | 3.0:1 | ✅ pass |
+| walrus | light | `success-foreground` on `success` | 4.44:1 | 3.0:1 | ✅ pass |
+| walrus | light | `warning-foreground` on `warning` | 9.31:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `foreground` on `background` | 16.49:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `card-foreground` on `card` | 15.26:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `popover-foreground` on `popover` | 15.26:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `muted-foreground` on `muted` | 6.52:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `muted-foreground` on `background` | 8.04:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `primary-foreground` on `primary` | 10.60:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `secondary-foreground` on `secondary` | 12.53:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `accent-foreground` on `accent` | 10.42:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `destructive-foreground` on `destructive` | 6.07:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `success-foreground` on `success` | 9.44:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `warning-foreground` on `warning` | 11.14:1 | 3.0:1 | ✅ pass |
 | warm | light | `foreground` on `background` | 15.09:1 | 4.5:1 | ✅ pass |
 | warm | light | `card-foreground` on `card` | 15.51:1 | 4.5:1 | ✅ pass |
 | warm | light | `popover-foreground` on `popover` | 15.51:1 | 4.5:1 | ✅ pass |
@@ -147,4 +169,4 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | warm | dark | `success-foreground` on `success` | 7.04:1 | 3.0:1 | ✅ pass |
 | warm | dark | `warning-foreground` on `warning` | 10.03:1 | 3.0:1 | ✅ pass |
 
-All 132 pairs meet their threshold.
+All 154 pairs meet their threshold.
