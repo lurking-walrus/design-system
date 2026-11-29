@@ -10,6 +10,11 @@ on:
   push:
     branches: [main]
 
+# Least privilege: the job only checks out the repository. The cache and
+# artifact uploads do not use GITHUB_TOKEN scopes.
+permissions:
+  contents: read
+
 jobs:
   axe:
     name: axe-core scan of /design-system

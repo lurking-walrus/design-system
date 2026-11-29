@@ -56,6 +56,11 @@ function applyFeel(feel: string): void {
 	document.documentElement.setAttribute("data-feel", feel);
 }
 
+/** `JSON.stringify` for an inline <script>: also escapes `<`, so no `</script>`. */
+function toScriptLiteral(value: unknown): string {
+	return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 /**
  * Blocking inline script that sets `data-feel` before the rest of the page
  * paints, the same job <ThemeScript /> does for light/dark. It only needs to
@@ -63,9 +68,10 @@ function applyFeel(feel: string): void {
  * the page body rather than in <head> — nothing precedes it to flash.
  */
 export function FeelScript() {
-	const key = JSON.stringify(FEEL_STORAGE_KEY);
-	const ids = JSON.stringify(FEELS.map((feel) => feel.id));
-	const js = `(function(){try{var ids=${ids};var s=localStorage.getItem(${key});document.documentElement.setAttribute("data-feel",ids.indexOf(s)>-1?s:${JSON.stringify(DEFAULT_FEEL)})}catch(e){}})()`;
+	const key = toScriptLiteral(FEEL_STORAGE_KEY);
+	const ids = toScriptLiteral(FEELS.map((feel) => feel.id));
+	const fallback = toScriptLiteral(DEFAULT_FEEL);
+	const js = `(function(){try{var ids=${ids};var s=localStorage.getItem(${key});document.documentElement.setAttribute("data-feel",ids.indexOf(s)>-1?s:${fallback})}catch(e){}})()`;
 	return (
 		// biome-ignore lint/security/noDangerouslySetInnerHtml: static, non-user-supplied
 		<script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: js }} />

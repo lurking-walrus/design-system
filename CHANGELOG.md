@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-11-29
+
+### Security
+
+- `<ThemeScript />` now escapes `<` in `storageKey` before writing it into its
+  inline script. Before, a key containing `</script>` ended the element early
+  during server rendering, so an app that built `storageKey` from untrusted
+  input could have had markup or script injected. The default key, and any key
+  without `<`, produces the same script as before. If you copied
+  `theme-toggle.tsx` into your app, copy the change too.
+
 ## [0.8.1] - 2026-11-21
 
 ### Changed

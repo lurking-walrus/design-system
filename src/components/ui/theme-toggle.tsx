@@ -87,6 +87,15 @@ export function useTheme(storageKey: string = THEME_STORAGE_KEY) {
 	};
 }
 
+/**
+ * `JSON.stringify` for a value spliced into an inline <script>. It leaves `<`
+ * alone, so a value containing `</script>` would end the element early and the
+ * rest would be parsed as HTML. `\u003c` is the same character to JavaScript.
+ */
+function toScriptLiteral(value: unknown): string {
+	return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 export interface ThemeScriptProps {
 	storageKey?: string;
 }
@@ -98,10 +107,10 @@ export interface ThemeScriptProps {
  * present in the server-rendered markup.
  */
 export function ThemeScript({ storageKey = THEME_STORAGE_KEY }: ThemeScriptProps) {
-	const key = JSON.stringify(storageKey);
+	const key = toScriptLiteral(storageKey);
 	const js = `(function(){try{var s=localStorage.getItem(${key});var d=s==="dark"||((s===null||s==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
 	return (
-		// biome-ignore lint/security/noDangerouslySetInnerHtml: static, non-user-supplied
+		// biome-ignore lint/security/noDangerouslySetInnerHtml: only interpolates an escaped literal
 		<script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: js }} />
 	);
 }
