@@ -27,7 +27,7 @@ name: Release
 # One-time setup on npmjs.com (package → Settings → Publishing access →
 # Trusted Publisher), for @kornorg/design-system:
 #   Publisher:         GitHub Actions
-#   Organization/user: kornsour
+#   Organization/user: lurking-walrus
 #   Repository:        design-system
 #   Workflow filename: release.yml   (filename only, not a path)
 #   Environment:       (leave blank)
