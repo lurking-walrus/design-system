@@ -7,8 +7,8 @@ This repo builds an installable package (`@kornorg/design-system`, ADR-0011) wit
 ## Feels → Claude Design projects
 
 One component library, one token set per feel — but not every feel has a Claude
-Design project yet. Only the three below are synced; `gestplate`, `sprout`, and
-`warm` are shipped themes with no project or `.design-sync/<feel>.json` config.
+Design project yet. Only the three below are synced; `gestplate`, `sprout`,
+`warm`, and `walrus` are shipped themes with no project or `.design-sync/<feel>.json` config.
 
 | Feel | Config | projectId | global | cssEntry |
 |------|--------|-----------|--------|----------|
@@ -16,7 +16,7 @@ Design project yet. Only the three below are synced; `gestplate`, `sprout`, and
 | cobalt | `.design-sync/cobalt.json` | `ddc8cdc1-a922-4b59-a027-9c6bdce3db2f` | `Cobalt` | `dist/themes/cobalt.css` |
 | spartan | `.design-sync/spartan.json` | `9717fc63-74e8-4290-b8e0-4e4b12ecf7cc` | `Spartan` | `dist/themes/spartan.css` |
 
-No project yet: `gestplate`, `sprout`, `warm`. See "Adding a feel" below to set
+No project yet: `gestplate`, `sprout`, `warm`, `walrus`. See "Adding a feel" below to set
 one up when needed.
 
 Everything else (pkg, dtsPropsFor, componentSrcMap, overrides, previews) is shared
