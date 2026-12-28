@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-28
+
+### Fixed
+
+- The package now ships the licence of its fonts: `dist/themes/fonts/OFL.txt`
+  (Geist and Geist Mono, SIL Open Font License 1.1). Before, the `.woff2` files
+  were published without it. No component, style or API changes. If you copy the
+  font files elsewhere, copy `OFL.txt` with them.
+
 ## [0.9.0] - 2026-11-29
 
 ### Added
