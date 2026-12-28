@@ -36,6 +36,14 @@ in the consuming app. Token values are also importable from
 `var(--x)` reference against: chart libraries, canvas/SVG rendering, email
 templates.
 
+### Fonts
+
+The package includes [Geist](https://vercel.com/font) (weights 400, 500, 600 and
+700) and Geist Mono (400 and 500), copyright Vercel in collaboration with
+basement.studio, under the [SIL Open Font License 1.1](./src/styles/fonts/OFL.txt).
+The licence is published beside the files, at `dist/themes/fonts/OFL.txt`; keep
+them together if you copy the fonts elsewhere. The rest of the package is MIT.
+
 ### Components
 
 | Component | Sub-parts | Needs a provider | Radix primitive |
