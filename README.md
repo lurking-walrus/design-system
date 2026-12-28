@@ -186,4 +186,4 @@ historical records only and must not be used to understand the current state
 of the project or to inform new work.
 
 > Uses pnpm pinned via `packageManager`. Run `corepack enable` once so your
-> local pnpm matches the project ([ADR-0002](./docs/adr/0002-package-manager-pnpm-pinned.md)).
+> local pnpm matches the project ([ADR-0016](./docs/adr/0016-pnpm-12.md)).

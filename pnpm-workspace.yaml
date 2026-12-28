@@ -1,3 +1,14 @@
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+# Which dependencies may run install/build scripts. None may: under pnpm 10 none
+# did either. A dependency with a build script that is not listed here fails the
+# install, so add new ones as `false` unless the script is really needed.
+allowBuilds:
+  "@parcel/watcher": false
+  esbuild: false
+  sharp: false
+  unrs-resolver: false
+
+# pnpm 11+ reads overrides only from this file, no longer from package.json.
+overrides:
+  vite: ^8.1.6
+  "esbuild@>=0.27.3 <0.28.1": ^0.28.1
+  "postcss@<8.5.10": ^8.5.10
