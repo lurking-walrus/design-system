@@ -65,12 +65,13 @@ Tailwind CLI (config: `tsdown.config.mts`, `tsconfig.build.json`, `scripts/build
 
 **Merging to `main` publishes** ([ADR-0012](./docs/adr/0012-publish-on-merge-to-main.md)).
 `.github/workflows/release.yml` runs on every push to `main`, compares `version` in
-`package.json` against npm, and — only if that version is new — builds via `prepack`,
-runs `npm publish`, then creates the `v<version>` tag and GitHub Release from the
-publish. Auth is **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret — with
+`package.json` against npm, and, only if that version is new, tests and packs it (via
+`prepack`), publishes that tarball, verifies it, then creates the `v<version>` tag and
+GitHub Release. Only its `publish` job holds `id-token: write`: keep checkouts, installs
+and package scripts out of it. Auth is **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret — with
 provenance attached via `--provenance`.
 
-- **Bump `version` in `package.json` in the PR itself.** That bump is what makes the
+- **Bump `version` in `package.json` in the PR itself**, higher than every version on npm. That bump is what makes the
   merge a release; without it the workflow finds the version already on npm and stops.
   Use semver: patch for fixes, minor for a new theme/component, major for breaking
   API changes. `version-guard.yml` fails any PR that changes what ships (`src/components`,
@@ -86,7 +87,7 @@ provenance attached via `--provenance`.
 - Dependabot merges are safe: they never change `version`, so the run stops before
   building. `version-guard.yml` skips Dependabot PRs entirely.
 - A merge whose publish failed partway can be retried with `workflow_dispatch` on
-  Release; the npm check makes re-runs idempotent.
+  Release (it also runs daily); each job runs only for what is still missing.
 - One-time setup already done: the npm Trusted Publisher is configured for this repo
   + `release.yml` (org `lurking-walrus`, repo `design-system`).
 
