@@ -6,7 +6,7 @@ WCAG contrast ratio for every foreground/background token pair defined in
 `src/styles/themes/*.css`, for every theme, in both `:root` (light) and
 `.dark`. `min` is the WCAG 2.1 AA threshold that pair is held to — 4.5:1 for
 body text, 3.0:1 for the bold/large UI-accent text these components render
-(button labels, badge text). The same thresholds are asserted in CI by
+(button labels, badge text). Alert text is listed separately below. The same thresholds are asserted in CI by
 `src/__tests__/theme-contrast.test.ts`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
 
@@ -169,4 +169,125 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | warm | dark | `success-foreground` on `success` | 7.04:1 | 3.0:1 | ✅ pass |
 | warm | dark | `warning-foreground` on `warning` | 10.03:1 | 3.0:1 | ✅ pass |
 
-All 154 pairs meet their threshold.
+## Alert text
+
+What `Alert` renders, read from the classes in `src/components/ui/alert.tsx`.
+A translucent surface such as `warning/5` is blended over `background`, and
+opacity on the text is blended over that surface.
+
+| Theme | Mode | Variant | Part | Pair | Ratio | Min | Result |
+|---|---|---|---|---|---:|---:|---|
+| cobalt | light | default | title | `card-foreground` on `card` | 18.54:1 | 4.5:1 | ✅ pass |
+| cobalt | light | default | description | `card-foreground/90` on `card` | 14.38:1 | 4.5:1 | ✅ pass |
+| cobalt | light | destructive | title | `foreground` on `destructive/5` | 16.69:1 | 4.5:1 | ✅ pass |
+| cobalt | light | destructive | description | `foreground/90` on `destructive/5` | 13.15:1 | 4.5:1 | ✅ pass |
+| cobalt | light | success | title | `foreground` on `success/5` | 17.13:1 | 4.5:1 | ✅ pass |
+| cobalt | light | success | description | `foreground/90` on `success/5` | 13.44:1 | 4.5:1 | ✅ pass |
+| cobalt | light | warning | title | `foreground` on `warning/5` | 17.48:1 | 4.5:1 | ✅ pass |
+| cobalt | light | warning | description | `foreground/90` on `warning/5` | 13.68:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | default | title | `card-foreground` on `card` | 15.80:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | default | description | `card-foreground/90` on `card` | 12.92:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | destructive | title | `foreground` on `destructive/5` | 16.38:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | destructive | description | `foreground/90` on `destructive/5` | 13.35:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | success | title | `foreground` on `success/5` | 15.99:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | success | description | `foreground/90` on `success/5` | 13.06:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | warning | title | `foreground` on `warning/5` | 15.90:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | warning | description | `foreground/90` on `warning/5` | 13.00:1 | 4.5:1 | ✅ pass |
+| gestplate | light | default | title | `card-foreground` on `card` | 16.68:1 | 4.5:1 | ✅ pass |
+| gestplate | light | default | description | `card-foreground/90` on `card` | 12.37:1 | 4.5:1 | ✅ pass |
+| gestplate | light | destructive | title | `foreground` on `destructive/5` | 14.64:1 | 4.5:1 | ✅ pass |
+| gestplate | light | destructive | description | `foreground/90` on `destructive/5` | 11.10:1 | 4.5:1 | ✅ pass |
+| gestplate | light | success | title | `foreground` on `success/5` | 15.07:1 | 4.5:1 | ✅ pass |
+| gestplate | light | success | description | `foreground/90` on `success/5` | 11.37:1 | 4.5:1 | ✅ pass |
+| gestplate | light | warning | title | `foreground` on `warning/5` | 15.40:1 | 4.5:1 | ✅ pass |
+| gestplate | light | warning | description | `foreground/90` on `warning/5` | 11.58:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | default | title | `card-foreground` on `card` | 12.93:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | default | description | `card-foreground/90` on `card` | 10.69:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | destructive | title | `foreground` on `destructive/5` | 13.64:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | destructive | description | `foreground/90` on `destructive/5` | 11.22:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | success | title | `foreground` on `success/5` | 13.46:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | success | description | `foreground/90` on `success/5` | 11.08:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | warning | title | `foreground` on `warning/5` | 13.20:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | warning | description | `foreground/90` on `warning/5` | 10.89:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | default | title | `card-foreground` on `card` | 17.73:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | default | description | `card-foreground/90` on `card` | 13.34:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | destructive | title | `foreground` on `destructive/5` | 16.24:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | destructive | description | `foreground/90` on `destructive/5` | 12.40:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | success | title | `foreground` on `success/5` | 16.71:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | success | description | `foreground/90` on `success/5` | 12.70:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | warning | title | `foreground` on `warning/5` | 17.07:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | warning | description | `foreground/90` on `warning/5` | 12.93:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | default | title | `card-foreground` on `card` | 14.45:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | default | description | `card-foreground/90` on `card` | 11.95:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | destructive | title | `foreground` on `destructive/5` | 16.09:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | destructive | description | `foreground/90` on `destructive/5` | 13.20:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | success | title | `foreground` on `success/5` | 15.90:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | success | description | `foreground/90` on `success/5` | 13.06:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | warning | title | `foreground` on `warning/5` | 15.54:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | warning | description | `foreground/90` on `warning/5` | 12.78:1 | 4.5:1 | ✅ pass |
+| spartan | light | default | title | `card-foreground` on `card` | 17.73:1 | 4.5:1 | ✅ pass |
+| spartan | light | default | description | `card-foreground/90` on `card` | 13.34:1 | 4.5:1 | ✅ pass |
+| spartan | light | destructive | title | `foreground` on `destructive/5` | 16.24:1 | 4.5:1 | ✅ pass |
+| spartan | light | destructive | description | `foreground/90` on `destructive/5` | 12.40:1 | 4.5:1 | ✅ pass |
+| spartan | light | success | title | `foreground` on `success/5` | 16.71:1 | 4.5:1 | ✅ pass |
+| spartan | light | success | description | `foreground/90` on `success/5` | 12.70:1 | 4.5:1 | ✅ pass |
+| spartan | light | warning | title | `foreground` on `warning/5` | 17.07:1 | 4.5:1 | ✅ pass |
+| spartan | light | warning | description | `foreground/90` on `warning/5` | 12.93:1 | 4.5:1 | ✅ pass |
+| spartan | dark | default | title | `card-foreground` on `card` | 14.45:1 | 4.5:1 | ✅ pass |
+| spartan | dark | default | description | `card-foreground/90` on `card` | 11.95:1 | 4.5:1 | ✅ pass |
+| spartan | dark | destructive | title | `foreground` on `destructive/5` | 16.09:1 | 4.5:1 | ✅ pass |
+| spartan | dark | destructive | description | `foreground/90` on `destructive/5` | 13.20:1 | 4.5:1 | ✅ pass |
+| spartan | dark | success | title | `foreground` on `success/5` | 15.90:1 | 4.5:1 | ✅ pass |
+| spartan | dark | success | description | `foreground/90` on `success/5` | 13.06:1 | 4.5:1 | ✅ pass |
+| spartan | dark | warning | title | `foreground` on `warning/5` | 15.54:1 | 4.5:1 | ✅ pass |
+| spartan | dark | warning | description | `foreground/90` on `warning/5` | 12.78:1 | 4.5:1 | ✅ pass |
+| sprout | light | default | title | `card-foreground` on `card` | 12.90:1 | 4.5:1 | ✅ pass |
+| sprout | light | default | description | `card-foreground/90` on `card` | 9.49:1 | 4.5:1 | ✅ pass |
+| sprout | light | destructive | title | `foreground` on `destructive/5` | 11.64:1 | 4.5:1 | ✅ pass |
+| sprout | light | destructive | description | `foreground/90` on `destructive/5` | 8.73:1 | 4.5:1 | ✅ pass |
+| sprout | light | success | title | `foreground` on `success/5` | 11.69:1 | 4.5:1 | ✅ pass |
+| sprout | light | success | description | `foreground/90` on `success/5` | 8.75:1 | 4.5:1 | ✅ pass |
+| sprout | light | warning | title | `foreground` on `warning/5` | 12.05:1 | 4.5:1 | ✅ pass |
+| sprout | light | warning | description | `foreground/90` on `warning/5` | 8.99:1 | 4.5:1 | ✅ pass |
+| sprout | dark | default | title | `card-foreground` on `card` | 12.83:1 | 4.5:1 | ✅ pass |
+| sprout | dark | default | description | `card-foreground/90` on `card` | 10.68:1 | 4.5:1 | ✅ pass |
+| sprout | dark | destructive | title | `foreground` on `destructive/5` | 14.18:1 | 4.5:1 | ✅ pass |
+| sprout | dark | destructive | description | `foreground/90` on `destructive/5` | 11.73:1 | 4.5:1 | ✅ pass |
+| sprout | dark | success | title | `foreground` on `success/5` | 13.86:1 | 4.5:1 | ✅ pass |
+| sprout | dark | success | description | `foreground/90` on `success/5` | 11.47:1 | 4.5:1 | ✅ pass |
+| sprout | dark | warning | title | `foreground` on `warning/5` | 13.61:1 | 4.5:1 | ✅ pass |
+| sprout | dark | warning | description | `foreground/90` on `warning/5` | 11.28:1 | 4.5:1 | ✅ pass |
+| walrus | light | default | title | `card-foreground` on `card` | 17.50:1 | 4.5:1 | ✅ pass |
+| walrus | light | default | description | `card-foreground/90` on `card` | 13.28:1 | 4.5:1 | ✅ pass |
+| walrus | light | destructive | title | `foreground` on `destructive/5` | 15.69:1 | 4.5:1 | ✅ pass |
+| walrus | light | destructive | description | `foreground/90` on `destructive/5` | 12.13:1 | 4.5:1 | ✅ pass |
+| walrus | light | success | title | `foreground` on `success/5` | 15.88:1 | 4.5:1 | ✅ pass |
+| walrus | light | success | description | `foreground/90` on `success/5` | 12.23:1 | 4.5:1 | ✅ pass |
+| walrus | light | warning | title | `foreground` on `warning/5` | 16.42:1 | 4.5:1 | ✅ pass |
+| walrus | light | warning | description | `foreground/90` on `warning/5` | 12.60:1 | 4.5:1 | ✅ pass |
+| walrus | dark | default | title | `card-foreground` on `card` | 15.26:1 | 4.5:1 | ✅ pass |
+| walrus | dark | default | description | `card-foreground/90` on `card` | 12.48:1 | 4.5:1 | ✅ pass |
+| walrus | dark | destructive | title | `foreground` on `destructive/5` | 15.83:1 | 4.5:1 | ✅ pass |
+| walrus | dark | destructive | description | `foreground/90` on `destructive/5` | 12.92:1 | 4.5:1 | ✅ pass |
+| walrus | dark | success | title | `foreground` on `success/5` | 15.34:1 | 4.5:1 | ✅ pass |
+| walrus | dark | success | description | `foreground/90` on `success/5` | 12.55:1 | 4.5:1 | ✅ pass |
+| walrus | dark | warning | title | `foreground` on `warning/5` | 15.35:1 | 4.5:1 | ✅ pass |
+| walrus | dark | warning | description | `foreground/90` on `warning/5` | 12.56:1 | 4.5:1 | ✅ pass |
+| warm | light | default | title | `card-foreground` on `card` | 15.51:1 | 4.5:1 | ✅ pass |
+| warm | light | default | description | `card-foreground/90` on `card` | 11.42:1 | 4.5:1 | ✅ pass |
+| warm | light | destructive | title | `foreground` on `destructive/5` | 13.93:1 | 4.5:1 | ✅ pass |
+| warm | light | destructive | description | `foreground/90` on `destructive/5` | 10.45:1 | 4.5:1 | ✅ pass |
+| warm | light | success | title | `foreground` on `success/5` | 14.15:1 | 4.5:1 | ✅ pass |
+| warm | light | success | description | `foreground/90` on `success/5` | 10.59:1 | 4.5:1 | ✅ pass |
+| warm | light | warning | title | `foreground` on `warning/5` | 14.60:1 | 4.5:1 | ✅ pass |
+| warm | light | warning | description | `foreground/90` on `warning/5` | 10.87:1 | 4.5:1 | ✅ pass |
+| warm | dark | default | title | `card-foreground` on `card` | 14.09:1 | 4.5:1 | ✅ pass |
+| warm | dark | default | description | `card-foreground/90` on `card` | 11.64:1 | 4.5:1 | ✅ pass |
+| warm | dark | destructive | title | `foreground` on `destructive/5` | 15.23:1 | 4.5:1 | ✅ pass |
+| warm | dark | destructive | description | `foreground/90` on `destructive/5` | 12.49:1 | 4.5:1 | ✅ pass |
+| warm | dark | success | title | `foreground` on `success/5` | 14.76:1 | 4.5:1 | ✅ pass |
+| warm | dark | success | description | `foreground/90` on `success/5` | 12.15:1 | 4.5:1 | ✅ pass |
+| warm | dark | warning | title | `foreground` on `warning/5` | 14.44:1 | 4.5:1 | ✅ pass |
+| warm | dark | warning | description | `foreground/90` on `warning/5` | 11.90:1 | 4.5:1 | ✅ pass |
+
+All 266 pairs meet their threshold.

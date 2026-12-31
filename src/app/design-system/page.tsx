@@ -165,6 +165,11 @@ export default function DesignSystemPage() {
 							<AlertTitle>Saved</AlertTitle>
 							<AlertDescription>Your changes were saved successfully.</AlertDescription>
 						</Alert>
+						<Alert variant="warning">
+							<Bell />
+							<AlertTitle>Check your settings</AlertTitle>
+							<AlertDescription>Your trial ends in three days.</AlertDescription>
+						</Alert>
 						<Alert variant="destructive">
 							<Bell />
 							<AlertTitle>Error</AlertTitle>

@@ -25,4 +25,16 @@ describe("Alert", () => {
 		render(<Alert variant={variant}>Body</Alert>);
 		expect(screen.getByRole("alert").className).toContain(expectedClass);
 	});
+
+	it.each([
+		["default", "text-card-foreground"],
+		["destructive", "text-foreground"],
+		["success", "text-foreground"],
+		["warning", "text-foreground"],
+	] as const)("variant=%s colors its text with %s", (variant, textClass) => {
+		render(<Alert variant={variant}>Body</Alert>);
+		const classes = screen.getByRole("alert").className.split(" ");
+		// Unprefixed color classes only: `[&>svg]:text-*` colors the icon.
+		expect(classes.filter((c) => c.startsWith("text-") && c !== "text-sm")).toEqual([textClass]);
+	});
 });
