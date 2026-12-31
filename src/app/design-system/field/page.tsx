@@ -111,7 +111,7 @@ export default function FieldPage() {
 				<Field
 					orientation="horizontal"
 					label="Share with everyone"
-					error="This report cannot be shared yet."
+					error="Turn off sharing until the report is published."
 				>
 					<Checkbox defaultChecked />
 				</Field>

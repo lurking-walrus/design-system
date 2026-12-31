@@ -25,6 +25,14 @@ const computedToken = (page: Page, token: string) =>
 const borderColor = (locator: Locator) =>
 	locator.evaluate((el) => getComputedStyle(el).borderTopColor);
 
+async function tabTo(page: Page, target: Locator) {
+	for (let presses = 0; presses < 40; presses++) {
+		await page.keyboard.press("Tab");
+		if (await target.evaluate((el) => el === document.activeElement)) return;
+	}
+	throw new Error("Tab never reached the control");
+}
+
 for (const theme of ["light", "dark"]) {
 	test(`${theme}: invalid controls have the destructive border`, async ({ page }) => {
 		await open(page, theme);
@@ -43,6 +51,29 @@ for (const theme of ["light", "dark"]) {
 		}
 		const valid = page.getByRole("textbox", { name: "Name", exact: true });
 		expect(await borderColor(valid)).not.toBe(destructive);
+	});
+
+	test(`${theme}: a keyboard-focused invalid control keeps the normal focus ring`, async ({
+		page,
+	}) => {
+		await open(page, theme);
+		const invalid = page.getByRole("region", { name: "Invalid" });
+		const ring = await computedToken(page, "--ring");
+		const destructive = await computedToken(page, "--destructive");
+		const controls = [
+			invalid.getByRole("textbox", { name: "Email" }),
+			invalid.getByRole("textbox", { name: "Description" }),
+			invalid.getByRole("combobox", { name: "Role" }),
+			invalid.getByRole("checkbox", { name: "I agree to the rules" }),
+		];
+		for (const control of controls) {
+			await tabTo(page, control);
+			// The ring is the last box-shadow layer with a spread: 2px offset + 2px ring.
+			await expect
+				.poll(() => control.evaluate((el) => getComputedStyle(el).boxShadow))
+				.toContain(`${ring} 0px 0px 0px 4px`);
+			await expect.poll(() => borderColor(control)).toBe(destructive);
+		}
 	});
 
 	test(`${theme}: the demo page has no axe violations`, async ({ page }) => {

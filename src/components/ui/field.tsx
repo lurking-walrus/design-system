@@ -10,7 +10,10 @@ export interface FieldProps extends Omit<React.ComponentProps<"div">, "children"
 	label: React.ReactNode;
 	/** Text under the control, read as part of its description. */
 	help?: React.ReactNode;
-	/** The message to show. A non-empty value also marks the control invalid. */
+	/**
+	 * The message to show. Only a node that renders something (not a boolean or `""`) is shown
+	 * and marks the control invalid.
+	 */
 	error?: React.ReactNode;
 	required?: boolean;
 	/** `horizontal` puts the control before the label, for `Checkbox` and `Switch`. */
@@ -34,7 +37,8 @@ function focusSelectTrigger(event: React.MouseEvent<HTMLLabelElement>) {
 	}
 }
 
-const isShown = (node: React.ReactNode) => node != null && node !== false && node !== "";
+// `toArray` drops null, undefined and booleans.
+const isShown = (node: React.ReactNode) => React.Children.toArray(node).some((item) => item !== "");
 
 /** A label, optional help and error text, and the ids and ARIA that tie them to one control. */
 export function Field({
@@ -48,7 +52,8 @@ export function Field({
 	...props
 }: FieldProps) {
 	const generatedId = React.useId();
-	const child = children as React.ReactElement<ControlElementProps>;
+	// Throws a clear error for none or several children.
+	const child = React.Children.only(children) as React.ReactElement<ControlElementProps>;
 	const id = child.props.id ?? generatedId;
 	const horizontal = orientation === "horizontal";
 	const helpId = isShown(help) ? `${generatedId}-help` : undefined;

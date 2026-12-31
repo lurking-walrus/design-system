@@ -19,7 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `SelectTrigger` and `Checkbox` with `aria-invalid` have the same destructive border
-  and ring as `Input`.
+  as `Input`.
+
+### Fixed
+
+- A focused invalid `Input` or `Textarea` showed a faint red focus ring (below 3:1).
+  Invalid controls now keep the normal focus ring and the destructive border.
 
 ## [0.14.0] - 2026-12-31
 

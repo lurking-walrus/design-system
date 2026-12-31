@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Checkbox } from "./checkbox";
 import { Field } from "./field";
 import { Input } from "./input";
@@ -100,6 +100,25 @@ describe("Field", () => {
 		expect(screen.getByRole("textbox", { name: "First" }).id).not.toBe(
 			screen.getByRole("textbox", { name: "Second" }).id,
 		);
+	});
+
+	it.each([true, false, "", [false]])("ignores an error of %j, which renders nothing", (error) => {
+		render(
+			<Field label="Title" error={error}>
+				<Input />
+			</Field>,
+		);
+		const input = screen.getByRole("textbox", { name: "Title" });
+		expect(input.hasAttribute("aria-invalid")).toBe(false);
+		expect(input.hasAttribute("aria-describedby")).toBe(false);
+		expect(screen.queryByRole("alert")).toBeNull();
+	});
+
+	it("throws a clear error for more than one child", () => {
+		const log = vi.spyOn(console, "error").mockImplementation(() => {});
+		const two = [<Input key="a" />, <Input key="b" />] as unknown as React.ReactElement;
+		expect(() => render(<Field label="Title">{two}</Field>)).toThrow(/single React element child/);
+		log.mockRestore();
 	});
 
 	it("sets the native required attribute, and submits a required Select's", () => {

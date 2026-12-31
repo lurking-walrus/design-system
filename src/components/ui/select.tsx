@@ -24,7 +24,7 @@ export function SelectTrigger({
 				"data-[placeholder]:text-muted-foreground",
 				"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
 				"disabled:cursor-not-allowed disabled:opacity-50",
-				"aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-destructive/30",
+				"aria-[invalid=true]:border-destructive",
 				className,
 			)}
 			{...props}
