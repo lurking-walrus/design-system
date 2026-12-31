@@ -1,6 +1,6 @@
 # ADR-0003: Pin Node.js 24 LTS via `.nvmrc` and `engines`
 
-- Status: Accepted
+- Status: Superseded by [ADR-0017](./0017-node-for-consumers.md)
 - Date: 2026-06-19
 
 ## Context

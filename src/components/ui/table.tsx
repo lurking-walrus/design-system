@@ -1,7 +1,12 @@
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
-export function Table({ className, ...props }: React.ComponentProps<"table">) {
+export interface TableProps extends React.ComponentProps<"table"> {
+	/** Names the region that scrolls sideways. Default "Scrollable table". */
+	scrollLabel?: string;
+}
+
+export function Table({ className, scrollLabel = "Scrollable table", ...props }: TableProps) {
 	return (
 		// This is the standard fix for axe's scrollable-region-focusable rule
 		// (WCAG 2.1.1): a horizontally scrollable region needs to be reachable by
@@ -14,7 +19,7 @@ export function Table({ className, ...props }: React.ComponentProps<"table">) {
 			// biome-ignore lint/a11y/noNoninteractiveTabindex: see comment above the div
 			tabIndex={0}
 			role="region"
-			aria-label="Scrollable table"
+			aria-label={scrollLabel}
 		>
 			<table className={cn("w-full caption-bottom text-sm", className)} {...props} />
 		</div>

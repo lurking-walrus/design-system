@@ -111,6 +111,10 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 `Button` takes `loading` (and optionally `loadingText`). `Skeleton` is hidden from
 assistive technology, so set `aria-busy` on the region that is loading.
 
+`Alert` is `role="status"`, and `role="alert"` when `destructive`. `AlertTitle` and
+`CardTitle` take `as` to set the heading level, and `Table` takes `scrollLabel` to name
+its scroll region.
+
 Use `ConfirmDialog` instead of `window.confirm`, and `ErrorState` (not `EmptyState`)
 when loading failed.
 
@@ -129,7 +133,8 @@ when loading failed.
 </Field>
 ```
 
-The child must be the control itself (or `Select`), not a wrapper around it. Use
+The child must be the control itself (or `Select`), not a wrapper around it (in development
+`Field` warns about that). Use
 `orientation="horizontal"` for `Checkbox` and `Switch`. A non-empty `error` marks the
 control invalid. Validation is your app's.
 

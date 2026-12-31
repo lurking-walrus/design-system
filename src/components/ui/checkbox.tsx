@@ -17,7 +17,9 @@ export function Checkbox({
 				"disabled:cursor-not-allowed disabled:opacity-50",
 				"data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
 				"aria-[invalid=true]:border-destructive",
-				"aria-[invalid=true]:data-[state=checked]:border-destructive",
+				// Checked, the primary fill would swallow a 1px border: 2px, and a gap inside it.
+				"aria-[invalid=true]:data-[state=checked]:border-2 aria-[invalid=true]:data-[state=checked]:border-destructive",
+				"aria-[invalid=true]:data-[state=checked]:inset-ring-1 aria-[invalid=true]:data-[state=checked]:inset-ring-background",
 				className,
 			)}
 			{...props}

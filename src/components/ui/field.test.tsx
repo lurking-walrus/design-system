@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Checkbox } from "./checkbox";
 import { Field } from "./field";
 import { Input } from "./input";
@@ -169,3 +169,64 @@ describe("Field", () => {
 		expect(checkbox.getAttribute("aria-checked")).toBe("true");
 	});
 });
+
+describe("Field's development warning", () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+		vi.unstubAllEnvs();
+	});
+	const warnings = () => vi.spyOn(console, "warn").mockImplementation(() => {});
+
+	it.each(controls)("is silent for $name", ({ control }) => {
+		const warn = warnings();
+		render(<Field label="Name">{control}</Field>);
+		expect(warn).not.toHaveBeenCalled();
+	});
+
+	it("is silent for a custom control that passes the id on", () => {
+		const warn = warnings();
+		render(
+			<Field label="Name">
+				<Custom />
+			</Field>,
+		);
+		expect(warn).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		[
+			"a wrapped control",
+			<div key="div">
+				<input />
+			</div>,
+		],
+		["a component that drops the id", <Dropped key="dropped" />],
+	])("warns for %s", (_, child) => {
+		const warn = warnings();
+		render(<Field label="Name">{child}</Field>);
+		expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("not a control"));
+	});
+
+	it("is silent in production", () => {
+		vi.stubEnv("NODE_ENV", "production");
+		const warn = warnings();
+		render(
+			<Field label="Name">
+				<div />
+			</Field>,
+		);
+		expect(warn).not.toHaveBeenCalled();
+	});
+});
+
+function Custom(props: { id?: string }) {
+	return (
+		<div>
+			<input {...props} />
+		</div>
+	);
+}
+
+function Dropped() {
+	return <input />;
+}
