@@ -16,6 +16,9 @@ utility classes named here.
 - **Dark mode is class-based**: add `class="dark"` to a root element (e.g.
   `<html>`). Every token flips automatically — you do not write `dark:` variants
   for the semantic colors; they are already dark-aware.
+- **Messages with `toast()`** need one `<Toaster />` near the root. Use it to
+  confirm something such as a save; an error the user must act on also stays on
+  the page.
 - **Label form controls with `Field`** (`label`, `help`, `error`, `required`); its
   child is the control, and you write no ids.
 - Every component accepts a `className` prop that merges with its own classes

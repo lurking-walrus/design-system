@@ -104,6 +104,7 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 | `Table` | `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption` | — | — |
 | `Tabs` | `TabsList`, `TabsTrigger`, `TabsContent` | — | `Tabs` |
 | `Textarea` | — | — | — |
+| `Toaster` (with `toast()`) | — | — (mount `Toaster` once) | `Toast` |
 | `Tooltip` | `TooltipTrigger`, `TooltipContent` | `TooltipProvider` (wrap once near the app root) | `Tooltip` |
 
 `Button` takes `loading` (and optionally `loadingText`). `Skeleton` is hidden from
@@ -130,6 +131,20 @@ when loading failed.
 The child must be the control itself (or `Select`), not a wrapper around it. Use
 `orientation="horizontal"` for `Checkbox` and `Switch`. A non-empty `error` marks the
 control invalid. Validation is your app's.
+
+Mount `<Toaster />` once near the root, then call `toast()` from any client code:
+
+```tsx
+toast("Saved");
+toast.success("Changes saved", { description: "Your profile is up to date." });
+toast.error("Could not save");
+const id = toast("Report archived", { action: { label: "Undo", onClick: restore } });
+toast.dismiss(id);
+```
+
+Three show at a time; newer ones wait. They close after 5 seconds (warnings 8), and an
+error or a toast with an action stays at least 10. F8 moves the focus to them and Escape
+closes one.
 
 `ThemeToggle` is also exported as a component — see [Dark mode](#dark-mode) below.
 Where a "Radix primitive" is named, that's where the accessibility behavior

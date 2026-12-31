@@ -441,6 +441,56 @@ export function DeleteReport({ remove }: { remove: () => Promise<void> }) {
 }
 ```
 
+Confirm work that leaves the page as it was, such as a save, with a toast. Mount
+`<Toaster />` once near the root (a server layout can render it) and call `toast()`
+from client code:
+
+```tsx
+"use client";
+
+import { Button, toast } from "@kornorg/design-system";
+import { useState } from "react";
+
+export function SaveButton({ save }: { save: () => Promise<void> }) {
+	const [saving, setSaving] = useState(false);
+	const [failed, setFailed] = useState(false);
+	return (
+		<>
+			<Button
+				loading={saving}
+				onClick={async () => {
+					setSaving(true);
+					setFailed(false);
+					try {
+						await save();
+						toast.success("Saved");
+					} catch {
+						setFailed(true);
+					} finally {
+						setSaving(false);
+					}
+				}}
+			>
+				Save
+			</Button>
+			{failed && <p role="alert">Could not save. Try again.</p>}
+		</>
+	);
+}
+```
+
+- A toast goes away. Never make it the only place an error that needs action appears:
+  keep that error on the page, with `Alert`, `ErrorState` or a `Field` error.
+- `toast()`, `toast.success`, `toast.error` and `toast.warning` take a title and
+  `{ description, action: { label, onClick }, duration }`. Each returns an id for
+  `toast.dismiss(id)`.
+- At most three show; newer ones wait their turn. Default time on screen is 5 seconds,
+  8 for a warning. An error or a toast with an action stays at least 10. The timer stops
+  while the pointer or focus is on the toasts, or the window is in the background.
+- F8 moves the focus to the toasts (some Mac keyboards need Fn) and Escape closes one.
+- While a `Dialog` or `Sheet` is open the focus stays inside it, so a toast's action can
+  be clicked but not reached by keyboard. Don't offer an action only there.
+
 ### Server components
 
 The main entry is marked `"use client"`. A server component can render the components,
@@ -519,8 +569,8 @@ Do these in order. Ship each step on its own if you can.
    values must be `light`, `dark` or `system`. The `theme-init.js` file and the CSP
    hash use the key `theme` only.
 3. **Shell.** Replace the app's frame and navigation with `AppShell`.
-4. **Shared states.** Replace the app's own spinner, skeleton, empty, error and confirm
-   components.
+4. **Shared states.** Replace the app's own spinner, skeleton, empty, error, confirm and
+   toast components.
 5. **Page by page.** Replace raw colours and raw elements with the tables below. Check
    each page in light and dark, on a phone and with the keyboard.
 
@@ -575,9 +625,10 @@ several.
 | `<select>` | `Select` and its parts | Different API: `onValueChange`, and no item with an empty value. |
 | `<table>` | `Table` and its parts | |
 | Hand-made modal | `Dialog` | |
+| Hand-made toast or snackbar | `Toaster` and `toast()` | One `Toaster` for the app. |
 | Hand-made tabs or tooltip | `Tabs`, `Tooltip` | Wrap the app in `TooltipProvider` once. |
 
-There is no component yet for radio groups, toasts or dropdown menus. Keep your own,
+There is no component yet for radio groups or dropdown menus. Keep your own,
 styled with the tokens. For labels, help and error text, use `Field` (see
 [Forms](#5-forms)).
 
