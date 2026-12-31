@@ -103,6 +103,21 @@ test("the sheet does not slide under reduced motion", async ({ page }) => {
 	expect(await sheet.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 });
 
+test("the reopened sheet shows the current page and keeps the chosen company", async ({ page }) => {
+	await open(page, MOBILE);
+	let sheet = await openSheet(page);
+	await expect(sheet.getByRole("button", { name: "Close" })).toBeFocused();
+	await sheet.getByRole("combobox", { name: "Company" }).click();
+	await page.getByRole("option", { name: "Globex" }).click();
+	await sheet.getByRole("link", { name: "Settings" }).click();
+	await expect(sheet).toBeHidden();
+
+	sheet = await openSheet(page);
+	await expect(sheet.getByRole("link", { name: "Settings" })).toBeInViewport({ ratio: 1 });
+	await expect(sheet.getByRole("combobox", { name: "Company" })).toHaveText("Globex");
+	expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("widening the window closes the sheet", async ({ page }) => {
 	await open(page, MOBILE);
 	const sheet = await openSheet(page);

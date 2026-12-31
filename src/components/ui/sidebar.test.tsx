@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import type * as React from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	NavGroup,
 	NavItem,
@@ -117,5 +117,52 @@ describe("NavItem", () => {
 			</NavItem>,
 		);
 		expect(screen.getByRole("link", { name: "Reports New" })).toBeDefined();
+	});
+});
+
+describe("SidebarContent", () => {
+	const scrollIntoView = vi.fn();
+	const content = (
+		<SidebarContent>
+			<NavItem href="#a">Overview</NavItem>
+			<NavItem href="#b" active>
+				Settings
+			</NavItem>
+		</SidebarContent>
+	);
+
+	function mount() {
+		// jsdom has no layout and no scrollIntoView.
+		Element.prototype.scrollIntoView = scrollIntoView;
+		render(content);
+	}
+
+	afterEach(() => {
+		scrollIntoView.mockReset();
+		vi.restoreAllMocks();
+		Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+	});
+
+	it("scrolls the current page's link into view on mount", () => {
+		mount();
+		expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest" });
+		expect(scrollIntoView.mock.contexts[0]).toBe(screen.getByRole("link", { name: "Settings" }));
+	});
+
+	// scrollIntoView scrolls every ancestor, so it is only safe when the page
+	// has nothing to do.
+	it.each([
+		["below", { top: 500, bottom: window.innerHeight + 1 }],
+		["above", { top: -1, bottom: 300 }],
+	])("leaves the page alone when the sidebar reaches %s the window", (_, rect) => {
+		vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(rect as DOMRect);
+		mount();
+		expect(scrollIntoView).not.toHaveBeenCalled();
+	});
+
+	it("still passes its ref to the nav", () => {
+		const ref = { current: null as HTMLElement | null };
+		render(<SidebarContent ref={ref} />);
+		expect(ref.current).toBe(screen.getByRole("navigation"));
 	});
 });

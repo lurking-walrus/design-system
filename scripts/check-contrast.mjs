@@ -8,8 +8,10 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
 	alertClasses,
+	avatarClasses,
 	navClasses,
 	scoreAlerts,
+	scoreAvatar,
 	scoreNav,
 	scoreThemeMode,
 	tokensInBlock,
@@ -23,11 +25,13 @@ const themeFiles = readdirSync(THEMES_DIR)
 	.sort();
 
 const alert = alertClasses(readFileSync("src/components/ui/alert.tsx", "utf-8"));
+const avatar = avatarClasses(readFileSync("src/components/ui/avatar.tsx", "utf-8"));
 const nav = navClasses(readFileSync("src/components/ui/sidebar.tsx", "utf-8"));
 
 const rows = [];
 const alertRows = [];
 const navRows = [];
+const avatarRows = [];
 let failCount = 0;
 
 for (const file of themeFiles) {
@@ -47,6 +51,10 @@ for (const file of themeFiles) {
 		for (const r of scoreAlerts(tokens, alert)) {
 			if (!r.pass) failCount++;
 			alertRows.push({ theme, mode, ...r });
+		}
+		for (const r of scoreAvatar(tokens, avatar)) {
+			if (!r.pass) failCount++;
+			avatarRows.push({ theme, mode, ...r });
 		}
 		for (const r of scoreNav(tokens, nav)) {
 			if (!r.pass) failCount++;
@@ -115,9 +123,25 @@ ${navRows
 	)
 	.join("\n")}`;
 
-const total = rows.length + alertRows.length + navRows.length;
+const avatarSection = `
+
+## Avatar outline
+
+The border of \`AvatarFallback\`, read from \`src/components/ui/avatar.tsx\`: a
+non-text boundary, held to 3:1.
+
+| Theme | Mode | Pair | Ratio | Min | Result |
+|---|---|---|---:|---:|---|
+${avatarRows
+	.map(
+		(r) =>
+			`| ${r.theme} | ${r.mode} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
+	)
+	.join("\n")}`;
+
+const total = rows.length + alertRows.length + navRows.length + avatarRows.length;
 const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
-writeFileSync(OUT_FILE, header + body + alertSection + navSection + footer);
+writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
 if (failCount > 0) process.exitCode = 1;

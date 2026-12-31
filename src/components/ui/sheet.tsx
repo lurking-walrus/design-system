@@ -47,10 +47,11 @@ export function SheetContent({ side, className, children, ...props }: SheetConte
 		<SheetPrimitive.Portal>
 			<SheetPrimitive.Overlay className={dialogOverlayClasses} />
 			<SheetPrimitive.Content className={cn(sheetVariants({ side }), className)} {...props}>
-				{children}
+				{/* Before the children, so tab and reading order match what is seen. It is
+				    also the first control, so it takes the focus on open. */}
 				<SheetPrimitive.Close
 					className={cn(
-						"absolute right-1.5 top-1.5 inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground",
+						"absolute right-1.5 top-1.5 z-10 inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground",
 						"md:pointer-fine:right-4 md:pointer-fine:top-3.5 md:pointer-fine:size-9",
 						"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 					)}
@@ -58,6 +59,7 @@ export function SheetContent({ side, className, children, ...props }: SheetConte
 					<X className="size-4" />
 					<span className="sr-only">Close</span>
 				</SheetPrimitive.Close>
+				{children}
 			</SheetPrimitive.Content>
 		</SheetPrimitive.Portal>
 	);

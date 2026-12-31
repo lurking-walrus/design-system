@@ -410,4 +410,40 @@ in a `Sidebar` and in the header of an `AppShell`.
 | warm | dark | header | inactive | `muted-foreground` on `background` | 7.68:1 | 4.5:1 | ✅ pass |
 | warm | dark | header | hover | `accent-foreground` on `accent/50` | 12.53:1 | 4.5:1 | ✅ pass |
 
-All 378 pairs meet their threshold.
+## Avatar outline
+
+The border of `AvatarFallback`, read from `src/components/ui/avatar.tsx`: a
+non-text boundary, held to 3:1.
+
+| Theme | Mode | Pair | Ratio | Min | Result |
+|---|---|---|---:|---:|---|
+| cobalt | light | `muted-foreground` on `card` | 5.90:1 | 3.0:1 | ✅ pass |
+| cobalt | light | `muted-foreground` on `background` | 5.73:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `muted-foreground` on `card` | 6.65:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `muted-foreground` on `background` | 7.18:1 | 3.0:1 | ✅ pass |
+| gestplate | light | `muted-foreground` on `card` | 5.13:1 | 3.0:1 | ✅ pass |
+| gestplate | light | `muted-foreground` on `background` | 4.91:1 | 3.0:1 | ✅ pass |
+| gestplate | dark | `muted-foreground` on `card` | 6.46:1 | 3.0:1 | ✅ pass |
+| gestplate | dark | `muted-foreground` on `background` | 7.16:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `muted-foreground` on `card` | 5.01:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `muted-foreground` on `background` | 5.01:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `muted-foreground` on `card` | 5.89:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `muted-foreground` on `background` | 6.92:1 | 3.0:1 | ✅ pass |
+| spartan | light | `muted-foreground` on `card` | 5.01:1 | 3.0:1 | ✅ pass |
+| spartan | light | `muted-foreground` on `background` | 5.01:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `muted-foreground` on `card` | 5.89:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `muted-foreground` on `background` | 6.92:1 | 3.0:1 | ✅ pass |
+| sprout | light | `muted-foreground` on `card` | 5.42:1 | 3.0:1 | ✅ pass |
+| sprout | light | `muted-foreground` on `background` | 5.21:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `muted-foreground` on `card` | 6.35:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `muted-foreground` on `background` | 7.42:1 | 3.0:1 | ✅ pass |
+| walrus | light | `muted-foreground` on `card` | 6.71:1 | 3.0:1 | ✅ pass |
+| walrus | light | `muted-foreground` on `background` | 6.48:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `muted-foreground` on `card` | 7.44:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `muted-foreground` on `background` | 8.04:1 | 3.0:1 | ✅ pass |
+| warm | light | `muted-foreground` on `card` | 5.28:1 | 3.0:1 | ✅ pass |
+| warm | light | `muted-foreground` on `background` | 5.14:1 | 3.0:1 | ✅ pass |
+| warm | dark | `muted-foreground` on `card` | 6.85:1 | 3.0:1 | ✅ pass |
+| warm | dark | `muted-foreground` on `background` | 7.68:1 | 3.0:1 | ✅ pass |
+
+All 406 pairs meet their threshold.

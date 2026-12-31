@@ -281,3 +281,33 @@ export function scoreNav(tokens, { sidebar, states }) {
 	}
 	return results;
 }
+
+/** Read the outline AvatarFallback draws out of avatar.tsx's source, like alertClasses. */
+export function avatarClasses(source) {
+	const fallback = source.match(/function AvatarFallback\([\s\S]*?cn\(\s*"([^"]*)"/)?.[1];
+	if (fallback === undefined) {
+		throw new Error("Could not read the AvatarFallback's classes from avatar.tsx");
+	}
+	return fallback;
+}
+
+/**
+ * Score that outline for one mode's token map against the surfaces an Avatar
+ * sits on. The fill alone can be the same color as the surface.
+ */
+export function scoreAvatar(tokens, fallback) {
+	const srgb = (name) => {
+		const value = tokens.get(name);
+		if (value === undefined) throw new Error(`Avatar uses a missing token: --${name}`);
+		return parseOklch(value);
+	};
+	const border = colorClass(fallback, "border", tokens);
+	if (!border) throw new Error("AvatarFallback has no border color");
+	return ["card", "background"].map((place) => {
+		const bg = toSrgb(srgb(place));
+		const color = srgb(border.token);
+		const fg = composite(toSrgb(color), color.alpha * border.alpha, bg);
+		const ratio = luminanceRatio(srgbLuminance(fg), srgbLuminance(bg));
+		return { place, fg: border.token, bg: place, ratio, minRatio: 3, pass: ratio >= 3 };
+	});
+}

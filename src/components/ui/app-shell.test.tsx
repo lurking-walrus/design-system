@@ -49,6 +49,21 @@ describe("AppShell", () => {
 		expect(screen.getAllByRole("navigation")).toHaveLength(1);
 	});
 
+	it("focuses Close and shows the current page's link when the sheet opens", async () => {
+		const scrollIntoView = vi.fn();
+		Element.prototype.scrollIntoView = scrollIntoView;
+		try {
+			render(<AppShell sidebar={sidebar}>Page</AppShell>);
+			scrollIntoView.mockClear();
+			const { sheet } = await openMenu();
+			expect(document.activeElement).toBe(sheet.getByRole("button", { name: "Close" }));
+			expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest" });
+			expect(scrollIntoView.mock.contexts[0]).toBe(sheet.getByRole("link", { name: "Overview" }));
+		} finally {
+			Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+		}
+	});
+
 	it("starts with a skip link that moves the focus to main and keeps the URL", async () => {
 		render(<AppShell sidebar={sidebar}>Page</AppShell>);
 		await userEvent.tab();

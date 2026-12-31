@@ -103,11 +103,13 @@ const invoices = [
 /** A full page in the shell. The links only change the hash, so the demo stays on one page. */
 export default function AppShellDemo() {
 	const [page, setPage] = useState("Overview");
+	// Controlled: the phone sheet unmounts its copy of the sidebar when it closes.
+	const [company, setCompany] = useState("acme");
 
 	const sidebar = (
 		<Sidebar>
 			<SidebarHeader>
-				<Select defaultValue="acme">
+				<Select value={company} onValueChange={setCompany}>
 					<SelectTrigger aria-label="Company">
 						<SelectValue />
 					</SelectTrigger>

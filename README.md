@@ -161,6 +161,8 @@ Without a router, `NavItem` is a plain anchor:
   closes it.
 - `SidebarHeader` and `SidebarFooter` stay in place while the links scroll: use them for
   an account switcher or a user menu.
+- Keep state inside the sidebar controlled by your app (a select's value, an open
+  section): the phone sheet unmounts it when closed.
 - For top navigation, leave out `sidebar` and put
   `<nav aria-label="Main" className="flex gap-1 overflow-x-auto">` with `NavItem`s in
   `header`.

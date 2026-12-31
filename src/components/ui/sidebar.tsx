@@ -28,10 +28,26 @@ export function SidebarHeader({ className, ...props }: React.ComponentProps<"div
 	return <div className={cn("flex shrink-0 flex-col gap-2 p-3", className)} {...props} />;
 }
 
-/** The `nav` landmark, named "Main" unless given an `aria-label`. Holds the links and scrolls. */
-export function SidebarContent({ className, ...props }: React.ComponentProps<"nav">) {
+/**
+ * The `nav` landmark, named "Main" unless given an `aria-label`. Holds the links and scrolls.
+ * On mount, which in AppShell's sheet is each time it opens, it scrolls to the current page.
+ */
+export function SidebarContent({ className, ref, ...props }: React.ComponentProps<"nav">) {
+	const navRef = React.useRef<HTMLElement>(null);
+	React.useImperativeHandle(ref, () => navRef.current as HTMLElement, []);
+
+	React.useEffect(() => {
+		const nav = navRef.current;
+		if (!nav) return;
+		// scrollIntoView also scrolls the page, unless all of the nav is in the window.
+		const { top, bottom } = nav.getBoundingClientRect();
+		if (top < 0 || bottom > window.innerHeight) return;
+		nav.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest" });
+	}, []);
+
 	return (
 		<nav
+			ref={navRef}
 			aria-label="Main"
 			className={cn("flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-3", className)}
 			{...props}

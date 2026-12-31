@@ -40,6 +40,13 @@ describe("Sheet", () => {
 		expect(sheet.contains(document.activeElement)).toBe(true);
 	});
 
+	it("has Close first in the DOM, as it is on screen, and focuses it on open", async () => {
+		await openSheet();
+		const close = screen.getByRole("button", { name: "Close" });
+		expect(screen.getByRole("dialog").firstElementChild).toBe(close);
+		expect(document.activeElement).toBe(close);
+	});
+
 	it("closes on Escape and returns the focus to its trigger", async () => {
 		const trigger = await openSheet();
 		await userEvent.keyboard("{Escape}");
