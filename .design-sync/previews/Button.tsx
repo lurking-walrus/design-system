@@ -29,3 +29,12 @@ export const Disabled = () => (
 		</Button>
 	</div>
 );
+
+export const Loading = () => (
+	<div style={row}>
+		<Button loading>Save changes</Button>
+		<Button variant="outline" loading loadingText="Saving">
+			Save
+		</Button>
+	</div>
+);

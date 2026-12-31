@@ -33,6 +33,8 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
+	Skeleton,
+	Spinner,
 	Switch,
 	Table,
 	TableBody,
@@ -92,6 +94,23 @@ export default function DesignSystemPage() {
 						<Settings />
 					</Button>
 					<Button disabled>Disabled</Button>
+				</Section>
+
+				<Section title="Loading">
+					<Spinner size="sm" />
+					<Spinner />
+					<Spinner size="lg" label="Loading report" />
+					<Button loading>Save changes</Button>
+					<Button variant="outline" loading loadingText="Saving">
+						Save
+					</Button>
+					<div aria-busy="true" className="flex w-full max-w-sm items-center gap-3">
+						<Skeleton className="size-9 rounded-full" />
+						<div className="flex flex-1 flex-col gap-2">
+							<Skeleton className="h-4 w-3/4" />
+							<Skeleton className="h-4 w-1/2" />
+						</div>
+					</div>
 				</Section>
 
 				<Section title="Badges">
