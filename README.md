@@ -12,6 +12,8 @@ component, all seven feels, light and dark, from one page. No install required.
 Moving an existing app onto the library? Follow the
 [adoption guide](./docs/ADOPTION.md).
 Every product's interface must meet the [UI standard](./docs/UI-STANDARD.md).
+`pnpm exec design-system-check` checks an app's source against it, in CI too; see
+[Check your app](./docs/ADOPTION.md#check-your-app).
 
 ```bash
 pnpm add @kornorg/design-system   # workspace / git / published dependency

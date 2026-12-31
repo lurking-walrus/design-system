@@ -1,6 +1,6 @@
 # Adoption guide
 
-How to move an existing app onto `@kornorg/design-system`. Written for version 0.15.0.
+How to move an existing app onto `@kornorg/design-system`. Written for version 0.18.0.
 
 The rules the finished interface must meet are in the [UI standard](./UI-STANDARD.md).
 
@@ -9,7 +9,7 @@ The rules the finished interface must meet are in the [UI standard](./UI-STANDAR
 3. [App shell](#3-app-shell)
 4. [States every page needs](#4-states-every-page-needs)
 5. [Forms](#5-forms)
-6. [Migration checklist](#6-migration-checklist)
+6. [Migration checklist](#6-migration-checklist) and [checking your app](#check-your-app)
 7. [Don't](#7-dont)
 8. [Not React](#8-not-react)
 
@@ -586,7 +586,8 @@ Do these in order. Ship each step on its own if you can.
 5. **Page by page.** Replace raw colours and raw elements with the tables below. Check
    each page in light and dark, on a phone and with the keyboard.
 
-To find what is left (adjust `src`):
+To find what is left, [check your app](#check-your-app). Without installing, this is a rough
+search (adjust `src`):
 
 ```bash
 grep -rnE '(bg|text|border|ring|fill|stroke|divide|outline|from|via|to)-(white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)\b' src
@@ -643,6 +644,111 @@ background is below 4.5:1 in every theme, and success text is in several.
 There is no component yet for radio groups or dropdown menus. Keep your own,
 styled with the tokens. For labels, help and error text, use `Field` (see
 [Forms](#5-forms)).
+
+### Check your app
+
+`design-system-check` reads your source and reports what breaks the source-checkable rules of
+the [UI standard](./UI-STANDARD.md). It comes with the package (0.18.0 or later), needs only
+Node 20, and changes none of your code.
+
+```bash
+pnpm add @kornorg/design-system
+pnpm exec design-system-check --update-baseline   # once: records what is there today
+git add design-system-baseline.json
+```
+
+With npm, use `npx design-system-check`. It checks the current directory, or the one you name.
+In CI, after installing:
+
+```yaml
+- run: pnpm exec design-system-check
+```
+
+| Rule id | UI standard | Finds |
+|---|---|---|
+| `palette-class` | 2.1 | Palette classes such as `bg-red-600` |
+| `raw-colour` | 2.1 | Hex, `rgb()`, `hsl()` and `oklch()` values outside theme files |
+| `arbitrary-spacing` | 1.14 | `p-[13px]`, `gap-[7px]` and the like |
+| `raw-control` | 3.6, 6.1 | `<button>`, `<input>`, `<textarea>`, `<select>`, `<label>` |
+| `status-text` | 2.8 | `text-success`, `text-warning`, `text-destructive`, except on icons |
+| `window-confirm` | 5.10 | `window.confirm()`, `confirm()`, `alert()` |
+| `double-tailwind` | section 1 here | A complete stylesheet beside your own Tailwind build |
+| `class-name-colour-test` | 9.1 | `toHaveClass()` with a colour class (a warning) |
+
+Test files are checked only by `class-name-colour-test`, `double-tailwind` and the disable
+comments. `node_modules`, `dist`, `build`, `out`, `coverage`, `public`, `vendor`, dot
+directories, `*.d.ts`, `*.min.*` and `*.config.*` are skipped.
+
+**Burning the baseline down.** The baseline counts violations per file and rule. A run fails
+when a count goes up, or a new file has violations, and lists everything of that rule in that
+file. Fix a file, run `--update-baseline`, and commit both: counts only go down. `--strict`
+shows everything that is left. A moved or renamed file counts as new: run
+`--update-baseline --allow-increase` and review the diff of the baseline. The same flag
+accepts new violations on purpose, for example after upgrading the package adds a check.
+
+**Config** is optional: `design-system-check.config.json`, or a `"design-system-check"` key in
+`package.json`.
+
+```json
+{
+  "include": ["src"],
+  "exclude": ["src/legacy", "**/*.stories.tsx"],
+  "themeFiles": ["src/brand.css"],
+  "rules": { "raw-control": "warn", "status-text": "off" }
+}
+```
+
+A pattern without `*` is a path or directory prefix. `*` matches within one name and `**`
+across directories. Theme files may hold colour values: `themes/` directories, `theme.css`,
+`*.theme.css`, `tokens.css` and your `themeFiles`. Custom property definitions in any CSS file
+are also allowed.
+
+**One exception** is a comment on the line above, with a reason. Without a reason it does not
+apply, and is itself reported.
+
+```ts
+// design-system-check-disable-next-line raw-colour -- the partner's brand colour
+const partner = "#ff6600";
+```
+
+**Exit codes:** 0 pass, 1 violations, 2 usage or config error.
+
+**`--json`** prints this, for agents and scripts. Fields are only added within a
+`schemaVersion`.
+
+```ts
+{
+  schemaVersion: 1;
+  ok: boolean;
+  mode: "baseline" | "no-baseline" | "strict" | "update-baseline";
+  filesScanned: number;
+  totals: {
+    errors: number;
+    warnings: number;
+    failing: number; // errors that fail this run
+    byRule: Record<string, number>;
+  };
+  violations: {
+    file: string; // relative to the checked directory, with "/"
+    line: number; // from 1
+    column: number; // from 1
+    rule: string;
+    uiRule: string;
+    severity: "error" | "warn";
+    match: string;
+    hint: string;
+    new: boolean; // true: its file and rule are over the allowed count
+  }[];
+  improved: { file: string; rule: string; baseline: number; current: number }[];
+}
+```
+
+With exit code 2 nothing is printed on stdout; the message is on stderr.
+
+It reads text, not a parsed program. It misses class names built from parts
+(`` `bg-${colour}-500` ``), named CSS colours (`red`), inline spacing in `style`, and status
+colour kept in a variable and put on text elsewhere. It can flag a `text-success` that reaches
+an icon through a variable.
 
 ## 7. Don't
 
