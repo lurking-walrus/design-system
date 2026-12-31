@@ -202,6 +202,9 @@ export default function DesignSystemPage() {
 						<Button asChild variant="outline">
 							<Link href="/design-system/field">See Field: help, errors and required</Link>
 						</Button>
+						<Button asChild variant="outline">
+							<Link href="/design-system/toast">See Toast: saved, failed and undo</Link>
+						</Button>
 					</div>
 				</Section>
 

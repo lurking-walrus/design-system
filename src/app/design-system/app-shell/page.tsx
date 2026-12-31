@@ -51,6 +51,8 @@ import {
 	TableHeader,
 	TableRow,
 	ThemeToggle,
+	Toaster,
+	toast,
 } from "@/components/ui";
 import { FeelPicker, FeelScript } from "../feel-picker";
 import "../feel-tokens.css";
@@ -173,7 +175,9 @@ export default function AppShellDemo() {
 					description="What needs your attention this week."
 					actions={
 						<>
-							<Button variant="outline">Export</Button>
+							<Button variant="outline" onClick={() => toast.success("Export started")}>
+								Export
+							</Button>
 							<Button>New invoice</Button>
 						</>
 					}
@@ -227,6 +231,7 @@ export default function AppShellDemo() {
 					</Table>
 				</PageSection>
 			</AppShell>
+			<Toaster />
 		</>
 	);
 }
