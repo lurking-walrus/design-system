@@ -60,6 +60,7 @@ export default function FieldPage() {
 					<Input />
 				</Field>
 				<Field label="Website">
+					{/* design-system-check-disable-next-line raw-control -- shows Field with a native input */}
 					<input className="h-9 rounded-md border border-input bg-background px-3 text-sm" />
 				</Field>
 			</Section>

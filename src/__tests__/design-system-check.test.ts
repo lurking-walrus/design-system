@@ -63,7 +63,18 @@ describe("raw-colour", () => {
 	it.each([
 		'const c = "#fff";',
 		'const c = "#1A2B3C";',
-		'const c = "#333";',
+		'const color = "#333";',
+		'<div style={{ color: "#111" }} />',
+		'<div style={{ backgroundColor: open ? "#111" : "#222222" }} />',
+		'<Icon color="#000" />',
+		'<circle stroke={"#000"} />',
+		'const theme = { colors: ["#000", "#111"] };',
+		'const s = "color: #111";',
+		'const s = "border-top: 1px solid #222";',
+		'const s = "1px solid #333";',
+		'const s = "linear-gradient(90deg, #000 0%, #fff 100%)";',
+		"const s = `\n  .a { color: #333; }\n`;",
+		'ctx.fillStyle = "#000000";',
 		'<div style={{ border: "1px solid #333" }} />',
 		'<div className="bg-[#123456]" />',
 		'const c = "rgb(0 0 0 / 50%)";',
@@ -72,7 +83,29 @@ describe("raw-colour", () => {
 		'const c = "oklch(0.5 0.1 200)";',
 		'<path fill="#000" d="M0 0h1" />',
 	])("finds %s", (source) => {
-		expect(rules(source)).toEqual(["raw-colour"]);
+		expect(new Set(rules(source))).toEqual(new Set(["raw-colour"]));
+	});
+
+	it.each([
+		'const title = "3 items waiting on you (#155)";',
+		'const note = "see #307";',
+		'const note = "PR #1234";',
+		'const ref = "#266";',
+		'const refs = ["#266", "#267"];',
+		'const row = { issue: "#266", title: "Follow up (#267)" };',
+		'const note = "Background: merged in #155";',
+		'<Row label="#1234" />',
+		'<div style={{ color: "red" }} title="#123456" />',
+		"const s = `Closes #155, #266`;",
+	])("reads an all-digit token as a reference: %s", (source) => {
+		expect(rules(source)).toEqual([]);
+	});
+
+	it("counts each digit-only colour in a gradient", () => {
+		expect(matches('const s = { background: "linear-gradient(#000, #111)" };')).toEqual([
+			"#000",
+			"#111",
+		]);
 	});
 
 	it("finds CSS values", () => {
@@ -272,6 +305,15 @@ describe("baseline", () => {
 		app.write("src/a.ts", red(3));
 		expect(app.json()).toMatchObject({ status: 1, totals: { errors: 3, failing: 3 } });
 
+		const up = app.cli();
+		expect(up.stdout).toContain(
+			"src/a.ts  palette-class: 2 → 3 (+1), one or more of these are new",
+		);
+		expect(up.stdout).toContain("FAIL: 1 over the baseline.");
+		expect(app.json().overBaseline).toEqual([
+			{ file: "src/a.ts", rule: "palette-class", baseline: 2, current: 3, excess: 1 },
+		]);
+
 		app.write("src/a.ts", red(1));
 		const down = app.cli();
 		expect(down.status).toBe(0);
@@ -286,6 +328,10 @@ describe("baseline", () => {
 		app.write("b.ts", red(1));
 		app.write("a.ts", `${red(1)}alert(1);\n`);
 		expect(app.json().totals.failing).toBe(2);
+		// Only the rules that went up are listed; a.ts's recorded class is not.
+		const out = app.cli().stdout;
+		expect(out).toContain("a.ts  window-confirm: 0 → 1 (+1)");
+		expect(out).not.toContain("a.ts:1:");
 		expect(app.cli("--update-baseline").status).toBe(1);
 		expect(app.baseline()).toEqual({ "a.ts": { "palette-class": 1 } });
 		expect(app.cli("--update-baseline", "--allow-increase").status).toBe(0);
@@ -310,6 +356,7 @@ describe("the command", () => {
 			"filesScanned",
 			"totals",
 			"violations",
+			"overBaseline",
 			"improved",
 		]);
 		expect(Object.keys(result.violations[0])).toEqual([
@@ -384,10 +431,13 @@ describe("the command", () => {
 		expect(project({}).cli("--help").status).toBe(0);
 	});
 
-	it("passes on this package's own source", () => {
+	it.each([
 		// The library is what renders the raw controls, so that rule cannot apply to it.
-		const config = join(temp, "dogfood.json");
-		writeFileSync(config, JSON.stringify({ rules: { "raw-control": "off" } }));
+		["its components", { include: ["components/ui"], rules: { "raw-control": "off" } }],
+		["everything else", { exclude: ["components/ui"] }],
+	])("passes on this package's own source: %s", (_, settings) => {
+		const config = join(temp, `dogfood-${projects++}.json`);
+		writeFileSync(config, JSON.stringify(settings));
 		const result = spawnSync(
 			process.execPath,
 			[CLI, join(__dirname, ".."), "--strict", "--config", config, "--json"],

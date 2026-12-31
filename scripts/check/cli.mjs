@@ -37,15 +37,25 @@ function parse(args) {
 	return { options, json };
 }
 
+function printViolation(v) {
+	const level = v.severity === "warn" ? "warning " : "";
+	console.log(`${v.file}:${v.line}:${v.column}  ${level}${v.rule} (${v.uiRule})  ${v.match}`);
+	console.log(`    ${v.hint}`);
+}
+
 function print(result) {
-	// Under a baseline, list what failed; warnings and strict runs list everything.
-	const shown = result.violations.filter((v) => v.new || v.severity === "warn");
-	for (const v of shown) {
-		const level = v.severity === "warn" ? "warning " : "";
-		console.log(`${v.file}:${v.line}:${v.column}  ${level}${v.rule} (${v.uiRule})  ${v.match}`);
-		console.log(`    ${v.hint}`);
+	const comparing = result.mode === "baseline" || result.mode === "update-baseline";
+	// Under a baseline, list what went up; warnings and strict runs list everything.
+	for (const over of result.overBaseline) {
+		const { file, rule, baseline, current, excess } = over;
+		console.log(`${file}  ${rule}: ${baseline} → ${current} (+${excess}), one or more of these are new`);
+		for (const v of result.violations)
+			if (v.file === file && v.rule === rule) printViolation(v);
+		console.log("");
 	}
-	if (shown.length) console.log("");
+	const rest = result.violations.filter((v) => v.severity === "warn" || (!comparing && v.new));
+	rest.forEach(printViolation);
+	if (rest.length) console.log("");
 	const { errors, warnings, failing, byRule } = result.totals;
 	for (const [rule, n] of Object.entries(byRule).sort((a, b) => b[1] - a[1]))
 		console.log(`  ${String(n).padStart(5)}  ${rule}`);
@@ -55,7 +65,10 @@ function print(result) {
 			`Fewer violations than the baseline in ${result.improved.length} places. Run design-system-check --update-baseline and commit ${BASELINE_FILE}.`,
 		);
 	if (failing) {
-		console.log(`FAIL: ${failing} violations in files that have more than allowed.`);
+		const excess = result.overBaseline.reduce((sum, over) => sum + over.excess, 0);
+		console.log(
+			comparing ? `FAIL: ${excess} over the baseline.` : `FAIL: ${failing} violations.`,
+		);
 		if (result.mode === "no-baseline")
 			console.log("To adopt gradually, run design-system-check --update-baseline once.");
 	} else console.log("PASS");

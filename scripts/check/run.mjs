@@ -164,6 +164,14 @@ export function run({ root, configPath, strict = false, update = false, allowInc
 		...v,
 		new: v.severity === "error" && current[v.file][v.rule] > allowed(v.file, v.rule),
 	}));
+	// Only a baseline can be exceeded; without one every error simply fails.
+	const overBaseline = [];
+	for (const [file, rules] of Object.entries(baseline ? current : {})) {
+		for (const [rule, n] of Object.entries(rules)) {
+			const before = allowed(file, rule);
+			if (n > before) overBaseline.push({ file, rule, baseline: before, current: n, excess: n - before });
+		}
+	}
 	const improved = [];
 	for (const [file, rules] of Object.entries(baseline ?? {})) {
 		for (const [rule, n] of Object.entries(rules)) {
@@ -187,6 +195,7 @@ export function run({ root, configPath, strict = false, update = false, allowInc
 			byRule,
 		},
 		violations: reported,
+		overBaseline,
 		improved,
 	};
 }

@@ -71,6 +71,33 @@ const COLOUR_FN_RE = /(?<![\w-])(?:rgba?|hsla?|oklch)\((?!\s*(?:var\(|from\s|\$|
 /** Attributes whose values are never colours, though they may look like one. */
 const NOT_COLOUR_ATTRIBUTE = /(?:^|[\s<{])(?:href|to|id|htmlFor|xlinkHref|d|data-testid|aria-controls)\s*(?:=\s*\{?|:)\s*["'`]$/;
 
+/**
+ * `#155` in a string is usually an issue or PR number. An all-digit token is a
+ * colour only where the code around it says so.
+ */
+const COLOUR_KEY =
+	"(?:[\\w-]*colou?rs?|fill(?:Style)?|stroke(?:Style)?|background(?:-?image)?|bg|border(?:-?(?:top|right|bottom|left))?|outline|(?:box|text)-?shadow|accent|caret)";
+/** The string is that key's value: `color: "`, `fill={"`, `colors: ["#a11", "`. */
+const COLOUR_VALUE_OF = new RegExp(
+	`(?<![\\w-])${COLOUR_KEY}["']?\\s*(?:=(?!=)|:)\\s*[{[]?\\s*(?:(?:["'\`][^"'\`\\n]*["'\`]|[\\w.!]+)\\s*(?:,|\\?\\??|:|\\|\\||&&)\\s*)*["'\`]$`,
+	"i",
+);
+/** Inside the string: `color: #111`, `border: 1px solid #333`, `bg-[#123456]`. */
+const COLOUR_DECLARATION = new RegExp(
+	`(?<![\\w-])${COLOUR_KEY}\\s*[:=]\\s*["']?(?:(?:-?[\\d.]+(?:px|r?em|%|deg)?|solid|dashed|dotted|inset|to (?:top|right|bottom|left)|#[0-9a-fA-F]+|[a-z-]+\\()[\\s,]*)*$`,
+	"i",
+);
+const DIGIT_COLOUR_BEFORE = new RegExp(`(?:${COLOUR_PREFIX})-\\[[^\\]\\s]*$|(?:solid|dashed|dotted|\\dpx)\\s+$`);
+/** Anything else in the string that can only be CSS. */
+const SURELY_CSS =
+	/#(?=\d*[a-fA-F])(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|(?<![\w-])(?:rgba?|hsla?|oklch)\(|(?<![\w-])(?:color|background-color|border-color|margin|padding|font-size|display)\s*:[^;{}\n]*;/;
+
+const digitsAreColour = (value, before, outside) =>
+	COLOUR_VALUE_OF.test(outside) ||
+	COLOUR_DECLARATION.test(before) ||
+	DIGIT_COLOUR_BEFORE.test(before) ||
+	SURELY_CSS.test(value);
+
 /** A sentence, not a class list: class names are lower case and unpunctuated. */
 const isProse = (value) => /(?:^|\s)[A-Z][a-z]|[a-zA-Z][.,?](?:\s|$)|[a-z]'[a-z]/.test(value);
 
@@ -190,9 +217,8 @@ export function checkSource(path, source, { themeFile = false } = {}) {
 							const before = string.value.slice(0, m.index);
 							// URL fragments, HTML entities and `url(#id)`.
 							if (/[\w/&.?=-]$|url\($/.test(before) && !/=$/.test(before)) continue;
-							// `#123` in a sentence is an issue number.
-							if (/^#\d{3,4}$/.test(m[0]) && before && !/(?:[:(,[=]|solid|dashed|dotted|px)\s*$/.test(before))
-								continue;
+							const outside = source.slice(Math.max(0, string.start - 200), string.start);
+							if (/^#\d+$/.test(m[0]) && !digitsAreColour(string.value, before, outside)) continue;
 						}
 						add("raw-colour", index, m[0]);
 					}

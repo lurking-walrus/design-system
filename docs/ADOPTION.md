@@ -680,8 +680,22 @@ comments. `node_modules`, `dist`, `build`, `out`, `coverage`, `public`, `vendor`
 directories, `*.d.ts`, `*.min.*` and `*.config.*` are skipped.
 
 **Burning the baseline down.** The baseline counts violations per file and rule. A run fails
-when a count goes up, or a new file has violations, and lists everything of that rule in that
-file. Fix a file, run `--update-baseline`, and commit both: counts only go down. `--strict`
+when a count goes up, or a new file has violations. It lists every violation of that rule in
+that file, because the baseline stores counts, not lines:
+
+```text
+src/app/page.tsx  palette-class: 1 → 2 (+1), one or more of these are new
+src/app/page.tsx:4:19  palette-class (2.1)  bg-red-600
+    Use a token class such as bg-primary, text-muted-foreground or border-border.
+src/app/page.tsx:5:19  palette-class (2.1)  text-gray-500
+    Use a token class such as bg-primary, text-muted-foreground or border-border.
+
+      2  palette-class
+2 errors, 0 warnings in 12 files.
+FAIL: 1 over the baseline.
+```
+
+Fix a file, run `--update-baseline`, and commit both: counts only go down. `--strict`
 shows everything that is left. A moved or renamed file counts as new: run
 `--update-baseline --allow-increase` and review the diff of the baseline. The same flag
 accepts new violations on purpose, for example after upgrading the package adds a check.
@@ -739,16 +753,18 @@ const partner = "#ff6600";
     hint: string;
     new: boolean; // true: its file and rule are over the allowed count
   }[];
+  overBaseline: { file: string; rule: string; baseline: number; current: number; excess: number }[]; // empty without a baseline
   improved: { file: string; rule: string; baseline: number; current: number }[];
 }
 ```
 
 With exit code 2 nothing is printed on stdout; the message is on stderr.
 
-It reads text, not a parsed program. It misses class names built from parts
-(`` `bg-${colour}-500` ``), named CSS colours (`red`), inline spacing in `style`, and status
-colour kept in a variable and put on text elsewhere. It can flag a `text-success` that reaches
-an icon through a variable.
+It reads text, not a parsed program, so it misses class names built at runtime
+(`` `bg-${colour}-500` ``), named CSS colours (`red`) and colours held in variables (inline
+spacing in `style` too). It can flag a `text-success` that reaches an icon through a variable.
+A `#` token of digits only, such as `#155`, is read as an issue number unless a colour
+property, a CSS declaration or a `.css` file says it is a colour.
 
 ## 7. Don't
 
