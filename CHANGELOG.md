@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-31
+
+### Fixed
+
+- `Alert`: title and description text in the `destructive`, `success` and `warning`
+  variants now uses the `foreground` color, so it meets WCAG AA (4.5:1) in every theme,
+  light and dark. Light-mode warning text was about 1.7 to 2.1:1. The variant color is
+  still carried by the icon, the border and the tinted background.
+
 ## [0.10.0] - 2026-12-31
 
 ### Added

@@ -12,15 +12,31 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { scoreThemeMode, tokensInBlock } from "../../scripts/lib/color-contrast.mjs";
+import {
+	alertClasses,
+	scoreAlerts,
+	scoreThemeMode,
+	tokensInBlock,
+} from "../../scripts/lib/color-contrast.mjs";
 
 const THEMES_DIR = join(__dirname, "../styles/themes");
 
 const themeFiles = readdirSync(THEMES_DIR).filter((file) => file.endsWith(".css"));
 
+const alert = alertClasses(readFileSync(join(__dirname, "../components/ui/alert.tsx"), "utf-8"));
+
 describe("theme token contrast (WCAG 2.1 AA)", () => {
 	it("found theme files to check", () => {
 		expect(themeFiles.length).toBeGreaterThan(0);
+	});
+
+	it("read every Alert variant", () => {
+		expect(alert.variants.map((v) => v.name)).toEqual([
+			"default",
+			"destructive",
+			"success",
+			"warning",
+		]);
 	});
 
 	for (const file of themeFiles) {
@@ -42,6 +58,13 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 				it.each(results)("`$fg` on `$bg` meets $minRatio:1", ({ ratio, minRatio, pass }) => {
 					expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
 				});
+
+				it.each(scoreAlerts(tokens, alert))(
+					"Alert $variant $part (`$fg` on `$bg`) meets $minRatio:1",
+					({ ratio, minRatio, pass }) => {
+						expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
+					},
+				);
 			});
 		}
 	}

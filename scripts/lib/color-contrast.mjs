@@ -66,13 +66,33 @@ export function relativeLuminance(oklchValue) {
 	return 0.2126 * clamp01(r) + 0.7152 * clamp01(g) + 0.0722 * clamp01(b);
 }
 
-/** WCAG contrast ratio between two oklch() values, in the range [1, 21]. */
-export function contrastRatio(oklchA, oklchB) {
-	const lA = relativeLuminance(oklchA);
-	const lB = relativeLuminance(oklchB);
+const luminanceRatio = (lA, lB) => {
 	const lighter = Math.max(lA, lB);
 	const darker = Math.min(lA, lB);
 	return (lighter + 0.05) / (darker + 0.05);
+};
+
+/** WCAG contrast ratio between two oklch() values, in the range [1, 21]. */
+export function contrastRatio(oklchA, oklchB) {
+	return luminanceRatio(relativeLuminance(oklchA), relativeLuminance(oklchB));
+}
+
+// Browsers blend translucent colors on the gamma-encoded sRGB values, so the
+// compositing below happens there and luminance is linearized again after.
+const encodeSrgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+const decodeSrgb = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+
+function toSrgb(oklchValue) {
+	const { r, g, b } = oklchToLinearSrgb(oklchValue);
+	return [r, g, b].map((v) => encodeSrgb(clamp01(v)));
+}
+
+/** `top` at `alpha` over the opaque sRGB color `bottom`. */
+const composite = (top, alpha, bottom) => top.map((v, i) => v * alpha + bottom[i] * (1 - alpha));
+
+function srgbLuminance(rgb) {
+	const [r, g, b] = rgb.map(decodeSrgb);
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
 /**
@@ -126,6 +146,80 @@ export function scoreThemeMode(tokens) {
 		if (fgValue === undefined || bgValue === undefined) continue;
 		const ratio = contrastRatio(parseOklch(fgValue), parseOklch(bgValue));
 		results.push({ fg, bg, ratio, minRatio, pass: ratio >= minRatio });
+	}
+	return results;
+}
+
+// The classes on one side of a `text-` / `bg-` utility that names a color token,
+// with its optional `/NN` opacity. Prefixed utilities (`[&>svg]:text-x`) don't
+// match: they don't color the Alert's own text or surface.
+function colorClass(classes, prefix, tokens) {
+	let found;
+	for (const cls of classes.split(/\s+/)) {
+		const match = cls.match(new RegExp(`^${prefix}-([a-z-]+?)(?:/(\\d+))?$`));
+		if (match && (tokens === undefined || tokens.has(match[1]))) {
+			found = { token: match[1], alpha: match[2] === undefined ? 1 : Number(match[2]) / 100 };
+		}
+	}
+	return found;
+}
+
+/**
+ * Read what the Alert renders out of alert.tsx's source (node can't import a
+ * .tsx file, and a hand-kept list of pairs would not notice a class change):
+ * each variant's classes, plus those of AlertTitle and AlertDescription.
+ */
+export function alertClasses(source) {
+	const block = source.match(/variants:\s*{\s*variant:\s*{([\s\S]*?)\n\t\t\t},/)?.[1];
+	const partClasses = (name) =>
+		source.match(new RegExp(`function ${name}\\([\\s\\S]*?cn\\("([^"]*)"`))?.[1];
+	const title = partClasses("AlertTitle");
+	const description = partClasses("AlertDescription");
+	const variants = [...(block ?? "").matchAll(/(\w+):\s*"([^"]*)"/g)].map(([, name, classes]) => ({
+		name,
+		classes,
+	}));
+	if (variants.length === 0 || title === undefined || description === undefined) {
+		throw new Error("Could not read the Alert's classes from alert.tsx");
+	}
+	return { variants, parts: { title, description } };
+}
+
+/**
+ * Score the text of every Alert variant for one mode's token map: title and
+ * description, each on the variant's (possibly translucent) surface blended
+ * over the page background, including any opacity on the part itself.
+ */
+export function scoreAlerts(tokens, { variants, parts }) {
+	const token = (name) => {
+		const value = tokens.get(name);
+		if (value === undefined) throw new Error(`Alert uses a missing token: --${name}`);
+		return parseOklch(value);
+	};
+	const page = toSrgb(token("background"));
+	const results = [];
+	for (const { name, classes } of variants) {
+		const surface = colorClass(classes, "bg", tokens);
+		const text = colorClass(classes, "text", tokens);
+		if (!surface || !text) throw new Error(`Alert variant "${name}" has no bg- or text- color`);
+		const bg = composite(toSrgb(token(surface.token)), surface.alpha, page);
+		for (const [part, partClassNames] of Object.entries(parts)) {
+			const color = colorClass(partClassNames, "text", tokens) ?? text;
+			const opacity = Number(partClassNames.match(/(?:^|\s)opacity-(\d+)(?:\s|$)/)?.[1] ?? 100) / 100;
+			const alpha = color.alpha * opacity;
+			const fg = composite(toSrgb(token(color.token)), alpha, bg);
+			const ratio = luminanceRatio(srgbLuminance(fg), srgbLuminance(bg));
+			const suffix = (a) => (a === 1 ? "" : `/${Math.round(a * 100)}`);
+			results.push({
+				variant: name,
+				part,
+				fg: `${color.token}${suffix(alpha)}`,
+				bg: `${surface.token}${suffix(surface.alpha)}`,
+				ratio,
+				minRatio: 4.5,
+				pass: ratio >= 4.5,
+			});
+		}
 	}
 	return results;
 }

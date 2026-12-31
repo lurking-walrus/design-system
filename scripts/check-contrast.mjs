@@ -6,7 +6,12 @@
 // recorded table; run it after changing any theme's color tokens.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { scoreThemeMode, tokensInBlock } from "./lib/color-contrast.mjs";
+import {
+	alertClasses,
+	scoreAlerts,
+	scoreThemeMode,
+	tokensInBlock,
+} from "./lib/color-contrast.mjs";
 
 const THEMES_DIR = "src/styles/themes";
 const OUT_FILE = "docs/accessibility/contrast.md";
@@ -15,7 +20,10 @@ const themeFiles = readdirSync(THEMES_DIR)
 	.filter((f) => f.endsWith(".css"))
 	.sort();
 
+const alert = alertClasses(readFileSync("src/components/ui/alert.tsx", "utf-8"));
+
 const rows = [];
+const alertRows = [];
 let failCount = 0;
 
 for (const file of themeFiles) {
@@ -32,6 +40,10 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			rows.push({ theme, mode, ...r });
 		}
+		for (const r of scoreAlerts(tokens, alert)) {
+			if (!r.pass) failCount++;
+			alertRows.push({ theme, mode, ...r });
+		}
 	}
 }
 
@@ -43,7 +55,7 @@ WCAG contrast ratio for every foreground/background token pair defined in
 \`src/styles/themes/*.css\`, for every theme, in both \`:root\` (light) and
 \`.dark\`. \`min\` is the WCAG 2.1 AA threshold that pair is held to — 4.5:1 for
 body text, 3.0:1 for the bold/large UI-accent text these components render
-(button labels, badge text). The same thresholds are asserted in CI by
+(button labels, badge text). Alert text is listed separately below. The same thresholds are asserted in CI by
 \`src/__tests__/theme-contrast.test.ts\`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
 
@@ -53,15 +65,35 @@ Regenerate after changing any theme's color tokens: \`node scripts/check-contras
 |---|---|---|---:|---:|---|
 `;
 
+const result = (r) => (r.pass ? "✅ pass" : "❌ fail");
+
 const body = rows
 	.map(
 		(r) =>
-			`| ${r.theme} | ${r.mode} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${r.pass ? "✅ pass" : "❌ fail"} |`,
+			`| ${r.theme} | ${r.mode} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
 	)
 	.join("\n");
 
-const footer = `\n\n${failCount === 0 ? `All ${rows.length} pairs meet their threshold.` : `${failCount} of ${rows.length} pairs fall short of their threshold.`}\n`;
+const alertSection = `
 
-writeFileSync(OUT_FILE, header + body + footer);
-console.log(`wrote ${rows.length} rows (${failCount} failing) to ${OUT_FILE}`);
+## Alert text
+
+What \`Alert\` renders, read from the classes in \`src/components/ui/alert.tsx\`.
+A translucent surface such as \`warning/5\` is blended over \`background\`, and
+opacity on the text is blended over that surface.
+
+| Theme | Mode | Variant | Part | Pair | Ratio | Min | Result |
+|---|---|---|---|---|---:|---:|---|
+${alertRows
+	.map(
+		(r) =>
+			`| ${r.theme} | ${r.mode} | ${r.variant} | ${r.part} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
+	)
+	.join("\n")}`;
+
+const total = rows.length + alertRows.length;
+const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
+
+writeFileSync(OUT_FILE, header + body + alertSection + footer);
+console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
 if (failCount > 0) process.exitCode = 1;

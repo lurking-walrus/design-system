@@ -9,9 +9,9 @@ const alertVariants = cva(
 			variant: {
 				default: "bg-card text-card-foreground",
 				destructive:
-					"border-destructive/50 text-destructive [&>svg]:text-destructive bg-destructive/5",
-				success: "border-success/50 text-success [&>svg]:text-success bg-success/5",
-				warning: "border-warning/60 text-warning [&>svg]:text-warning bg-warning/5",
+					"border-destructive/50 text-foreground [&>svg]:text-destructive bg-destructive/5",
+				success: "border-success/50 text-foreground [&>svg]:text-success bg-success/5",
+				warning: "border-warning/60 text-foreground [&>svg]:text-warning bg-warning/5",
 			},
 		},
 		defaultVariants: {
