@@ -83,11 +83,16 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 | `Input` | — | — | — |
 | `Label` | — | — | `Label` |
 | `Select` | `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem` | — | `Select` |
+| `Skeleton` | — | — | — |
+| `Spinner` | — | — | — |
 | `Switch` | — | — | `Switch` |
 | `Table` | `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption` | — | — |
 | `Tabs` | `TabsList`, `TabsTrigger`, `TabsContent` | — | `Tabs` |
 | `Textarea` | — | — | — |
 | `Tooltip` | `TooltipTrigger`, `TooltipContent` | `TooltipProvider` (wrap once near the app root) | `Tooltip` |
+
+`Button` takes `loading` (and optionally `loadingText`). `Skeleton` is hidden from
+assistive technology, so set `aria-busy` on the region that is loading.
 
 `ThemeToggle` is also exported as a component — see [Dark mode](#dark-mode) below.
 Where a "Radix primitive" is named, that's where the accessibility behavior

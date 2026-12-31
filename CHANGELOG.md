@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-31
+
+### Added
+
+- `Spinner`: a loading indicator in sizes `sm`, `md` and `lg`, announced as a status with
+  the `label` text (default "Loading"), or hidden with `decorative`. It holds still when
+  the user asks for reduced motion.
+- `Button` takes `loading` and `loadingText`. A loading button shows a spinner, sets
+  `aria-busy` and cannot be activated; without `loadingText` it keeps its width and label.
+  It also works with `asChild`.
+- `Skeleton`: a placeholder block sized with `className`. Put `aria-busy` on the region
+  that is loading.
+
 ## [0.11.0] - 2026-12-31
 
 ### Added
