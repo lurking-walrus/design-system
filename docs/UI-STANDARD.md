@@ -171,24 +171,28 @@ the rule. Every other rule needs a browser or a judge.
 ## 10. Platforms that are not React
 
 Sections 2, 5, 6 and 8 apply in meaning everywhere there is a screen. The library's components
-are React only. Outputs planned for other platforms are in
-[issue #223](https://github.com/lurking-walrus/design-system/issues/223).
+are React only. Other platforms take the same colours, radii, spacing and type from files the
+package builds from the theme CSS, for every theme, light and dark
+(snippets: [Not React](./ADOPTION.md#8-not-react)). Do not copy values by hand.
 
 **Native Apple apps.** Follow Apple's
 [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)
-for navigation, controls, type and target sizes. Use the library's token values once they are
-exported. The library ships nothing for Swift today.
+for navigation, controls, type and target sizes. Take token values from
+`swift/<Name>Tokens.swift`: copy the file into the app. The library ships no SwiftUI
+components and no Swift package.
 
 **Command-line tools.** Follow [clig.dev](https://clig.dev/). `-h` and `--help` show help.
 The exit code is 0 on success and non-zero on failure. No meaning is carried by colour alone.
-Colour is off when `NO_COLOR` is set and not empty, or when the output is not a terminal. The
-library ships nothing for terminals today.
+Colour is off when `NO_COLOR` is set and not empty, or when the output is not a terminal. Take
+colours from `terminal/<name>.json`.
 
 **Plain HTML and email.** Use semantic HTML: real headings, buttons, links, labels and tables.
-In HTML pages, take colours from `themes/<name>.vars.css`. The package also ships complete
-stylesheets and `theme-init.js` (see [Not React](./ADOPTION.md#8-not-react)). For email,
-`@kornorg/design-system/tokens` gives values without CSS variables, but colours are `oklch()`
-and for `modern-neutral` only; many mail clients need hex, which the library does not ship.
+In HTML pages, take colours from `themes/<name>.vars.css`, or `tokens/<name>.hex.css` for old
+web views. For email, write the hex values of `tokens/<name>.json` inline.
+
+**Other native platforms.** `tokens/<name>.json` is in the
+[Design Tokens](https://www.designtokens.org/) format. The library ships no Android or Kotlin
+output.
 
 **Games.** This standard applies to menus and settings, not to play. The library ships nothing
 for game engines today.

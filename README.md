@@ -43,6 +43,11 @@ in the consuming app. If your app has its own Tailwind build, use
 `var(--x)` reference against: chart libraries, canvas/SVG rendering, email
 templates.
 
+### Products that are not React
+
+The package also builds token files from the same themes: Design Tokens JSON, hex CSS,
+Swift and terminal colours. See [Not React](./docs/ADOPTION.md#8-not-react).
+
 ### Apps that already use Tailwind CSS v4
 
 A theme stylesheet is a complete Tailwind build. Next to your app's own build, that
