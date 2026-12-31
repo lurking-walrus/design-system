@@ -27,6 +27,9 @@ export interface ToastItem extends ToastOptions {
 	duration: number;
 }
 
+/** How many show at once. More wait their turn, except errors. */
+export const MAX_VISIBLE = 3;
+
 /** The shortest time for a toast that has to be read or acted on. */
 const MIN_IMPORTANT_DURATION = 10_000;
 
@@ -66,7 +69,14 @@ function add(variant: ToastVariant, title: React.ReactNode, options: ToastOption
 	if (variant === "error" || options.action) {
 		duration = Math.max(duration, MIN_IMPORTANT_DURATION);
 	}
-	set([...items, { ...options, id, title, variant, duration }]);
+	// An error goes ahead of what is waiting, behind earlier errors.
+	let at = items.length;
+	if (variant === "error") {
+		at = Math.min(at, MAX_VISIBLE);
+		while (items[at]?.variant === "error") at += 1;
+	}
+	const item = { ...options, id, title, variant, duration };
+	set([...items.slice(0, at), item, ...items.slice(at)]);
 	return id;
 }
 

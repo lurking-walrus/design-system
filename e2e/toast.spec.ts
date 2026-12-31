@@ -78,6 +78,7 @@ test("F8 reaches the toasts, and the keyboard closes them", async ({ page }) => 
 	await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
 	await page.keyboard.press("Enter");
 	await expect(toasts(page)).toHaveCount(0);
+	await expect(page.getByRole("button", { name: "With action" })).toBeFocused();
 
 	await fire(page, "Success");
 	await page.keyboard.press("Escape");
@@ -154,4 +155,110 @@ test("a toast stays usable over the app shell's menu sheet", async ({ page }) =>
 	await toasts(page).getByRole("button", { name: "Close" }).click();
 	await expect(toasts(page)).toHaveCount(0);
 	await expect(sheet).toBeVisible();
+});
+
+for (const name of ["Close", "Undo"]) {
+	test(`after ${name} by keyboard the focus goes back to where F8 left`, async ({ page }) => {
+		await open(page);
+		await fire(page, "With action");
+		const origin = page.getByRole("button", { name: "Default" });
+		await origin.focus();
+		await page.keyboard.press("F8");
+		for (let step = 0; step < (name === "Undo" ? 2 : 3); step++) await page.keyboard.press("Tab");
+		await expect(page.getByRole("button", { name })).toBeFocused();
+		await page.keyboard.press("Enter");
+		await expect(toasts(page)).toHaveCount(0);
+		await expect(origin).toBeFocused();
+	});
+}
+
+test("with nowhere to return to, the focus goes to the body without scrolling", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 300 });
+	await open(page);
+	await fire(page, "Success");
+	await page.evaluate(() => {
+		(document.activeElement as HTMLElement).blur();
+		window.scrollTo(0, 40);
+	});
+	const before = await page.evaluate(() => window.scrollY);
+	await page.keyboard.press("F8");
+	await page.keyboard.press("Tab");
+	await page.keyboard.press("Tab");
+	await page.keyboard.press("Enter");
+	await expect(toasts(page)).toHaveCount(0);
+	expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+	expect(await page.evaluate(() => window.scrollY)).toBe(before);
+});
+
+test("Tab follows the order on screen, both ways and from outside", async ({ page }) => {
+	await open(page);
+	await fire(page, "Four at once");
+	// The error did not wait, though three were already up.
+	await fire(page, "Error");
+	await expect(toasts(page)).toHaveCount(4);
+	const stops = page.locator("li[data-variant], li[data-variant] button");
+	await page.keyboard.press("F8");
+	for (let index = 0; index < 8; index++) {
+		await page.keyboard.press("Tab");
+		await expect(stops.nth(index)).toBeFocused();
+	}
+	for (let index = 6; index >= 0; index--) {
+		await page.keyboard.press("Shift+Tab");
+		await expect(stops.nth(index)).toBeFocused();
+	}
+	await page.keyboard.press("Shift+Tab");
+	expect(await page.evaluate(() => !!document.activeElement?.closest("[role=region] ol"))).toBe(
+		false,
+	);
+	// Back in from before the region, then from after it.
+	await page.keyboard.press("Tab");
+	await expect(stops.first()).toBeFocused();
+	for (let index = 0; index < 8; index++) await page.keyboard.press("Tab");
+	await expect(stops.nth(7)).not.toBeFocused();
+	await page.keyboard.press("Shift+Tab");
+	await expect(stops.last()).toBeFocused();
+});
+
+test.describe("touch on a short phone", () => {
+	test.use({ viewport: { width: 390, height: 500 }, hasTouch: true });
+
+	const threeLong = async (page: Page) => {
+		await open(page);
+		// The stack covers the buttons, so click them from script.
+		const button = page.getByRole("button", { name: "Long text" });
+		for (let count = 0; count < 3; count++) await button.dispatchEvent("click");
+		await expect(toasts(page)).toHaveCount(3);
+		await finishAnimations(page);
+	};
+
+	test("a finger on a toast scrolls the stack", async ({ page }) => {
+		await threeLong(page);
+		const list = page.locator("ol");
+		expect(await list.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
+		await expect(toasts(page).first()).toHaveCSS("touch-action", "pan-y");
+		const session = await page.context().newCDPSession(page);
+		await session.send("Input.synthesizeScrollGesture", {
+			x: 120,
+			y: 400,
+			yDistance: -250,
+			gestureSourceType: "touch",
+		});
+		await expect.poll(() => list.evaluate((node) => node.scrollTop)).toBeGreaterThan(100);
+		await expect(toasts(page)).toHaveCount(3);
+	});
+
+	test("a finger swiping right dismisses a toast", async ({ page }) => {
+		await threeLong(page);
+		const session = await page.context().newCDPSession(page);
+		await session.send("Input.synthesizeScrollGesture", {
+			x: 60,
+			y: 200,
+			xDistance: 250,
+			yDistance: 0,
+			gestureSourceType: "touch",
+		});
+		await expect(toasts(page)).toHaveCount(2);
+	});
 });

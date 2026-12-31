@@ -77,7 +77,7 @@ export default function ToastPage() {
 						toast("First");
 						toast.success("Second");
 						toast.warning("Third");
-						toast.error("Fourth");
+						toast("Fourth");
 					}}
 				>
 					Four at once

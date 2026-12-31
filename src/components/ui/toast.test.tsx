@@ -18,12 +18,15 @@ const announcer = () => document.querySelector('[role="status"][aria-live]');
 
 beforeEach(() => {
 	vi.useFakeTimers();
+	// jsdom says the document has no focus until something in it is focused.
+	vi.spyOn(document, "hasFocus").mockReturnValue(true);
 	render(<Toaster />);
 });
 
 afterEach(() => {
 	act(() => toast.dismiss());
 	vi.useRealTimers();
+	vi.restoreAllMocks();
 });
 
 describe("toast", () => {
@@ -133,9 +136,9 @@ describe("toast", () => {
 		show(() => {
 			for (const name of ["one", "two", "three", "four"]) toast(name);
 		});
-		expect(toasts().map((item) => item.textContent)).toEqual(["one", "two", "three"]);
+		expect(toasts().map((item) => item.textContent?.trim())).toEqual(["one", "two", "three"]);
 		fireEvent.click(within(toastAt(0)).getByRole("button", { name: "Close" }));
-		expect(toasts().map((item) => item.textContent)).toEqual(["two", "three", "four"]);
+		expect(toasts().map((item) => item.textContent?.trim())).toEqual(["two", "three", "four"]);
 	});
 
 	it("dismisses by id, shown or queued", () => {
@@ -145,7 +148,43 @@ describe("toast", () => {
 		});
 		act(() => toast.dismiss(ids[3]));
 		act(() => toast.dismiss(ids[1]));
-		expect(toasts().map((item) => item.textContent)).toEqual(["one", "three"]);
+		expect(toasts().map((item) => item.textContent?.trim())).toEqual(["one", "three"]);
+	});
+
+	it("announces the title, description and action as separate words", () => {
+		show(() =>
+			toast("Changes saved", {
+				description: "Your profile is up to date.",
+				action: { label: "Undo", onClick() {} },
+			}),
+		);
+		expect(announcer()?.textContent?.replace(/\s+/g, " ").trim()).toBe(
+			"Notification Changes saved Your profile is up to date. Undo",
+		);
+	});
+
+	it("shows an error at once and ahead of what is waiting", () => {
+		const texts = () => toasts().map((item) => item.textContent?.trim());
+		show(() => {
+			for (const name of ["one", "two", "three", "four"]) toast(name);
+			toast.error("broken");
+			toast.error("also broken");
+		});
+		expect(texts()).toEqual(["one", "two", "three", "broken", "also broken"]);
+		fireEvent.click(within(toastAt(0)).getByRole("button", { name: "Close" }));
+		expect(texts()).toEqual(["two", "three", "broken", "also broken"]);
+	});
+
+	it("waits for the window before timing a toast made in the background", () => {
+		vi.mocked(document.hasFocus).mockReturnValue(false);
+		show(() => toast("m"));
+		tick(60_000);
+		expect(toasts()).toHaveLength(1);
+		act(() => void window.dispatchEvent(new Event("focus")));
+		tick(4900);
+		expect(toasts()).toHaveLength(1);
+		tick(200);
+		expect(toasts()).toHaveLength(0);
 	});
 
 	it("only animates when motion is allowed", () => {
@@ -153,5 +192,14 @@ describe("toast", () => {
 		const animated = [...toastAt(0).classList].filter((name) => /animate-|slide-/.test(name));
 		expect(animated.length).toBeGreaterThan(0);
 		expect(animated.every((name) => name.startsWith("motion-safe:"))).toBe(true);
+	});
+});
+
+describe("announcementLabel", () => {
+	it("replaces the word Radix puts first", () => {
+		render(<Toaster announcementLabel="Aviso" />);
+		show(() => toast("m"));
+		const said = [...document.querySelectorAll('[role="status"][aria-live]')];
+		expect(said.map((node) => node.textContent?.trim())).toContain("Aviso m");
 	});
 });

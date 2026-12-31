@@ -484,10 +484,17 @@ export function SaveButton({ save }: { save: () => Promise<void> }) {
 - `toast()`, `toast.success`, `toast.error` and `toast.warning` take a title and
   `{ description, action: { label, onClick }, duration }`. Each returns an id for
   `toast.dismiss(id)`.
-- At most three show; newer ones wait their turn. Default time on screen is 5 seconds,
-  8 for a warning. An error or a toast with an action stays at least 10. The timer stops
-  while the pointer or focus is on the toasts, or the window is in the background.
-- F8 moves the focus to the toasts (some Mac keyboards need Fn) and Escape closes one.
+- At most three show; newer ones wait their turn. An error never waits: it shows at
+  once, as a fourth or later toast if need be, and the list scrolls if it is too tall.
+- Default time on screen is 5 seconds, 8 for a warning. An error or a toast with an action
+  stays at least 10. The timer stops while the pointer or focus is on the toasts, or the
+  window is in the background; a toast made in the background starts when it gets focus.
+- F8 moves the focus to the toasts (some Mac keyboards need Fn), Tab goes through them
+  oldest first and Escape closes one. Closing one from the keyboard puts the focus back
+  where it was.
+- Screen readers hear "Notification" before each message. Change it with
+  `<Toaster announcementLabel="…" />`; `label` names the region and `closeLabel` the
+  close buttons.
 - While a `Dialog` or `Sheet` is open the focus stays inside it, so a toast's action can
   be clicked but not reached by keyboard. Don't offer an action only there.
 
