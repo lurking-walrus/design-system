@@ -15,9 +15,13 @@
 // theme-derived `light`/`dark`/`radii`/`fontFamily` exports and the combined
 // `tokens` object without either build step needing to know about the other's
 // output ahead of time.
+//
+// Finally writes the files for products that are not React (see
+// scripts/lib/token-export.mjs): dist/tokens/, dist/swift/ and dist/terminal/.
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolveThemeTokens } from "./generate-tokens.mjs";
+import { exportIndex, exportTheme } from "./lib/token-export.mjs";
 
 const DEFAULT_THEME = "modern-neutral";
 const themesDir = "src/styles/themes";
@@ -147,3 +151,23 @@ export type Tokens = typeof tokens;
 );
 
 console.log("resolved theme tokens → dist/tokens.mjs, dist/tokens.d.ts");
+
+// --- Files for products that are not React -------------------------------
+
+const { version } = JSON.parse(readFileSync("package.json", "utf-8"));
+const scales = await import("../dist/tokens.mjs");
+for (const dir of ["tokens", "swift", "terminal"]) mkdirSync(`dist/${dir}`, { recursive: true });
+const names = themes.map((file) => file.replace(/\.css$/, ""));
+for (const theme of names) {
+	const files = exportTheme({
+		theme,
+		css: readFileSync(`${themesDir}/${theme}.css`, "utf-8"),
+		vars: readFileSync(`dist/themes/${theme}.vars.css`, "utf-8").trim(),
+		scales,
+		version,
+	});
+	for (const [path, contents] of Object.entries(files)) writeFileSync(`dist/${path}`, contents);
+}
+writeFileSync("dist/tokens/tokens.json", exportIndex(names, version, DEFAULT_THEME));
+
+console.log("exported tokens → dist/tokens/, dist/swift/, dist/terminal/");

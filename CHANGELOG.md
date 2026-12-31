@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-31
+
+### Added
+
+- Token files for products that are not React, built from the theme CSS for every theme,
+  light and dark:
+  - `tokens/<name>.json` (Design Tokens format, sRGB hex) and the index `tokens/tokens.json`;
+  - `tokens/<name>.hex.css`, the theme's custom properties in hex;
+  - `swift/<Name>Tokens.swift`, colours, radii, spacing and type sizes for SwiftUI;
+  - `terminal/<name>.json`, status colours as hex and ANSI-256.
+
+  Each hex value is the sRGB value browsers paint (a channel outside sRGB is clipped). See
+  "Not React" in the adoption guide.
+
 ## [0.18.0] - 2026-12-31
 
 ### Added

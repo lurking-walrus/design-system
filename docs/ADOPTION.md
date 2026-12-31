@@ -778,18 +778,56 @@ property, a CSS declaration or a `.css` file says it is a colour.
 
 ## 8. Not React
 
-The components are React only. The package has no build for other frameworks. What
-`dist/` has that works without React:
+The components are React only. Other products use the same colours, radii, spacing and type
+through files that the package builds from the theme CSS. Do not copy values by hand. Every
+theme has all of them, light and dark.
 
-| File | What it is |
+| File, under `@kornorg/design-system/` | For |
 |---|---|
-| `themes/<name>.vars.css` | Only the theme's CSS custom properties, `:root` and `.dark`. Colours are `oklch()`. No fonts and no classes. |
-| `themes/<name>.css`, `styles.css` | A complete stylesheet with the variables and Geist. Its utility classes are limited, as in [section 1](#apps-without-tailwind). |
+| `tokens/<name>.json` | Any language. [Design Tokens](https://www.designtokens.org/) format. |
+| `tokens/tokens.json` | The list of themes and their files. |
+| `tokens/<name>.hex.css` | Old web views and email templates: the theme's custom properties in hex. |
+| `themes/<name>.vars.css` | Current browsers: the same properties in `oklch()`. |
+| `swift/<Name>Tokens.swift` | Native Apple apps. |
+| `terminal/<name>.json` | Command-line tools. |
+| `themes/<name>.css`, `styles.css` | A complete stylesheet with Geist; limited utility classes, as in [section 1](#apps-without-tailwind). |
 | `theme-init.js` | A plain script that sets the `dark` class on `<html>`. |
-| `tokens.mjs` (`@kornorg/design-system/tokens`) | JavaScript values with no `var()` references. Colours, radii and font names are for `modern-neutral` only. |
+
+In the installed package the files are under `dist/`. Without npm, download the package with
+`npm pack @kornorg/design-system` and unpack it.
+
+A hex value is the sRGB value browsers paint for the same `oklch()`: a channel outside sRGB
+is clipped, not mapped by reducing chroma, so other products look like the web app.
+Colours are sRGB; on wide-gamut displays they match the web app's sRGB rendering.
+
+### SwiftUI
+
+Copy the theme's file into the app, and copy it again after an upgrade. It needs only SwiftUI
+and follows the system's light or dark appearance. `ModernNeutralTokens` has `Color`,
+`Radius`, `Spacing` and `FontSize`.
+
+```bash
+cp node_modules/@kornorg/design-system/dist/swift/ModernNeutralTokens.swift Sources/App/
+```
+
+```swift
+Text("Saved")
+    .font(.system(size: ModernNeutralTokens.FontSize.sm))
+    .foregroundStyle(ModernNeutralTokens.Color.cardForeground)
+    .padding(ModernNeutralTokens.Spacing.s4)
+    .background(
+        ModernNeutralTokens.Color.card,
+        in: RoundedRectangle(cornerRadius: ModernNeutralTokens.Radius.lg)
+    )
+```
+
+`.font(.system(size:))` does not follow Dynamic Type. For text that must, use
+`@ScaledMetric(relativeTo: .body)` with the size.
+
+### Plain HTML
 
 ```html
-<link rel="stylesheet" href="./node_modules/@kornorg/design-system/dist/themes/cobalt.vars.css" />
+<link rel="stylesheet" href="./node_modules/@kornorg/design-system/dist/tokens/cobalt.hex.css" />
 <script src="./node_modules/@kornorg/design-system/dist/theme-init.js"></script>
 <style>
 	body {
@@ -799,6 +837,43 @@ The components are React only. The package has no build for other frameworks. Wh
 </style>
 ```
 
-There is no JSON token file, no hex values for every theme, and no Swift, Go or Rust
-output. They are planned in
-[issue #223](https://github.com/lurking-walrus/design-system/issues/223), steps 20 to 22.
+### Email
+
+Many mail clients support neither custom properties nor `oklch()`. Write the hex values from
+`tokens/<name>.json` into `style` attributes when you render the message. A colour with alpha
+has eight digits (`#rrggbbaa`), which old clients do not read: use solid colours.
+
+```js
+import tokens from "@kornorg/design-system/tokens/cobalt.json" with { type: "json" };
+
+const color = (name) => tokens.color.light[name].$value;
+const button = `<a href="${url}" style="display:inline-block;padding:12px 24px;border-radius:${tokens.radius.md.$value};background:${color("primary")};color:${color("primary-foreground")}">Open</a>`;
+```
+
+### Command-line tools
+
+`terminal/<name>.json` has `success`, `warning`, `destructive`, `muted` (secondary text) and
+`primary` for light and dark terminals, each as `hex` and as the nearest `ansi256` index.
+Never carry meaning by colour alone, and print no colour when `NO_COLOR` is set and not empty
+or the output is not a terminal. Any language can read the file; this is Python:
+
+```python
+import json, os, sys
+
+with open("node_modules/@kornorg/design-system/dist/terminal/cobalt.json") as file:
+    colors = json.load(file)["dark"]  # let the user choose light or dark
+
+def paint(role, text):
+    if os.environ.get("NO_COLOR") or not sys.stdout.isatty():
+        return text
+    return f"\033[38;5;{colors[role]['ansi256']}m{text}\033[0m"
+
+print(paint("destructive", "Error: build failed"))
+```
+
+A program that is not installed with npm can keep a copy of the file, or embed it at build time.
+
+### JavaScript values
+
+`@kornorg/design-system/tokens` gives JavaScript values with no `var()` references, for charts
+and canvas. Colours are `oklch()`; colours, radii and font names are for `modern-neutral` only.

@@ -104,6 +104,36 @@ describe("variables-only themes", () => {
 	});
 });
 
+describe("files for products that are not React", () => {
+	const pascal = (name: string) => name.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
+	const subpaths = [
+		"tokens/tokens.json",
+		...themes.flatMap((theme) => [
+			`tokens/${theme}.json`,
+			`tokens/${theme}.hex.css`,
+			`swift/${pascal(theme)}Tokens.swift`,
+			`terminal/${theme}.json`,
+		]),
+	];
+
+	it.each(subpaths)("ships and exports ./%s", (subpath) => {
+		const resolved = createRequire(join(app.dir, "app.js")).resolve(
+			`@kornorg/design-system/${subpath}`,
+		);
+		expect(resolved).toBe(join(packageDir, "dist", subpath));
+		expect(app.packedFiles).toContain(`dist/${subpath}`);
+	});
+
+	it("lists every theme in the index, and nothing else", () => {
+		const index = JSON.parse(readFileSync(join(packageDir, "dist/tokens/tokens.json"), "utf8"));
+		expect(index.themes.map((theme: { name: string }) => theme.name)).toEqual(themes);
+		const files = index.themes.flatMap((theme: Record<string, string>) =>
+			Object.values(theme).filter((value) => value !== theme.name),
+		);
+		expect([...files, "tokens/tokens.json"].sort()).toEqual([...subpaths].sort());
+	});
+});
+
 describe("package exports in the tarball", () => {
 	it.each([
 		["tailwind.css", "dist/tailwind.css"],

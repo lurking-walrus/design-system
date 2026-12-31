@@ -59,10 +59,11 @@ Tailwind CLI (config: `tsdown.config.mts`, `tsconfig.build.json`, `scripts/build
 - `dist/index.mjs` + `dist/index.d.ts` — components. react/react-dom are peers; radix-ui/lucide/cva/clsx/tailwind-merge are externalized. `"use client"` is prepended post-build (bundling can't keep per-module directives).
 - `dist/tokens.mjs` + `.d.ts` — typed tokens. tsdown compiles `src/tokens.ts` (spacing, type scale, font weights — the values with no CSS backing); `scripts/build-css.mjs` then appends `light`/`dark`/`radii`/`fontFamily`, resolved from the default theme's CSS to literal values (see `scripts/generate-tokens.mjs`) so the export works outside a DOM styling context (chart libraries, canvas/SVG rendering, email templates).
 - `dist/themes/<feel>.css` (+ `dist/themes/fonts/`) — one Tailwind-compiled stylesheet per feel: utilities + that feel's tokens + Geist `@font-face`. Self-contained; consumers need no Tailwind setup. `dist/styles.css` re-exports the default feel. Built by `scripts/build-css.mjs` (auto-discovers `src/styles/themes/*`).
+- `dist/tokens/`, `dist/swift/`, `dist/terminal/` — every theme as Design Tokens JSON, hex CSS, Swift and terminal colours, for products that are not React (`scripts/lib/token-export.mjs`, `gamut.mjs`; written by `scripts/build-css.mjs`).
 - `dist/tailwind.css` (+ `mapping.css`, `fonts.css`) and `dist/themes/<feel>.vars.css` — for apps with their own Tailwind v4 build: uncompiled mapping + `@source`, and the feel's custom properties only. A theme source file must therefore contain nothing but its two imports and the `:root`/`.dark` variables (`src/__tests__/tailwind-entry.test.ts`).
 
 `package.json` `exports` expose `.`, `./tokens`, `./styles.css`, `./tailwind.css`, and `./themes/*`
-(wildcard — new themes need no exports change). Published as `@kornorg/design-system`
+(wildcard — new themes need no exports change), plus `./tokens/*`, `./swift/*` and `./terminal/*`. Published as `@kornorg/design-system`
 (`prepack` builds `dist/`, which is gitignored).
 
 ### Releasing to npm
