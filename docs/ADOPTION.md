@@ -796,9 +796,9 @@ theme has all of them, light and dark.
 In the installed package the files are under `dist/`. Without npm, download the package with
 `npm pack @kornorg/design-system` and unpack it.
 
-A colour outside sRGB keeps its lightness and hue and loses chroma (the CSS Color 4 gamut
-mapping). Browsers clip the channels of such an `oklch()` instead, so a few hex values differ
-slightly from what a React app paints.
+A hex value is the sRGB value browsers paint for the same `oklch()`: a channel outside sRGB
+is clipped, not mapped by reducing chroma, so other products look like the web app.
+Colours are sRGB; on wide-gamut displays they match the web app's sRGB rendering.
 
 ### SwiftUI
 

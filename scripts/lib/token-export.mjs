@@ -128,6 +128,7 @@ function swift(theme, tokens, scales, version) {
 	const number = (value) => `: CGFloat = ${value}`;
 	return `// Generated from the ${theme} theme of @kornorg/design-system ${version}. Do not edit:
 // copy the file again after upgrading the package.
+// Colours are sRGB; on wide-gamut displays they match the web app's sRGB rendering.
 
 import SwiftUI
 #if canImport(UIKit)

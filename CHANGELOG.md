@@ -18,8 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `swift/<Name>Tokens.swift`, colours, radii, spacing and type sizes for SwiftUI;
   - `terminal/<name>.json`, status colours as hex and ANSI-256.
 
-  A colour outside sRGB is mapped by reducing chroma (CSS Color 4). See "Not React" in the
-  adoption guide.
+  Each hex value is the sRGB value browsers paint (a channel outside sRGB is clipped). See
+  "Not React" in the adoption guide.
 
 ## [0.18.0] - 2026-12-31
 
