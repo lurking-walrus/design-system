@@ -22,7 +22,8 @@ shadows, light + dark mode.
   - `src/tokens.ts` — types the values with no CSS backing (spacing, type scale, font weights). The build (`scripts/build-css.mjs`) resolves the rest — Modern Neutral's colors, radii, and font families — from CSS to literal values and appends them as `light`/`dark`/`radii`/`fontFamily` on the built `dist/tokens.mjs`, for code that needs real values, not `var()` references (charts, canvas, email).
 - **Components** live in `src/components/ui/`, one file per component, re-exported from `src/components/ui/index.ts`. Within the repo, import via `@/components/ui`; consumers import from `design-system`.
   - Variants use `class-variance-authority` (cva); class merging uses `cn()` from `src/lib/utils.ts` (clsx + tailwind-merge).
-  - Interactive components (Dialog, Select, Checkbox, Switch, Tabs, Tooltip, Label, Avatar) wrap **Radix UI** primitives (the unified `radix-ui` package) and carry `"use client"`. Icons are from `lucide-react`. Enter/exit animations from `tw-animate-css`.
+  - Interactive components (Dialog, Sheet, Select, Checkbox, Switch, Tabs, Tooltip, Label, Avatar) wrap **Radix UI** primitives (the unified `radix-ui` package) and carry `"use client"`. Icons are from `lucide-react`. Enter/exit animations from `tw-animate-css`.
+  - Nothing that ships imports `next/*` or `react-router` (`src/__tests__/no-router-imports.test.ts`); links are the app's, passed through `asChild`.
   - Components consume **semantic token utilities only** (`bg-primary`, `border-input`, …) — never hard-coded colors like `bg-indigo-600`. This is what lets the whole system re-skin by editing tokens.
 - **Dark mode** is class-based: the `dark` variant is defined in `src/styles/mapping.css` and
   activated by putting the `dark` class on a root element. Every feel ships BOTH a `:root`
@@ -34,7 +35,7 @@ shadows, light + dark mode.
     sun/moon glyphs are picked in CSS off the `dark` class, not from state, so SSR markup and
     first client render agree.
   - `useTheme()` — `{ theme, resolvedTheme, setTheme, mounted }` for custom controls.
-- **Showcase**: `/design-system` (`src/app/design-system/page.tsx`) renders every component for visual review (`pnpm dev`). It uses the default theme via `src/app/globals.css` (which just `@import`s `themes/modern-neutral.css` — swap that import to preview another feel).
+- **Showcase**: `/design-system` (`src/app/design-system/page.tsx`) renders every component for visual review (`pnpm dev`); `/design-system/app-shell` is a full page in the `AppShell`. It uses the default theme via `src/app/globals.css` (which just `@import`s `themes/modern-neutral.css` — swap that import to preview another feel).
 
 ### Multiple feels (themes)
 One component library, several token sets. Each feel:

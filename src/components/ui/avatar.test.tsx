@@ -14,4 +14,16 @@ describe("Avatar", () => {
 		);
 		expect(screen.getByText("AK")).toBeDefined();
 	});
+
+	// The fill is `muted`, which equals `card` in some themes' dark mode.
+	it("outlines its fallback so it shows on any surface", () => {
+		render(
+			<Avatar>
+				<AvatarFallback>AK</AvatarFallback>
+			</Avatar>,
+		);
+		const classes = screen.getByText("AK").className.split(" ");
+		expect(classes).toContain("border");
+		expect(classes).toContain("border-muted-foreground");
+	});
 });

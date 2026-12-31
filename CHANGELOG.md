@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-31
+
+### Added
+
+- `AppShell`: the frame of a signed-in page, with a skip link, an optional sidebar, an
+  optional top bar and `<main id="main">`. Below 768px the sidebar moves into a sheet
+  behind a menu button; following a link closes it. Set `--sidebar-width` (default
+  `16rem`) and `--header-height` (default `3.5rem`) on `:root` to change the sizes.
+- `Sidebar`, `SidebarStrip`, `SidebarHeader`, `SidebarContent` and `SidebarFooter`: the
+  parts of the sidebar. `SidebarContent` is the `nav` landmark.
+- `NavGroup` and `NavItem`: labelled groups of links. `NavItem` takes `active`
+  (`aria-current="page"`), `icon`, `badge` and `badgeLabel`, and wraps any router's link
+  with `asChild`. The sidebar scrolls to the current page when it mounts.
+- `Sheet` and its parts: a dialog that slides in from the `left`, `right` or `bottom`.
+- `PageHeader` and `PageSection`: one pattern for a page's title and its titled parts,
+  with a description, actions and `headingLevel`. `PageHeader` also has a `breadcrumb` slot.
+
+### Changed
+
+- `AvatarFallback` has a border, so it stays visible on a surface of its own fill color.
+
+### Fixed
+
+- Colour border utilities (`border-primary`, `border-destructive`, …) now take effect in
+  the complete theme stylesheets; previously every border used the default border colour.
+  `border-transparent` (solid `Badge`, `Switch`) takes effect too.
+
 ## [0.13.0] - 2026-12-31
 
 ### Added

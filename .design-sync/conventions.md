@@ -64,12 +64,22 @@ Several components are composed from sub-parts (all importable from the package)
 `AlertDialogHeader` / `AlertDialogTitle` / `AlertDialogDescription` /
 `AlertDialogFooter` / `AlertDialogAction` / `AlertDialogCancel`; `Card` → `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` /
 `CardFooter`; `Dialog` → `DialogTrigger` / `DialogContent` / `DialogHeader` /
-`DialogTitle` / `DialogDescription` / `DialogFooter` / `DialogClose`; `Select` →
+`DialogTitle` / `DialogDescription` / `DialogFooter` / `DialogClose`; `Sheet` →
+`SheetTrigger` / `SheetContent` (`side`) / `SheetHeader` / `SheetTitle` /
+`SheetDescription` / `SheetClose`; `Sidebar` → `SidebarStrip` / `SidebarHeader` /
+`SidebarContent` / `SidebarFooter`, with `NavGroup` and `NavItem` inside
+`SidebarContent`; `Select` →
 `SelectTrigger` / `SelectValue` / `SelectContent` / `SelectItem`; `Tabs` →
 `TabsList` / `TabsTrigger` / `TabsContent`; `Tooltip` → `TooltipTrigger` /
 `TooltipContent`; `Alert` → `AlertTitle` / `AlertDescription`; `Avatar` →
 `AvatarImage` / `AvatarFallback`; `Table` → `TableHeader` / `TableBody` /
 `TableRow` / `TableHead` / `TableCell`.
+
+## Page structure
+
+A signed-in page is an `AppShell` with a `Sidebar` in its `sidebar` slot (or a
+`nav` of `NavItem`s in `header`). Start the page with one `PageHeader`, then put
+each titled part in a `PageSection`. `AppShell` already renders `<main>`.
 
 ## Example
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { Bell, Inbox, Mail, Settings } from "lucide-react";
+import { Bell, ChartColumn, ClipboardCheck, House, Inbox, Mail, Settings } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { FeelPicker, FeelScript } from "./feel-picker";
 import "./feel-tokens.css";
@@ -41,11 +42,24 @@ import {
 	ErrorState,
 	Input,
 	Label,
+	NavGroup,
+	NavItem,
+	PageHeader,
+	PageSection,
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
+	Sheet,
+	SheetContent,
+	SheetDescription,
+	SheetHeader,
+	SheetTitle,
+	SheetTrigger,
+	Sidebar,
+	SidebarContent,
+	SidebarHeader,
 	Skeleton,
 	Spinner,
 	Switch,
@@ -302,6 +316,80 @@ export default function DesignSystemPage() {
 							onRetry={() => {}}
 						/>
 					</Card>
+				</Section>
+
+				<Section title="Sheet">
+					{(["left", "right", "bottom"] as const).map((side) => (
+						<Sheet key={side}>
+							<SheetTrigger asChild>
+								<Button variant="outline">Open {side} sheet</Button>
+							</SheetTrigger>
+							<SheetContent side={side}>
+								<SheetHeader>
+									<SheetTitle>Filter reports</SheetTitle>
+									<SheetDescription>Choose which reports to show.</SheetDescription>
+								</SheetHeader>
+								<div className="flex items-center gap-2">
+									<Checkbox id={`archived-${side}`} />
+									<Label htmlFor={`archived-${side}`}>Include archived</Label>
+								</div>
+							</SheetContent>
+						</Sheet>
+					))}
+				</Section>
+
+				<Section title="App shell & navigation">
+					<div className="flex h-80 w-64 overflow-hidden rounded-lg border border-border">
+						<Sidebar>
+							<SidebarHeader>
+								<span className="px-3 pt-2 font-semibold">Acme</span>
+							</SidebarHeader>
+							<SidebarContent aria-label="Example">
+								<NavItem href="#overview" active icon={<House />}>
+									Overview
+								</NavItem>
+								<NavGroup label="Work">
+									<NavItem
+										href="#approvals"
+										icon={<ClipboardCheck />}
+										badge={3}
+										badgeLabel="3 pending"
+									>
+										Approvals
+									</NavItem>
+									<NavItem href="#reports" icon={<ChartColumn />}>
+										Reports
+									</NavItem>
+								</NavGroup>
+							</SidebarContent>
+						</Sidebar>
+					</div>
+					<Button asChild variant="outline">
+						<Link href="/design-system/app-shell">Open the full app shell</Link>
+					</Button>
+				</Section>
+
+				<Section title="Page header & section">
+					<div className="flex w-full flex-col gap-8">
+						<PageHeader
+							headingLevel={3}
+							title="Invoices"
+							description="Everything you have sent, newest first."
+							actions={<Button>New invoice</Button>}
+						/>
+						<PageSection
+							headingLevel={4}
+							title="Overdue"
+							description="Past their due date."
+							actions={
+								<Button variant="outline" size="sm">
+									Remind all
+								</Button>
+							}
+						>
+							<p className="text-sm text-muted-foreground">Nothing is overdue.</p>
+						</PageSection>
+					</div>
 				</Section>
 
 				<Section title="Tabs">

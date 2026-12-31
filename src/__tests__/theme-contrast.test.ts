@@ -14,7 +14,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
 	alertClasses,
+	avatarClasses,
+	navClasses,
 	scoreAlerts,
+	scoreAvatar,
+	scoreNav,
 	scoreThemeMode,
 	tokensInBlock,
 } from "../../scripts/lib/color-contrast.mjs";
@@ -24,6 +28,8 @@ const THEMES_DIR = join(__dirname, "../styles/themes");
 const themeFiles = readdirSync(THEMES_DIR).filter((file) => file.endsWith(".css"));
 
 const alert = alertClasses(readFileSync(join(__dirname, "../components/ui/alert.tsx"), "utf-8"));
+const avatar = avatarClasses(readFileSync(join(__dirname, "../components/ui/avatar.tsx"), "utf-8"));
+const nav = navClasses(readFileSync(join(__dirname, "../components/ui/sidebar.tsx"), "utf-8"));
 
 describe("theme token contrast (WCAG 2.1 AA)", () => {
 	it("found theme files to check", () => {
@@ -61,6 +67,20 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 
 				it.each(scoreAlerts(tokens, alert))(
 					"Alert $variant $part (`$fg` on `$bg`) meets $minRatio:1",
+					({ ratio, minRatio, pass }) => {
+						expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
+					},
+				);
+
+				it.each(scoreAvatar(tokens, avatar))(
+					"Avatar fallback outline on the $place (`$fg` on `$bg`) meets $minRatio:1",
+					({ ratio, minRatio, pass }) => {
+						expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
+					},
+				);
+
+				it.each(scoreNav(tokens, nav))(
+					"NavItem $state in the $place (`$fg` on `$bg`) meets $minRatio:1",
 					({ ratio, minRatio, pass }) => {
 						expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
 					},

@@ -15,12 +15,16 @@
 @source inline("shadow-{xs,sm,md,lg}");
 @source inline("bg-overlay");
 
-* {
-	border-color: var(--border);
-}
+/* In a layer so the utilities win: unlayered CSS would beat every
+   `border-<colour>` class. */
+@layer base {
+	* {
+		border-color: var(--border);
+	}
 
-body {
-	background: var(--background);
-	color: var(--foreground);
-	font-family: var(--font-sans), system-ui, sans-serif;
+	body {
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans), system-ui, sans-serif;
+	}
 }

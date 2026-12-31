@@ -4,6 +4,7 @@
  */
 export * from "./alert";
 export * from "./alert-dialog";
+export * from "./app-shell";
 export * from "./avatar";
 export * from "./badge";
 export * from "./button";
@@ -15,7 +16,10 @@ export * from "./empty-state";
 export * from "./error-state";
 export * from "./input";
 export * from "./label";
+export * from "./page-header";
 export * from "./select";
+export * from "./sheet";
+export * from "./sidebar";
 export * from "./skeleton";
 export * from "./spinner";
 export * from "./switch";

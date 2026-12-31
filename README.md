@@ -75,6 +75,7 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 |---|---|---|---|
 | `Alert` | `AlertTitle`, `AlertDescription` | — | — |
 | `AlertDialog` | `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel` | — | `AlertDialog` |
+| `AppShell` | — | — | `Dialog` (small screens) |
 | `Avatar` | `AvatarImage`, `AvatarFallback` | — | `Avatar` |
 | `Badge` | — | — | — |
 | `Button` | — | — | `Slot` (for `asChild`) |
@@ -86,7 +87,13 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 | `ErrorState` | — | — | — |
 | `Input` | — | — | — |
 | `Label` | — | — | `Label` |
+| `NavGroup` | — | — | — |
+| `NavItem` | — | — | `Slot` (for `asChild`) |
+| `PageHeader` | — | — | — |
+| `PageSection` | — | — | — |
 | `Select` | `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem` | — | `Select` |
+| `Sheet` | `SheetTrigger`, `SheetContent`, `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetClose` | — | `Dialog` |
+| `Sidebar` | `SidebarStrip`, `SidebarHeader`, `SidebarContent`, `SidebarFooter` | — | — |
 | `Skeleton` | — | — | — |
 | `Spinner` | — | — | — |
 | `Switch` | — | — | `Switch` |
@@ -105,6 +112,67 @@ when loading failed.
 Where a "Radix primitive" is named, that's where the accessibility behavior
 (focus management, keyboard nav, ARIA attributes) comes from; components with
 no Radix primitive are plain styled HTML elements.
+
+### App shell
+
+`AppShell` is the frame of a signed-in page. Your app passes its own links, so it works
+with any router. In Next.js, in a layout:
+
+```tsx
+"use client";
+
+import { AppShell, NavGroup, NavItem, Sidebar, SidebarContent } from "@kornorg/design-system";
+import { ChartColumn, ClipboardCheck, House } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export function Shell({ children }: { children: React.ReactNode }) {
+	const path = usePathname();
+	const sidebar = (
+		<Sidebar>
+			<SidebarContent>
+				<NavItem asChild active={path === "/"} icon={<House />}>
+					<Link href="/">Overview</Link>
+				</NavItem>
+				<NavGroup label="Work">
+					<NavItem asChild active={path === "/approvals"} icon={<ClipboardCheck />} badge={3} badgeLabel="3 pending">
+						<Link href="/approvals">Approvals</Link>
+					</NavItem>
+					<NavItem asChild active={path === "/reports"} icon={<ChartColumn />}>
+						<Link href="/reports">Reports</Link>
+					</NavItem>
+				</NavGroup>
+			</SidebarContent>
+		</Sidebar>
+	);
+	return <AppShell sidebar={sidebar} header="Acme">{children}</AppShell>;
+}
+```
+
+Without a router, `NavItem` is a plain anchor:
+
+```tsx
+<NavItem href="/reports" active>Reports</NavItem>
+```
+
+- `AppShell` renders `<main>`, so a page inside it must not. Start the page with a
+  `PageHeader` (its `h1`) and put each titled part in a `PageSection` (an `h2`).
+- Below 768px the sidebar is a sheet behind a menu button. Following any link in it
+  closes it.
+- `SidebarHeader` and `SidebarFooter` stay in place while the links scroll: use them for
+  an account switcher or a user menu.
+- Keep state inside the sidebar controlled by your app (a select's value, an open
+  section): the phone sheet unmounts it when closed.
+- For top navigation, leave out `sidebar` and put
+  `<nav aria-label="Main" className="flex gap-1 overflow-x-auto">` with `NavItem`s in
+  `header`.
+- For a bar only on small screens (your logo beside the menu button), pass
+  `headerProps={{ className: "md:hidden" }}`.
+- Set `--sidebar-width` (default `16rem`) and `--header-height` (default `3.5rem`) on
+  `:root`, not on the `AppShell`: the sheet is rendered outside it.
+- In an Electron app with a hidden title bar, put this first in the `Sidebar`:
+  `<SidebarStrip style={{ WebkitAppRegion: "drag" } as React.CSSProperties} />`. The top
+  bar takes the same `style` through `headerProps`; mark its buttons `no-drag`.
 
 ### Accessibility
 
