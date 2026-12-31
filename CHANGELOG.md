@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-31
+
+### Added
+
+- `EmptyState`: icon, title, description and actions for content that has nothing in it,
+  with `headingLevel` to keep the page outline correct.
+- `ErrorState`: the same layout announced as an alert, with `onRetry` and `retryLabel`,
+  for content that failed to load.
+- `AlertDialog` and its parts: a confirm dialog that opens with the focus on Cancel.
+  `AlertDialogAction` takes the `Button` props, including `variant` and `loading`.
+- `ConfirmDialog`: a controlled confirm dialog to use instead of `window.confirm`. It
+  waits for a promise returned by `onConfirm`.
+
 ## [0.12.0] - 2026-12-31
 
 ### Added

@@ -74,12 +74,16 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 | Component | Sub-parts | Needs a provider | Radix primitive |
 |---|---|---|---|
 | `Alert` | `AlertTitle`, `AlertDescription` | — | — |
+| `AlertDialog` | `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel` | — | `AlertDialog` |
 | `Avatar` | `AvatarImage`, `AvatarFallback` | — | `Avatar` |
 | `Badge` | — | — | — |
 | `Button` | — | — | `Slot` (for `asChild`) |
 | `Card` | `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | — | — |
 | `Checkbox` | — | — | `Checkbox` |
+| `ConfirmDialog` | — | — | `AlertDialog` |
 | `Dialog` | `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`, `DialogClose` | — | `Dialog` |
+| `EmptyState` | — | — | — |
+| `ErrorState` | — | — | — |
 | `Input` | — | — | — |
 | `Label` | — | — | `Label` |
 | `Select` | `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectLabel`, `SelectItem` | — | `Select` |
@@ -93,6 +97,9 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 
 `Button` takes `loading` (and optionally `loadingText`). `Skeleton` is hidden from
 assistive technology, so set `aria-busy` on the region that is loading.
+
+Use `ConfirmDialog` instead of `window.confirm`, and `ErrorState` (not `EmptyState`)
+when loading failed.
 
 `ThemeToggle` is also exported as a component — see [Dark mode](#dark-mode) below.
 Where a "Radix primitive" is named, that's where the accessibility behavior

@@ -1,11 +1,21 @@
 "use client";
 
-import { Bell, Mail, Settings } from "lucide-react";
+import { Bell, Inbox, Mail, Settings } from "lucide-react";
+import { useState } from "react";
 import { FeelPicker, FeelScript } from "./feel-picker";
 import "./feel-tokens.css";
 import {
 	Alert,
 	AlertDescription,
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+	AlertDialogTrigger,
 	AlertTitle,
 	Avatar,
 	AvatarFallback,
@@ -18,6 +28,7 @@ import {
 	CardHeader,
 	CardTitle,
 	Checkbox,
+	ConfirmDialog,
 	Dialog,
 	DialogClose,
 	DialogContent,
@@ -26,6 +37,8 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
+	EmptyState,
+	ErrorState,
 	Input,
 	Label,
 	Select,
@@ -62,6 +75,25 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 			</h2>
 			<div className="flex flex-wrap items-start gap-4">{children}</div>
 		</section>
+	);
+}
+
+function ConfirmExample() {
+	const [open, setOpen] = useState(false);
+	return (
+		<>
+			<Button variant="outline" onClick={() => setOpen(true)}>
+				Open confirm dialog
+			</Button>
+			<ConfirmDialog
+				open={open}
+				onOpenChange={setOpen}
+				title="Archive this report?"
+				description="You can restore it later."
+				confirmLabel="Archive"
+				onConfirm={() => new Promise((resolve) => setTimeout(resolve, 1000))}
+			/>
+		</>
 	);
 }
 
@@ -230,6 +262,46 @@ export default function DesignSystemPage() {
 							</DialogFooter>
 						</DialogContent>
 					</Dialog>
+				</Section>
+
+				<Section title="Alert dialog & Confirm dialog">
+					<AlertDialog>
+						<AlertDialogTrigger asChild>
+							<Button variant="destructive">Delete account</Button>
+						</AlertDialogTrigger>
+						<AlertDialogContent>
+							<AlertDialogHeader>
+								<AlertDialogTitle>Delete your account?</AlertDialogTitle>
+								<AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+							</AlertDialogHeader>
+							<AlertDialogFooter>
+								<AlertDialogCancel>Cancel</AlertDialogCancel>
+								<AlertDialogAction variant="destructive">Delete account</AlertDialogAction>
+							</AlertDialogFooter>
+						</AlertDialogContent>
+					</AlertDialog>
+					<ConfirmExample />
+				</Section>
+
+				<Section title="Empty & error states">
+					<Card className="w-full max-w-sm">
+						<EmptyState
+							headingLevel={3}
+							icon={<Inbox />}
+							title="No messages"
+							description="Messages you receive show up here."
+						>
+							<Button>Write a message</Button>
+						</EmptyState>
+					</Card>
+					<Card className="w-full max-w-sm">
+						<ErrorState
+							headingLevel={3}
+							title="Could not load messages"
+							description="Check your connection and try again."
+							onRetry={() => {}}
+						/>
+					</Card>
 				</Section>
 
 				<Section title="Tabs">
