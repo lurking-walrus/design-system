@@ -556,9 +556,9 @@ grep -rnE '<(button|input|textarea|select|table|label)\b' src
 
 Delete the matching `dark:` variants: the tokens already change in dark mode.
 
-Do not use `text-success` or `text-warning` for words on a page or card. Warning text
-on a light background is below 3:1 in every theme, and success text is below 4.5:1 in
-several.
+Do not use `text-success` or `text-warning` for words on a page or card. They are held to
+3:1, enough for an icon or a border, not to 4.5:1 for text: warning text on a light
+background is below 4.5:1 in every theme, and success text is in several.
 
 ### Replace elements
 

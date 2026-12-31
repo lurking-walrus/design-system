@@ -30,7 +30,7 @@
 	--destructive-foreground: oklch(0.985 0 0);
 	--success: oklch(0.6 0.13 165); /* emerald */
 	--success-foreground: oklch(0.985 0 0);
-	--warning: oklch(0.769 0.166 70.1); /* warm amber */
+	--warning: oklch(0.664 0.166 70.1); /* warm amber */
 	--warning-foreground: oklch(0.28 0.05 65);
 
 	--border: oklch(0.915 0.005 80);
