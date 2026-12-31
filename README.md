@@ -11,6 +11,7 @@ component, all seven feels, light and dark, from one page. No install required.
 
 Moving an existing app onto the library? Follow the
 [adoption guide](./docs/ADOPTION.md).
+Every product's interface must meet the [UI standard](./docs/UI-STANDARD.md).
 
 ```bash
 pnpm add @kornorg/design-system   # workspace / git / published dependency

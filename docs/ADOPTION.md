@@ -2,6 +2,8 @@
 
 How to move an existing app onto `@kornorg/design-system`. Written for version 0.15.0.
 
+The rules the finished interface must meet are in the [UI standard](./UI-STANDARD.md).
+
 1. [Install and load the styles](#1-install-and-load-the-styles)
 2. [Theme and dark mode](#2-theme-and-dark-mode)
 3. [App shell](#3-app-shell)
