@@ -60,7 +60,9 @@ variables: `var(--primary)`, `var(--muted-foreground)`, `var(--border)`,
 ## Compound components
 
 Several components are composed from sub-parts (all importable from the package):
-`Card` → `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` /
+`AlertDialog` → `AlertDialogTrigger` / `AlertDialogContent` /
+`AlertDialogHeader` / `AlertDialogTitle` / `AlertDialogDescription` /
+`AlertDialogFooter` / `AlertDialogAction` / `AlertDialogCancel`; `Card` → `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` /
 `CardFooter`; `Dialog` → `DialogTrigger` / `DialogContent` / `DialogHeader` /
 `DialogTitle` / `DialogDescription` / `DialogFooter` / `DialogClose`; `Select` →
 `SelectTrigger` / `SelectValue` / `SelectContent` / `SelectItem`; `Tabs` →

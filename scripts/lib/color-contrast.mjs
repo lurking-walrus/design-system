@@ -110,6 +110,9 @@ export const TOKEN_PAIRS = [
 	{ fg: "popover-foreground", bg: "popover", minRatio: 4.5 },
 	{ fg: "muted-foreground", bg: "muted", minRatio: 4.5 },
 	{ fg: "muted-foreground", bg: "background", minRatio: 4.5 },
+	// EmptyState and ErrorState text inside a Card.
+	{ fg: "foreground", bg: "card", minRatio: 4.5 },
+	{ fg: "muted-foreground", bg: "card", minRatio: 4.5 },
 	{ fg: "primary-foreground", bg: "primary", minRatio: 3.0 },
 	{ fg: "secondary-foreground", bg: "secondary", minRatio: 4.5 },
 	{ fg: "accent-foreground", bg: "accent", minRatio: 4.5 },
