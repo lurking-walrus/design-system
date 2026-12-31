@@ -2,8 +2,9 @@
 
 import { Check, ChevronDown } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
-import type * as React from "react";
+import * as React from "react";
 import { cn } from "@/lib/utils";
+import { FieldContext, fieldControlProps } from "./field-context";
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
@@ -14,6 +15,8 @@ export function SelectTrigger({
 	children,
 	...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
+	// Inside a Field, the field owns the trigger's id and ARIA; `Select` itself renders no element.
+	const field = React.useContext(FieldContext);
 	return (
 		<SelectPrimitive.Trigger
 			className={cn(
@@ -21,9 +24,11 @@ export function SelectTrigger({
 				"data-[placeholder]:text-muted-foreground",
 				"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
 				"disabled:cursor-not-allowed disabled:opacity-50",
+				"aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-destructive/30",
 				className,
 			)}
 			{...props}
+			{...(field && fieldControlProps(field, props))}
 		>
 			{children}
 			<SelectPrimitive.Icon asChild>

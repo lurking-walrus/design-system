@@ -14,6 +14,7 @@ export * from "./confirm-dialog";
 export * from "./dialog";
 export * from "./empty-state";
 export * from "./error-state";
+export * from "./field";
 export * from "./input";
 export * from "./label";
 export * from "./page-header";

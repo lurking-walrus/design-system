@@ -1,14 +1,15 @@
 # Adoption guide
 
-How to move an existing app onto `@kornorg/design-system`. Written for version 0.14.0.
+How to move an existing app onto `@kornorg/design-system`. Written for version 0.15.0.
 
 1. [Install and load the styles](#1-install-and-load-the-styles)
 2. [Theme and dark mode](#2-theme-and-dark-mode)
 3. [App shell](#3-app-shell)
 4. [States every page needs](#4-states-every-page-needs)
-5. [Migration checklist](#5-migration-checklist)
-6. [Don't](#6-dont)
-7. [Not React](#7-not-react)
+5. [Forms](#5-forms)
+6. [Migration checklist](#6-migration-checklist)
+7. [Don't](#7-dont)
+8. [Not React](#8-not-react)
 
 ## 1. Install and load the styles
 
@@ -446,7 +447,67 @@ The main entry is marked `"use client"`. A server component can render the compo
 but cannot call a function such as `buttonVariants()`, and cannot pass an event handler
 to them. Put `onClick`, `onRetry` and `onConfirm` in your own `"use client"` file.
 
-## 5. Migration checklist
+## 5. Forms
+
+Put each control in a `Field`. It links the label, the help text and the error to the
+control, so you write no ids. It has no validation and works with any form library.
+
+```tsx
+"use client";
+
+import {
+	Button,
+	Checkbox,
+	Field,
+	Input,
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@kornorg/design-system";
+
+interface Props {
+	errors: { email?: string; role?: string };
+	save: (data: FormData) => void;
+}
+
+export function InviteForm({ errors, save }: Props) {
+	return (
+		<form action={save} className="flex max-w-sm flex-col gap-4">
+			<Field label="Email" help="Use a work address." error={errors.email} required>
+				<Input name="email" type="email" />
+			</Field>
+			<Field label="Role" error={errors.role} required>
+				<Select name="role">
+					<SelectTrigger>
+						<SelectValue placeholder="Select a role" />
+					</SelectTrigger>
+					<SelectContent>
+						<SelectItem value="admin">Admin</SelectItem>
+						<SelectItem value="editor">Editor</SelectItem>
+					</SelectContent>
+				</Select>
+			</Field>
+			<Field label="Send a welcome email" orientation="horizontal">
+				<Checkbox name="welcome" />
+			</Field>
+			<Button type="submit">Invite</Button>
+		</form>
+	);
+}
+```
+
+- The child of `Field` is the control, or `Select`. A wrapper element around the control
+  would get the label and ARIA instead of it.
+- Don't write an `id` on a `SelectTrigger` inside a `Field`; the field sets it.
+- Each error is announced (`role="alert"`). After a failed submit, also move the focus to
+  the first invalid control.
+- `required` sets the native attribute, so the browser may block the submit with its own
+  message. Add `noValidate` to the form to show only yours.
+- `Switch` and a native element get the ARIA attributes but no red border.
+
+## 6. Migration checklist
 
 Do these in order. Ship each step on its own if you can.
 
@@ -516,11 +577,11 @@ several.
 | Hand-made modal | `Dialog` | |
 | Hand-made tabs or tooltip | `Tabs`, `Tooltip` | Wrap the app in `TooltipProvider` once. |
 
-There is no component yet for radio groups, toasts, dropdown menus, or a form field
-with its help and error text. Keep your own, styled with the tokens. Link error text to
-its input with `aria-describedby`.
+There is no component yet for radio groups, toasts or dropdown menus. Keep your own,
+styled with the tokens. For labels, help and error text, use `Field` (see
+[Forms](#5-forms)).
 
-## 6. Don't
+## 7. Don't
 
 - Don't use raw palette colours (`bg-gray-100`, `text-red-600`). They ignore the theme.
 - Don't use hex, `rgb()` or `oklch()` values in components. Use a token.
@@ -530,7 +591,7 @@ its input with `aria-describedby`.
   here.
 - Don't use colour as the only signal. Add text or an icon.
 
-## 7. Not React
+## 8. Not React
 
 The components are React only. The package has no build for other frameworks. What
 `dist/` has that works without React:

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-31
+
+### Added
+
+- `Field`: a label, optional help and error text for one control. It writes the ids,
+  `aria-describedby`, `aria-invalid` and `aria-required` for `Input`, `Textarea`,
+  `Select`, `Checkbox`, `Switch` and native elements. `orientation="horizontal"` puts a
+  checkbox or switch before its label. It does no validation.
+
+### Changed
+
+- `SelectTrigger` and `Checkbox` with `aria-invalid` have the same destructive border
+  and ring as `Input`.
+
 ## [0.14.0] - 2026-12-31
 
 ### Added

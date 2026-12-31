@@ -199,6 +199,9 @@ export default function DesignSystemPage() {
 							<Switch id="notifications" defaultChecked />
 							<Label htmlFor="notifications">Enable notifications</Label>
 						</div>
+						<Button asChild variant="outline">
+							<Link href="/design-system/field">See Field: help, errors and required</Link>
+						</Button>
 					</div>
 				</Section>
 
