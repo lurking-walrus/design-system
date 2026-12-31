@@ -24,13 +24,28 @@ export interface AlertProps
 	extends React.HTMLAttributes<HTMLDivElement>,
 		VariantProps<typeof alertVariants> {}
 
+/**
+ * `destructive` is `role="alert"`, which interrupts a screen reader; the other variants are
+ * `role="status"`, which waits. Pass `role` to choose another.
+ */
 export function Alert({ className, variant, ...props }: AlertProps) {
-	return <div role="alert" className={cn(alertVariants({ variant }), className)} {...props} />;
+	return (
+		<div
+			role={variant === "destructive" ? "alert" : "status"}
+			className={cn(alertVariants({ variant }), className)}
+			{...props}
+		/>
+	);
 }
 
-export function AlertTitle({ className, ...props }: React.ComponentProps<"h5">) {
+export interface AlertTitleProps extends React.ComponentProps<"h5"> {
+	/** The element, to keep the page outline correct. Default `h5`. */
+	as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+}
+
+export function AlertTitle({ className, as: Heading = "h5", ...props }: AlertTitleProps) {
 	return (
-		<h5 className={cn("mb-1 font-medium leading-none tracking-tight", className)} {...props} />
+		<Heading className={cn("mb-1 font-medium leading-none tracking-tight", className)} {...props} />
 	);
 }
 

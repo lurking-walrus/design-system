@@ -1,6 +1,6 @@
 # UI standard
 
-The rules every product's interface must meet. Written for version 0.16.0 of
+The rules every product's interface must meet. Written for version 0.17.0 of
 `@kornorg/design-system`. To move an app onto the library, see the
 [adoption guide](./ADOPTION.md).
 
@@ -73,7 +73,7 @@ The library's type scale (size / line height): `xs` 12/16, `sm` 14/20, `base` 16
 |---|---|---|---|---|
 | 3.1 | All text uses a size from the scale above. | R, M | — | House |
 | 3.2 | No rendered text is smaller than 12px. | M | E1 | House |
-| 3.3 | Each page has exactly one `h1`, and heading levels are not skipped. `PageHeader` renders the `h1`, `PageSection` an `h2`, `CardTitle` an `h3`. | T | — | House (1.3.1) |
+| 3.3 | Each page has exactly one `h1`, and heading levels are not skipped. `PageHeader` renders the `h1`, `PageSection` an `h2`, `CardTitle` an `h3` unless `as` says otherwise. | T | — | House (1.3.1) |
 | 3.4 | The product uses one font family for text (mono only for code and data), and heading sizes step down with level. | S, M | B4 | House |
 | 3.5 | Buttons with the same role look the same: variant, height, shape and colour. | S | B1 | House |
 | 3.6 | Inputs, cards, tables and badges are the library's components and look like its [showcase](https://lurking-walrus.github.io/design-system/) in the product's theme. | S, R | B2 | House |
@@ -200,17 +200,8 @@ tokens across all seven themes, light and dark.
 | Text on solid fills is under 4.5:1 in some themes: `primary` and `destructive` buttons and badges, and `success` badges (as low as about 3:1). The contrast check allows 3:1 for these. | 2.2 | Check your theme and mode. |
 | `text-primary` (the `link` button) is under 4.5:1 in two theme modes. `text-success`, `text-warning` and `text-destructive` are under 4.5:1 in several. | 2.2 | Do not use status colours for words. Check links. |
 | `Alert`'s icon on its tint is about 2.85:1 for warning in all themes, and for success in one. Its translucent border is about 1.9:1. | 2.3 | The words carry the meaning. |
-| `Dialog`'s close button is drawn at 70% opacity, its focus ring included, which puts the ring under 3:1 in some themes (lowest about 2.2:1). | 2.5, 4.2 | Check your theme. |
-| `Switch` has no invalid style. A checked, invalid `Checkbox` shows almost no red. | 2.6, 6.2 | Rely on the `Field` error text. |
-| `Field` does not wire a control wrapped in another element, and gives no warning. | 6.1 | Make the control the direct child. |
 | `ConfirmDialog` has no place for an error. | 5.11 | Put it in `description`, as in the [adoption guide](./ADOPTION.md#4-states-every-page-needs). |
-| `Dialog` and `AlertDialog` have no maximum height, scrolling or side margin. | 1.1 | Add `max-h-[85dvh] overflow-y-auto` and a width such as `w-[calc(100%-2rem)]`. |
-| `Dialog`'s close button is 16px, `Checkbox` 16px and `Switch` 20px high. `Button`, `Input`, `Select` and tabs are under 44px by default. | 4.9, 4.10 | Check spacing; enlarge primary targets. |
-| `Dialog`, `AlertDialog`, `Select`, `Tooltip` and the `Switch` thumb animate under reduced motion. | 7.1 | Add a reduced-motion override. |
-| `color-scheme` is never set, so native scrollbars and pickers stay light in dark mode. | 2.7 | Set it on `:root` and `.dark`. |
-| `AlertTitle` is always `h5`, `CardTitle` always `h3`. | 3.3 | Use another heading element where the level is wrong. |
-| `Alert` is always `role="alert"`, even for plain information. | 5.8 | Pass `role="status"` or another role. |
-| Every `Table` region is named "Scrollable table", and the name cannot be changed. | 4.7 | Name the table itself with a `TableCaption`. |
+| `Checkbox` is 16px and `Switch` 20px high. `Button`, `Input`, `Select` and tabs are under 44px by default. | 4.9, 4.10 | Check spacing; enlarge primary targets. |
 | Toasts: a new toast can scroll a focused one out of view, `toast.dismiss` on a focused toast drops focus, nothing shows that more are above, and links inside use the browser's focus ring. | 4.1, 4.3 | Keep toasts short, without links. |
 | No component yet for radio groups or dropdown menus. | 3.6 | Keep your own, styled with tokens. |
 | No command that checks an app against these rules. | All | Check with the codes above. |

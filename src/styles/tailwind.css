@@ -20,6 +20,15 @@
 /* Same rules as base.css, but in a layer so the app's utilities can override
    them. */
 @layer base {
+	/* So native scrollbars, pickers and autofill match the mode. */
+	:root {
+		color-scheme: light;
+	}
+
+	.dark {
+		color-scheme: dark;
+	}
+
 	* {
 		border-color: var(--border);
 	}

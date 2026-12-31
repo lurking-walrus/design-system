@@ -20,20 +20,37 @@ export const DialogClose = DialogPrimitive.Close;
 export function DialogContent({
 	className,
 	children,
+	onScroll,
 	...props
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
 	return (
 		<DialogPrimitive.Portal>
 			<DialogPrimitive.Overlay className={dialogOverlayClasses} />
-			<DialogPrimitive.Content className={cn(dialogContentClasses, className)} {...props}>
+			<DialogPrimitive.Content
+				className={cn(dialogContentClasses, className)}
+				onScroll={(event) => {
+					// The close button is absolute, so it would scroll away with the content.
+					const panel = event.currentTarget;
+					panel.style.setProperty("--dialog-scroll", `${panel.scrollTop}px`);
+					panel.toggleAttribute("data-scrolled", panel.scrollTop > 0);
+					onScroll?.(event);
+				}}
+				{...props}
+			>
 				{children}
+				{/* The box is the hit area: 44px, or 24px with a fine pointer from 768px. The
+				    icon sits in its middle, 24px from the panel's top and right edges. */}
 				<DialogPrimitive.Close
 					className={cn(
-						"absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100",
+						"absolute right-0.5 top-0.5 inline-flex size-11 translate-y-(--dialog-scroll,0px) items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground",
+						"md:pointer-fine:right-3 md:pointer-fine:top-3 md:pointer-fine:size-6",
 						"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 					)}
 				>
-					<X className="size-4" />
+					{/* Backed once scrolled, so text passing under the icon does not run into it. */}
+					<span className="rounded-sm in-data-scrolled:bg-card">
+						<X className="size-4" />
+					</span>
 					<span className="sr-only">Close</span>
 				</DialogPrimitive.Close>
 			</DialogPrimitive.Content>

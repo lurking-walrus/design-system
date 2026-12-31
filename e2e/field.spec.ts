@@ -25,6 +25,26 @@ const computedToken = (page: Page, token: string) =>
 const borderColor = (locator: Locator) =>
 	locator.evaluate((el) => getComputedStyle(el).borderTopColor);
 
+/** WCAG contrast of two CSS colours, painted so that any colour syntax works. */
+const contrast = (page: Page, first: string, second: string) =>
+	page.evaluate(
+		(colors) => {
+			const context = document.createElement("canvas").getContext("2d");
+			if (!context) throw new Error("no canvas");
+			const [a = 0, b = 0] = colors.map((color) => {
+				context.fillStyle = color;
+				context.fillRect(0, 0, 1, 1);
+				const [red = 0, green = 0, blue = 0] = [...context.getImageData(0, 0, 1, 1).data]
+					.slice(0, 3)
+					.map((value) => value / 255)
+					.map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+				return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+			});
+			return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+		},
+		[first, second],
+	);
+
 async function tabTo(page: Page, target: Locator) {
 	for (let presses = 0; presses < 40; presses++) {
 		await page.keyboard.press("Tab");
@@ -44,6 +64,8 @@ for (const theme of ["light", "dark"]) {
 			invalid.getByRole("combobox", { name: "Role" }),
 			invalid.getByRole("checkbox", { name: "I agree to the rules" }),
 			invalid.getByRole("checkbox", { name: "Share with everyone" }),
+			invalid.getByRole("switch", { name: "Notifications" }),
+			invalid.getByRole("switch", { name: "Public profile" }),
 		];
 		for (const control of controls) {
 			// Poll: the border transitions from the unstyled colour.
@@ -65,6 +87,9 @@ for (const theme of ["light", "dark"]) {
 			invalid.getByRole("textbox", { name: "Description" }),
 			invalid.getByRole("combobox", { name: "Role" }),
 			invalid.getByRole("checkbox", { name: "I agree to the rules" }),
+			invalid.getByRole("checkbox", { name: "Share with everyone" }),
+			invalid.getByRole("switch", { name: "Notifications" }),
+			invalid.getByRole("switch", { name: "Public profile" }),
 		];
 		for (const control of controls) {
 			await tabTo(page, control);
@@ -74,6 +99,31 @@ for (const theme of ["light", "dark"]) {
 				.toContain(`${ring} 0px 0px 0px 4px`);
 			await expect.poll(() => borderColor(control)).toBe(destructive);
 		}
+	});
+
+	test(`${theme}: invalid toggles stand out from the surface, checked or not`, async ({ page }) => {
+		await open(page, theme);
+		const invalid = page.getByRole("region", { name: "Invalid" });
+		const destructive = await computedToken(page, "--destructive");
+		const background = await computedToken(page, "--background");
+		expect(await contrast(page, destructive, background)).toBeGreaterThanOrEqual(3);
+
+		for (const [role, name] of [
+			["switch", "Notifications"],
+			["switch", "Public profile"],
+			["checkbox", "Share with everyone"],
+		] as const) {
+			const control = invalid.getByRole(role, { name });
+			await expect(control).toHaveCSS("border-top-color", destructive);
+			await expect(control).toHaveCSS("border-top-width", "2px");
+		}
+		// The checked checkbox keeps a gap of surface between the red border and the fill.
+		const checked = invalid.getByRole("checkbox", { name: "Share with everyone" });
+		await expect
+			.poll(() => checked.evaluate((el) => getComputedStyle(el).boxShadow))
+			.toContain(`${background} 0px 0px 0px 1px inset`);
+		const valid = page.getByRole("switch", { name: "Weekly summary" });
+		expect(await borderColor(valid)).not.toBe(destructive);
 	});
 
 	test(`${theme}: the demo page has no axe violations`, async ({ page }) => {

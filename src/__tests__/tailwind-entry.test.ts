@@ -69,7 +69,7 @@ describe("an app with its own Tailwind build", () => {
 				"dark:block",
 				"sm:text-left",
 				"bg-primary",
-				"data-[state=open]:animate-in",
+				"motion-safe:data-[state=open]:animate-in",
 			]),
 		);
 		expect([...used.difference(generated)]).toEqual([]);

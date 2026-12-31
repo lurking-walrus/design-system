@@ -18,6 +18,15 @@
 /* In a layer so the utilities win: unlayered CSS would beat every
    `border-<colour>` class. */
 @layer base {
+	/* So native scrollbars, pickers and autofill match the mode. */
+	:root {
+		color-scheme: light;
+	}
+
+	.dark {
+		color-scheme: dark;
+	}
+
 	* {
 		border-color: var(--border);
 	}

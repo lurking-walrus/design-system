@@ -39,4 +39,15 @@ describe("Table", () => {
 		expect(screen.getByText("#1024")).toBeDefined();
 		expect(screen.getByText("Total: 1")).toBeDefined();
 	});
+
+	it("names the scroll region, with a default", () => {
+		render(
+			<>
+				<Table />
+				<Table scrollLabel="Invoices" />
+			</>,
+		);
+		expect(screen.getByRole("region", { name: "Scrollable table" })).toBeDefined();
+		expect(screen.getByRole("region", { name: "Invoices" })).toBeDefined();
+	});
 });

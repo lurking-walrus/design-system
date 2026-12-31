@@ -16,7 +16,7 @@ The rules the finished interface must meet are in the [UI standard](./UI-STANDAR
 ## 1. Install and load the styles
 
 You need React 19 or later. The package is ESM only, and its `package.json` asks for
-Node 24 or later.
+Node 20 or later.
 
 ```bash
 pnpm add @kornorg/design-system
@@ -561,13 +561,13 @@ export function InviteForm({ errors, save }: Props) {
 ```
 
 - The child of `Field` is the control, or `Select`. A wrapper element around the control
-  would get the label and ARIA instead of it.
+  would get the label and ARIA instead of it; in development, `Field` warns in the console.
 - Don't write an `id` on a `SelectTrigger` inside a `Field`; the field sets it.
 - Each error is announced (`role="alert"`). After a failed submit, also move the focus to
   the first invalid control.
 - `required` sets the native attribute, so the browser may block the submit with its own
   message. Add `noValidate` to the form to show only yours.
-- `Switch` and a native element get the ARIA attributes but no red border.
+- A native element gets the ARIA attributes but no red border: style `aria-[invalid=true]` on it.
 
 ## 6. Migration checklist
 

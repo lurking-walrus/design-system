@@ -92,6 +92,18 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 	);
 }
 
+const TERMS = Array.from({ length: 24 }, (_, index) => `Term ${index + 1}`);
+
+function TermsList() {
+	return (
+		<ul className="flex flex-col gap-3 text-sm">
+			{TERMS.map((term) => (
+				<li key={term}>{term}: reports are kept for one year and can be exported at any time.</li>
+			))}
+		</ul>
+	);
+}
+
 function ConfirmExample() {
 	const [open, setOpen] = useState(false);
 	return (
@@ -282,6 +294,42 @@ export default function DesignSystemPage() {
 							</DialogFooter>
 						</DialogContent>
 					</Dialog>
+					<Dialog>
+						<DialogTrigger asChild>
+							<Button variant="outline">Open long dialog</Button>
+						</DialogTrigger>
+						<DialogContent>
+							<DialogHeader>
+								<DialogTitle>Terms of service</DialogTitle>
+								<DialogDescription>Read the terms before you continue.</DialogDescription>
+							</DialogHeader>
+							<TermsList />
+							<DialogFooter>
+								<DialogClose asChild>
+									<Button variant="outline">Decline</Button>
+								</DialogClose>
+								<DialogClose asChild>
+									<Button>Accept</Button>
+								</DialogClose>
+							</DialogFooter>
+						</DialogContent>
+					</Dialog>
+					<AlertDialog>
+						<AlertDialogTrigger asChild>
+							<Button variant="outline">Open long alert dialog</Button>
+						</AlertDialogTrigger>
+						<AlertDialogContent>
+							<AlertDialogHeader>
+								<AlertDialogTitle>Accept the new terms?</AlertDialogTitle>
+								<AlertDialogDescription>They replace the current ones.</AlertDialogDescription>
+							</AlertDialogHeader>
+							<TermsList />
+							<AlertDialogFooter>
+								<AlertDialogCancel>Not now</AlertDialogCancel>
+								<AlertDialogAction>Accept terms</AlertDialogAction>
+							</AlertDialogFooter>
+						</AlertDialogContent>
+					</AlertDialog>
 				</Section>
 
 				<Section title="Alert dialog & Confirm dialog">

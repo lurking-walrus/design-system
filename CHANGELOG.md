@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-31
+
+### Changed
+
+- **Behaviour change:** `Alert` is now `role="status"`, which screen readers announce
+  politely, except `variant="destructive"`, which stays `role="alert"`. Before, every
+  variant was `role="alert"`. Pass `role="alert"` if a message must interrupt, and update
+  tests that look for `alert`.
+- `Dialog`, `AlertDialog` and `ConfirmDialog` are at most 85% of the screen's height and
+  scroll inside, with a 16px margin at each side on narrow screens. An app's own
+  `max-h-*`, `w-*` or `overflow-*` class still wins. Anything that is not portalled, such
+  as a hand-made dropdown, is now clipped at the dialog's edge.
+- `Dialog`'s close button has a larger hit area (44px, or 24px with a fine pointer from
+  768px) and a muted icon in place of 70% opacity. The icon has not moved. It stays in
+  its corner while the dialog scrolls.
+- With reduced motion, `Dialog`, `AlertDialog`, `Select`, `Tooltip`, the `Sheet` overlay
+  and the `Switch` thumb no longer animate.
+- `color-scheme` is `light` on `:root` and `dark` on `.dark`, so native scrollbars,
+  pickers and autofill follow the mode.
+- An invalid `Switch` has a destructive border. An invalid, checked `Checkbox` has a 2px
+  destructive border with a gap around the fill.
+- `engines.node` is `>=20` (was `>=24`): nothing in the package needs Node 24.
+
+### Added
+
+- `AlertTitle` and `CardTitle` take `as` (`h1` to `h6`). The defaults are unchanged.
+- `Table` takes `scrollLabel`, the name of its scroll region. Default "Scrollable table".
+- `Field` warns in the console, in development only, when its child is not a control.
+
+### Fixed
+
+- A tall dialog no longer runs off the screen with its buttons out of reach.
+- The focus ring of `Dialog`'s close button is drawn at full strength.
+
 ## [0.16.0] - 2026-12-31
 
 ### Added

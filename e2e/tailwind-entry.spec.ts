@@ -64,6 +64,7 @@ test("one Tailwind build: component variants beat the app's plain utilities", as
 	});
 	expect(background).toBe("oklch(0.17 0.025 258)");
 	expect(border).toBe(destructive);
+	await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
 });
 
 test("two Tailwind builds: the collision this entry removes", async ({ page }) => {

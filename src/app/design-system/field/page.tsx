@@ -115,6 +115,20 @@ export default function FieldPage() {
 				>
 					<Checkbox defaultChecked />
 				</Field>
+				<Field
+					orientation="horizontal"
+					label="Notifications"
+					error="Turn on notifications to continue."
+				>
+					<Switch />
+				</Field>
+				<Field
+					orientation="horizontal"
+					label="Public profile"
+					error="Turn off the public profile to continue."
+				>
+					<Switch defaultChecked />
+				</Field>
 			</Section>
 
 			<Section title="Disabled">

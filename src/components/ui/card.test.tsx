@@ -19,4 +19,15 @@ describe("Card", () => {
 		expect(screen.getByText("$20/month")).toBeDefined();
 		expect(screen.getByText("Upgrade")).toBeDefined();
 	});
+
+	it("chooses the title's heading level, h3 by default", () => {
+		render(
+			<>
+				<CardTitle>Default</CardTitle>
+				<CardTitle as="h2">Chosen</CardTitle>
+			</>,
+		);
+		expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Default");
+		expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Chosen");
+	});
 });

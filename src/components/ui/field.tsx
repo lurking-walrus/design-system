@@ -28,6 +28,22 @@ interface ControlElementProps {
 	"aria-describedby"?: string;
 }
 
+// Bundlers replace `process.env.NODE_ENV`; nothing else here needs Node.
+declare const process: { env: { NODE_ENV?: string } };
+
+function isDevelopment() {
+	try {
+		return process.env.NODE_ENV !== "production";
+	} catch {
+		// No bundler and no `process`.
+		return false;
+	}
+}
+
+// What a label can name, or a custom control that says what it is.
+const CONTROL =
+	"input, select, textarea, button, meter, output, progress, [role], [contenteditable]";
+
 // A label click reaches a button as a click, which opens a Select. A native select only takes focus.
 function focusSelectTrigger(event: React.MouseEvent<HTMLLabelElement>) {
 	const { control } = event.currentTarget;
@@ -59,6 +75,18 @@ export function Field({
 	const helpId = isShown(help) ? `${generatedId}-help` : undefined;
 	const errorId = isShown(error) ? `${generatedId}-error` : undefined;
 	const describedBy = [helpId, errorId].filter(Boolean).join(" ");
+
+	// Development only: a wrapper takes the id and ARIA meant for the control inside it.
+	React.useEffect(() => {
+		if (!isDevelopment()) return;
+		const control = document.getElementById(id);
+		if (control?.matches(CONTROL) && control.getAttribute("role") !== "group") return;
+		console.warn(
+			"Field: its child is not a control, so the label, help and error are not tied to one. " +
+				"Make the control the direct child, not a wrapper around it, and have a custom " +
+				"control pass `id` and `aria-*` to its input.",
+		);
+	}, [id]);
 
 	const wiring: FieldControlProps = {
 		id,

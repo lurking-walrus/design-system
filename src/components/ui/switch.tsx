@@ -12,13 +12,15 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
 				"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
 				"disabled:cursor-not-allowed disabled:opacity-50",
 				"data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+				// The 2px border, not an outline: an outline would cover the focus ring.
+				"aria-[invalid=true]:border-destructive",
 				className,
 			)}
 			{...props}
 		>
 			<SwitchPrimitive.Thumb
 				className={cn(
-					"pointer-events-none block size-4 rounded-full bg-background shadow-sm transition-transform",
+					"pointer-events-none block size-4 rounded-full bg-background shadow-sm motion-safe:transition-transform",
 					"data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0",
 				)}
 			/>
