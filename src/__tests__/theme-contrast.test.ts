@@ -89,7 +89,7 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 				);
 
 				it.each(scoreControls(tokens))(
-					"`$fg` as a control boundary on `$bg` meets $minRatio:1",
+					"`$fg` as the boundary of a $control control on `$bg` meets $minRatio:1",
 					({ ratio, minRatio, pass }) => {
 						expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
 					},

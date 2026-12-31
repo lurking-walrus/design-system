@@ -15,12 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   light and dark (WCAG 1.4.11). It was 1.2:1 to 1.7:1. `Input`, `Textarea`, `Select`,
   unchecked `Checkbox` and outline `Button` borders, and the unchecked `Switch` track,
   are visibly stronger. `--border` is unchanged.
-- Text on `success` and `destructive` fills is at least 4.5:1 in every theme (it was as
-  low as 3.04:1). Only the `-foreground` tokens changed, no fill: to near-black for
-  `success` in `modern-neutral`, `spartan`, `gestplate` and `sprout` light; for
-  `destructive` in `cobalt` and `sprout` light and in `modern-neutral`, `cobalt`,
-  `spartan`, `gestplate` and `sprout` dark; and to pure white for `success` in `walrus`
-  light.
+- Text on `success` and `destructive` fills is at least 4.5:1 at rest in every theme (it
+  was as low as 3.04:1).
+  - White text kept, fill darkened, light mode: `destructive` in `cobalt` and `sprout`;
+    `success` in `modern-neutral`, `spartan`, `gestplate` and `sprout`.
+  - Foreground changed to near-black, dark mode: `destructive` in `modern-neutral`,
+    `cobalt`, `spartan`, `gestplate` and `sprout`.
+  - Foreground changed to pure white: `success` in `walrus` light.
+- The contrast check scores colours as 8-bit screens paint them, and scores a control's
+  border over the fill the control paints.
 
 ## [0.17.0] - 2026-12-31
 

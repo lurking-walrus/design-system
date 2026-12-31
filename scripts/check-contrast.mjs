@@ -83,7 +83,8 @@ WCAG contrast ratio for every foreground/background token pair defined in
 \`src/styles/themes/*.css\`, for every theme, in both \`:root\` (light) and
 \`.dark\`. \`min\` is the WCAG 2.1 AA threshold that pair is held to: 4.5:1 for
 text, including text on status fills. \`primary-foreground\` on \`primary\` is
-held to 3.0:1 only, because changing the brand colour is a separate decision. Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
+held to 3.0:1 only, because changing the brand colour is a separate decision.
+Ratios are of the 8-bit colours a screen paints. Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
 \`src/__tests__/theme-contrast.test.ts\`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
 
@@ -93,7 +94,10 @@ Regenerate after changing any theme's color tokens: \`node scripts/check-contras
 |---|---|---|---:|---:|---|
 `;
 
-const result = (r) => (r.pass ? "✅ pass" : "❌ fail");
+const result = (r) => {
+	if (!r.pass) return "❌ fail";
+	return r.exempt && r.ratio < 4.5 ? "exempt (brand colour, owner decision)" : "✅ pass";
+};
 
 const body = rows
 	.map(
@@ -173,14 +177,17 @@ const controlSection = `
 
 \`input\` draws the border of \`Input\`, \`Textarea\`, \`Select\`, \`Checkbox\` and the
 outline \`Button\`, and fills the unchecked \`Switch\` track: non-text, held to 3:1.
-A translucent value is blended over the surface.
+A \`filled\` control (\`Input\`, \`Textarea\`, \`Select\`, outline \`Button\`) paints
+\`background\` under its border, so a translucent value is blended over that
+whatever the surface; its \`background\` row is also the inner edge. An \`unfilled\`
+one (\`Checkbox\`, \`Switch\` track) is blended over the surface.
 
-| Theme | Mode | Pair | Ratio | Min | Result |
-|---|---|---|---:|---:|---|
+| Theme | Mode | Control | Pair | Ratio | Min | Result |
+|---|---|---|---|---:|---:|---|
 ${controlRows
 	.map(
 		(r) =>
-			`| ${r.theme} | ${r.mode} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
+			`| ${r.theme} | ${r.mode} | ${r.control} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
 	)
 	.join("\n")}`;
 
@@ -191,7 +198,8 @@ const total =
 	avatarRows.length +
 	statusRows.length +
 	controlRows.length;
-const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
+const exempt = rows.filter((r) => r.exempt && r.pass && r.ratio < 4.5).length;
+const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold; ${exempt} of them are exempt from 4.5:1.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
 writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + controlSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
