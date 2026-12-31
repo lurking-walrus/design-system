@@ -2,10 +2,12 @@
 //
 // Packs the package and builds a small app's stylesheet against it. The same
 // set-up is checked in a real browser by e2e/tailwind-entry.spec.ts (local only).
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { THEME_INIT_SCRIPT, THEME_INIT_SCRIPT_HASH } from "../lib/theme-script";
 import { type ConsumerApp, createConsumerApp, ONE_BUILD_CSS } from "./consumer-app";
 import { tokensInBlock } from "./theme-tokens";
 
@@ -114,6 +116,31 @@ describe("package exports in the tarball", () => {
 		);
 		expect(resolved).toBe(join(packageDir, file as string));
 		expect(app.packedFiles).toContain(file);
+	});
+
+	it("ships theme-init.js holding exactly the exported script", () => {
+		const resolved = createRequire(join(app.dir, "app.js")).resolve(
+			"@kornorg/design-system/theme-init.js",
+		);
+		expect(resolved).toBe(join(packageDir, "dist/theme-init.js"));
+		expect(app.packedFiles).toContain("dist/theme-init.js");
+		expect(readFileSync(resolved, "utf8")).toBe(THEME_INIT_SCRIPT);
+	});
+
+	it("exports the script from a module that server code can import", () => {
+		const module = join(packageDir, "dist/theme-script.mjs");
+		expect(readFileSync(module, "utf8")).not.toContain("use client");
+		const values = execFileSync(
+			process.execPath,
+			[
+				"--input-type=module",
+				"-e",
+				'import * as m from "@kornorg/design-system/theme-script"; console.log(JSON.stringify([m.THEME_INIT_SCRIPT, m.THEME_INIT_SCRIPT_HASH]));',
+			],
+			{ cwd: app.dir, encoding: "utf8" },
+		);
+		expect(JSON.parse(values)).toEqual([THEME_INIT_SCRIPT, THEME_INIT_SCRIPT_HASH]);
+		expect(existsSync(join(packageDir, "dist/theme-script.d.ts"))).toBe(true);
 	});
 
 	it("still resolves the JavaScript entries", () => {
