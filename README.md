@@ -230,20 +230,17 @@ with one above. That's asserted in CI, not just assumed:
   roles/labels/state, Dialog focus trapping, keyboard operability, landmark
   structure.
 - **Every theme's color tokens are checked for WCAG contrast**: all 7 feels ×
-  light/dark × 11 foreground/background pairs, computed directly from the
+  light/dark, foreground/background pairs and control borders, computed directly from the
   `oklch()` token values (`scripts/check-contrast.mjs`) and asserted in
   `pnpm test` (`src/__tests__/theme-contrast.test.ts`) so a token change that
   regresses contrast fails CI. The numbers are recorded in
   [`docs/accessibility/contrast.md`](./docs/accessibility/contrast.md) rather
   than left to be re-derived by hand.
-- **Known gap**: the axe scan excludes its `color-contrast` rule. Several
-  components render normal-weight text small enough (`Button` at 14px,
-  `Badge` at 12px) that WCAG holds them to the 4.5:1 body-text threshold
-  rather than the relaxed 3:1 for large/bold text, and white text on the more
-  saturated `primary`/`success`/`destructive` fills falls short of that by a
-  few tenths in places. Fixing it means darkening this library's brand colors
-  across all 7 feels — a design call, not a code fix — so it's tracked
-  instead of silently passed or silently disabled; see
+- **Known gap**: the axe scan excludes its `color-contrast` rule. `Button` (14px)
+  and `Badge` (12px) text is held to the 4.5:1 body-text threshold, and
+  `primary-foreground` on `primary` falls short of it by a few tenths in two
+  theme modes. Fixing it means changing a brand color, a design call rather than
+  a code fix, so the token check holds that one pair to 3:1. See
   [ADR-0014](./docs/adr/0014-accessibility-verified-in-ci.md) for the
   reasoning and exactly what's covered by which check.
 

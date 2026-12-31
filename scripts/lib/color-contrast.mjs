@@ -62,8 +62,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
  * https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
  */
 export function relativeLuminance(oklchValue) {
-	const { r, g, b } = oklchToLinearSrgb(oklchValue);
-	return 0.2126 * clamp01(r) + 0.7152 * clamp01(g) + 0.0722 * clamp01(b);
+	return srgbLuminance(toSrgb(oklchValue));
 }
 
 const luminanceRatio = (lA, lB) => {
@@ -82,13 +81,18 @@ export function contrastRatio(oklchA, oklchB) {
 const encodeSrgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
 const decodeSrgb = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 
+// Screens paint 8 bits per channel, and rounding to them can take a ratio that is
+// just over a threshold to just under it, so every colour is scored as painted.
+const to8Bit = (v) => Math.round(v * 255) / 255;
+
 function toSrgb(oklchValue) {
 	const { r, g, b } = oklchToLinearSrgb(oklchValue);
-	return [r, g, b].map((v) => encodeSrgb(clamp01(v)));
+	return [r, g, b].map((v) => to8Bit(encodeSrgb(clamp01(v))));
 }
 
 /** `top` at `alpha` over the opaque sRGB color `bottom`. */
-const composite = (top, alpha, bottom) => top.map((v, i) => v * alpha + bottom[i] * (1 - alpha));
+const composite = (top, alpha, bottom) =>
+	top.map((v, i) => to8Bit(v * alpha + bottom[i] * (1 - alpha)));
 
 function srgbLuminance(rgb) {
 	const [r, g, b] = rgb.map(decodeSrgb);
@@ -99,10 +103,10 @@ function srgbLuminance(rgb) {
  * The foreground/background token pairs worth measuring: every place a
  * component renders text (or an icon carrying meaning) directly on a
  * token-colored surface. `minRatio` is the WCAG 2.1 threshold that applies —
- * 4.5 (AA, normal text) for body-text pairs, 3.0 (AA, large/bold text — these
- * tokens back button labels and badges, which are `font-medium` or larger at
- * minimum) for the UI-accent pairs where components consistently use bold or
- * ≥14pt text.
+ * 4.5 (AA, normal text). Button labels and badges are 12-16px `font-medium`,
+ * which is not "large text", so status fills get 4.5 too. `primary` is the one
+ * pair still held to 3.0: `--primary` is a brand colour, and changing it is a
+ * decision of its own (several themes are below 4.5).
  */
 export const TOKEN_PAIRS = [
 	{ fg: "foreground", bg: "background", minRatio: 4.5 },
@@ -113,12 +117,12 @@ export const TOKEN_PAIRS = [
 	// EmptyState and ErrorState text inside a Card.
 	{ fg: "foreground", bg: "card", minRatio: 4.5 },
 	{ fg: "muted-foreground", bg: "card", minRatio: 4.5 },
-	{ fg: "primary-foreground", bg: "primary", minRatio: 3.0 },
+	{ fg: "primary-foreground", bg: "primary", minRatio: 3.0, exempt: true },
 	{ fg: "secondary-foreground", bg: "secondary", minRatio: 4.5 },
 	{ fg: "accent-foreground", bg: "accent", minRatio: 4.5 },
-	{ fg: "destructive-foreground", bg: "destructive", minRatio: 3.0 },
-	{ fg: "success-foreground", bg: "success", minRatio: 3.0 },
-	{ fg: "warning-foreground", bg: "warning", minRatio: 3.0 },
+	{ fg: "destructive-foreground", bg: "destructive", minRatio: 4.5 },
+	{ fg: "success-foreground", bg: "success", minRatio: 4.5 },
+	{ fg: "warning-foreground", bg: "warning", minRatio: 4.5 },
 ];
 
 /** Extract the `--token-name: oklch(...)` declarations from one `selector { ... }` block. */
@@ -143,12 +147,12 @@ export function tokensInBlock(css, selector) {
  */
 export function scoreThemeMode(tokens) {
 	const results = [];
-	for (const { fg, bg, minRatio } of TOKEN_PAIRS) {
+	for (const { fg, bg, minRatio, exempt = false } of TOKEN_PAIRS) {
 		const fgValue = tokens.get(fg);
 		const bgValue = tokens.get(bg);
 		if (fgValue === undefined || bgValue === undefined) continue;
 		const ratio = contrastRatio(parseOklch(fgValue), parseOklch(bgValue));
-		results.push({ fg, bg, ratio, minRatio, pass: ratio >= minRatio });
+		results.push({ fg, bg, ratio, minRatio, exempt, pass: ratio >= minRatio });
 	}
 	return results;
 }
@@ -329,4 +333,36 @@ export function scoreStatus(tokens) {
 			return { fg, bg, ratio, minRatio: 3, pass: ratio >= 3 };
 		}),
 	);
+}
+
+/**
+ * Score `--input`, the boundary of a form control (and the unchecked Switch
+ * track), against the surfaces controls sit on: WCAG 1.4.11 asks 3:1.
+ *
+ * `Input`, `Textarea`, `Select` and the outline `Button` paint `bg-background`
+ * under their own border, so a translucent value is blended over `background`
+ * whatever the control sits on. That colour is scored against each surface; the
+ * `background` row is also the inner edge, against the control's own fill.
+ * `Checkbox` and the `Switch` track have no such fill, so they are blended over
+ * the surface itself.
+ */
+export function scoreControls(tokens) {
+	const color = (name) => {
+		const value = tokens.get(name);
+		if (value === undefined) throw new Error(`Control check needs a missing token: --${name}`);
+		return parseOklch(value);
+	};
+	const input = color("input");
+	const paintedOver = (bottom) => composite(toSrgb(input), input.alpha, bottom);
+	const own = toSrgb(color("background"));
+	const score = (control, place, border) => {
+		const ratio = luminanceRatio(srgbLuminance(border), srgbLuminance(toSrgb(color(place))));
+		return { control, fg: "input", bg: place, ratio, minRatio: 3, pass: ratio >= 3 };
+	};
+	return [
+		...["background", "card", "popover"].map((place) => score("filled", place, paintedOver(own))),
+		...["card", "popover"].map((place) =>
+			score("unfilled", place, paintedOver(toSrgb(color(place)))),
+		),
+	];
 }

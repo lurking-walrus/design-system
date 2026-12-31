@@ -196,8 +196,8 @@ tokens across all seven themes, light and dark.
 
 | Gap | Rule | What to do in the app |
 |---|---|---|
-| The `--input` border of `Input`, `Textarea`, `Select` and `Checkbox`, and the unchecked `Switch` track, are about 1.2:1 to 1.7:1. | 2.3, 2.4 | No app-side fix is advised short of overriding the token. |
-| Text on solid fills is under 4.5:1 in some themes: `primary` and `destructive` buttons and badges, and `success` badges (as low as about 3:1). The contrast check allows 3:1 for these. | 2.2 | Check your theme and mode. |
+| Text on `primary` buttons and badges is under 4.5:1 in `modern-neutral` light (4.38:1) and `cobalt` light (4.03:1). The contrast check allows 3:1 for this pair. | 2.2 | Check your theme and mode. |
+| Hovered `destructive` button text is 4.0:1 to 4.5:1 in seven theme modes: light in every theme but `warm`, and `sprout` dark (lowest `sprout` light, 3.95:1). | 2.2 | Check your theme and mode. |
 | `text-primary` (the `link` button) is under 4.5:1 in two theme modes. `text-success`, `text-warning` and `text-destructive` are under 4.5:1 in several. | 2.2 | Do not use status colours for words. Check links. |
 | `Alert`'s icon on its tint is about 2.85:1 for warning in all themes, and for success in one. Its translucent border is about 1.9:1. | 2.3 | The words carry the meaning. |
 | `ConfirmDialog` has no place for an error. | 5.11 | Put it in `description`, as in the [adoption guide](./ADOPTION.md#4-states-every-page-needs). |
