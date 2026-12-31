@@ -4,6 +4,10 @@
 // file is picked up automatically — no script or exports change needed (the
 // package.json "./themes/*" export is a wildcard).
 //
+// For apps that run their own Tailwind build it also writes dist/tailwind.css
+// (mapping + @source, no Tailwind) and dist/themes/<feel>.vars.css (only that
+// feel's custom properties).
+//
 // Also resolves the default theme's CSS custom properties to literal values
 // (see scripts/generate-tokens.mjs) and appends them to dist/tokens.{mjs,d.ts}
 // — tsdown already built those from src/tokens.ts (spacing/fontSize/fontWeight,
@@ -26,6 +30,13 @@ for (const file of themes) {
 	execFileSync("tailwindcss", ["-i", `${themesDir}/${file}`, "-o", `dist/themes/${name}.css`, "--minify"], {
 		stdio: "inherit",
 	});
+	// The theme source minus its imports and comments is exactly its variables.
+	const vars = readFileSync(`${themesDir}/${file}`, "utf-8")
+		.replace(/\/\*[\s\S]*?\*\//g, "")
+		.replace(/^@import .*;$/gm, "")
+		.replace(/\n{2,}/g, "\n")
+		.trim();
+	writeFileSync(`dist/themes/${name}.vars.css`, `${vars}\n`);
 }
 
 // Fonts sit next to the theme CSS (dist/themes/), since each theme's @font-face
@@ -34,6 +45,15 @@ cpSync("src/styles/fonts", "dist/themes/fonts", { recursive: true });
 // Default stylesheet re-exports the default theme so its font url()s still
 // resolve from dist/themes/.
 writeFileSync("dist/styles.css", `@import "./themes/${DEFAULT_THEME}.css";\n`);
+
+// Entry for apps with their own Tailwind build. Copied, not compiled: the app's
+// Tailwind reads the directives. The fonts stay in dist/themes/fonts/.
+for (const file of ["tailwind.css", "mapping.css"]) cpSync(`src/styles/${file}`, `dist/${file}`);
+writeFileSync(
+	"dist/fonts.css",
+	readFileSync("src/styles/fonts.css", "utf-8").replaceAll('url("./fonts/', 'url("./themes/fonts/'),
+);
+
 console.log(`built ${themes.length} theme(s): ${themes.map((t) => t.replace(/\.css$/, "")).join(", ")}`);
 
 // --- Append resolved theme tokens to dist/tokens.{mjs,d.ts} --------------

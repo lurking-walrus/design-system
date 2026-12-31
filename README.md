@@ -30,11 +30,36 @@ export function Example() {
 
 Each theme stylesheet is self-contained (component styles, the full semantic-token
 utility vocabulary, and the Geist `@font-face` faces) — no Tailwind setup required
-in the consuming app. Token values are also importable from
+in the consuming app. If your app has its own Tailwind build, use
+[the Tailwind entry](#apps-that-already-use-tailwind-css-v4) instead. Token values are also importable from
 `@kornorg/design-system/tokens` — `light` and `dark` give resolved literal values
 (real oklch colors, real pixel radii) for code that has no CSS to resolve a
 `var(--x)` reference against: chart libraries, canvas/SVG rendering, email
 templates.
+
+### Apps that already use Tailwind CSS v4
+
+A theme stylesheet is a complete Tailwind build. Next to your app's own build, that
+makes two sets of utilities, and load order decides which wins: a plain `hidden` in
+your app can override a component's `dark:block`. Import the Tailwind entry and a
+variables-only theme instead, and your build generates everything once:
+
+```css
+/* your app's main stylesheet */
+@import "tailwindcss";
+@import "@kornorg/design-system/tailwind.css";
+@import "@kornorg/design-system/themes/cobalt.vars.css"; /* any feel: <name>.vars.css */
+```
+
+- `tailwind.css` maps the tokens to utilities (`bg-primary`, `rounded-md`, …), defines
+  the class-based `dark:` variant, loads Geist and `tw-animate-css`, and points
+  Tailwind at the built components. It does not import Tailwind.
+- `themes/<name>.vars.css` holds only that feel's custom properties, light and dark.
+- Do not also import `styles.css` or `themes/<name>.css`, and remove any copy of the
+  token mapping or `@import "tw-animate-css"` from your app.
+- `@tailwindcss/vite` and `@tailwindcss/postcss` resolve the font files for you. The
+  standalone Tailwind CLI does not rewrite `url()`s: copy the package's
+  `dist/themes/fonts` folder to `themes/fonts` beside your output file.
 
 ### Fonts
 

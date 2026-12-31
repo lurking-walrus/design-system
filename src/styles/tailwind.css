@@ -1,0 +1,32 @@
+/* Entry for apps that run their own Tailwind CSS v4 build. Published as
+ * @kornorg/design-system/tailwind.css; scripts/build-css.mjs copies it to dist/.
+ *
+ *   @import "tailwindcss";
+ *   @import "@kornorg/design-system/tailwind.css";
+ *   @import "@kornorg/design-system/themes/cobalt.vars.css";
+ *
+ * It deliberately does not import Tailwind: the app's own build generates the
+ * components' classes from the @source below, so there is one set of utilities.
+ * Do not combine it with styles.css or themes/<feel>.css, which are complete
+ * Tailwind builds. */
+@import "tw-animate-css";
+@import "./fonts.css";
+@import "./mapping.css";
+
+/* The built components, relative to dist/tailwind.css. Tailwind skips
+   node_modules unless a path is named. */
+@source "./index.mjs";
+
+/* Same rules as base.css, but in a layer so the app's utilities can override
+   them. */
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	body {
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans), system-ui, sans-serif;
+	}
+}
