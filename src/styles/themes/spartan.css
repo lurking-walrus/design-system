@@ -28,12 +28,12 @@
 	--destructive: oklch(0.577 0.245 27.3);
 	--destructive-foreground: oklch(0.985 0 0);
 	--success: oklch(0.596 0.145 163.2);
-	--success-foreground: oklch(0.985 0 0);
+	--success-foreground: oklch(0.21 0.006 285.9);
 	--warning: oklch(0.675 0.166 70.1);
 	--warning-foreground: oklch(0.21 0.006 285.9);
 
 	--border: oklch(0.92 0.004 286.3);
-	--input: oklch(0.92 0.004 286.3);
+	--input: oklch(0.669 0.004 286.3);
 	--ring: oklch(0.428 0.073 170); /* matches primary */
 	--overlay: oklch(0.21 0.006 285.9 / 0.5);
 
@@ -77,14 +77,14 @@
 	--accent-foreground: oklch(0.985 0 0);
 
 	--destructive: oklch(0.677 0.191 22.2);
-	--destructive-foreground: oklch(0.985 0 0);
+	--destructive-foreground: oklch(0.21 0.006 285.9);
 	--success: oklch(0.696 0.17 162.5);
 	--success-foreground: oklch(0.21 0.006 285.9);
 	--warning: oklch(0.828 0.189 84.4);
 	--warning-foreground: oklch(0.21 0.006 285.9);
 
 	--border: oklch(1 0 0 / 0.1);
-	--input: oklch(1 0 0 / 0.15);
+	--input: oklch(1 0 0 / 0.34);
 	--ring: oklch(0.543 0.088 169.4); /* matches primary */
 	--overlay: oklch(0 0 0 / 0.7);
 

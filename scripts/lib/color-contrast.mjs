@@ -99,10 +99,10 @@ function srgbLuminance(rgb) {
  * The foreground/background token pairs worth measuring: every place a
  * component renders text (or an icon carrying meaning) directly on a
  * token-colored surface. `minRatio` is the WCAG 2.1 threshold that applies —
- * 4.5 (AA, normal text) for body-text pairs, 3.0 (AA, large/bold text — these
- * tokens back button labels and badges, which are `font-medium` or larger at
- * minimum) for the UI-accent pairs where components consistently use bold or
- * ≥14pt text.
+ * 4.5 (AA, normal text). Button labels and badges are 12-16px `font-medium`,
+ * which is not "large text", so status fills get 4.5 too. `primary` is the one
+ * pair still held to 3.0: `--primary` is a brand colour, and changing it is a
+ * decision of its own (several themes are below 4.5).
  */
 export const TOKEN_PAIRS = [
 	{ fg: "foreground", bg: "background", minRatio: 4.5 },
@@ -116,9 +116,9 @@ export const TOKEN_PAIRS = [
 	{ fg: "primary-foreground", bg: "primary", minRatio: 3.0 },
 	{ fg: "secondary-foreground", bg: "secondary", minRatio: 4.5 },
 	{ fg: "accent-foreground", bg: "accent", minRatio: 4.5 },
-	{ fg: "destructive-foreground", bg: "destructive", minRatio: 3.0 },
-	{ fg: "success-foreground", bg: "success", minRatio: 3.0 },
-	{ fg: "warning-foreground", bg: "warning", minRatio: 3.0 },
+	{ fg: "destructive-foreground", bg: "destructive", minRatio: 4.5 },
+	{ fg: "success-foreground", bg: "success", minRatio: 4.5 },
+	{ fg: "warning-foreground", bg: "warning", minRatio: 4.5 },
 ];
 
 /** Extract the `--token-name: oklch(...)` declarations from one `selector { ... }` block. */
@@ -329,4 +329,24 @@ export function scoreStatus(tokens) {
 			return { fg, bg, ratio, minRatio: 3, pass: ratio >= 3 };
 		}),
 	);
+}
+
+/**
+ * Score `--input`, the boundary of a form control (and the unchecked Switch
+ * track), against the surfaces controls sit on: WCAG 1.4.11 asks 3:1. A
+ * translucent value is blended over each surface first.
+ */
+export function scoreControls(tokens) {
+	const color = (name) => {
+		const value = tokens.get(name);
+		if (value === undefined) throw new Error(`Control check needs a missing token: --${name}`);
+		return parseOklch(value);
+	};
+	const input = color("input");
+	return ["background", "card", "popover"].map((place) => {
+		const bg = toSrgb(color(place));
+		const fg = composite(toSrgb(input), input.alpha, bg);
+		const ratio = luminanceRatio(srgbLuminance(fg), srgbLuminance(bg));
+		return { fg: "input", bg: place, ratio, minRatio: 3, pass: ratio >= 3 };
+	});
 }

@@ -4,9 +4,9 @@
 
 WCAG contrast ratio for every foreground/background token pair defined in
 `src/styles/themes/*.css`, for every theme, in both `:root` (light) and
-`.dark`. `min` is the WCAG 2.1 AA threshold that pair is held to — 4.5:1 for
-body text, 3.0:1 for the bold/large UI-accent text these components render
-(button labels, badge text). Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
+`.dark`. `min` is the WCAG 2.1 AA threshold that pair is held to: 4.5:1 for
+text, including text on status fills. `primary-foreground` on `primary` is
+held to 3.0:1 only, because changing the brand colour is a separate decision. Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
 `src/__tests__/theme-contrast.test.ts`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
 
@@ -24,9 +24,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | cobalt | light | `primary-foreground` on `primary` | 4.04:1 | 3.0:1 | ✅ pass |
 | cobalt | light | `secondary-foreground` on `secondary` | 13.44:1 | 4.5:1 | ✅ pass |
 | cobalt | light | `accent-foreground` on `accent` | 13.44:1 | 4.5:1 | ✅ pass |
-| cobalt | light | `destructive-foreground` on `destructive` | 4.32:1 | 3.0:1 | ✅ pass |
-| cobalt | light | `success-foreground` on `success` | 6.22:1 | 3.0:1 | ✅ pass |
-| cobalt | light | `warning-foreground` on `warning` | 5.96:1 | 3.0:1 | ✅ pass |
+| cobalt | light | `destructive-foreground` on `destructive` | 4.52:1 | 4.5:1 | ✅ pass |
+| cobalt | light | `success-foreground` on `success` | 6.22:1 | 4.5:1 | ✅ pass |
+| cobalt | light | `warning-foreground` on `warning` | 5.96:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `foreground` on `background` | 17.05:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `card-foreground` on `card` | 15.80:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `popover-foreground` on `popover` | 15.80:1 | 4.5:1 | ✅ pass |
@@ -37,9 +37,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | cobalt | dark | `primary-foreground` on `primary` | 8.12:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `secondary-foreground` on `secondary` | 13.01:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `accent-foreground` on `accent` | 10.89:1 | 4.5:1 | ✅ pass |
-| cobalt | dark | `destructive-foreground` on `destructive` | 3.05:1 | 3.0:1 | ✅ pass |
-| cobalt | dark | `success-foreground` on `success` | 9.18:1 | 3.0:1 | ✅ pass |
-| cobalt | dark | `warning-foreground` on `warning` | 11.25:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `destructive-foreground` on `destructive` | 6.01:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `success-foreground` on `success` | 9.18:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `warning-foreground` on `warning` | 11.25:1 | 4.5:1 | ✅ pass |
 | gestplate | light | `foreground` on `background` | 15.97:1 | 4.5:1 | ✅ pass |
 | gestplate | light | `card-foreground` on `card` | 16.68:1 | 4.5:1 | ✅ pass |
 | gestplate | light | `popover-foreground` on `popover` | 16.68:1 | 4.5:1 | ✅ pass |
@@ -50,9 +50,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | gestplate | light | `primary-foreground` on `primary` | 5.46:1 | 3.0:1 | ✅ pass |
 | gestplate | light | `secondary-foreground` on `secondary` | 14.85:1 | 4.5:1 | ✅ pass |
 | gestplate | light | `accent-foreground` on `accent` | 13.99:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `destructive-foreground` on `destructive` | 4.56:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `success-foreground` on `success` | 3.53:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `warning-foreground` on `warning` | 4.67:1 | 3.0:1 | ✅ pass |
+| gestplate | light | `destructive-foreground` on `destructive` | 4.56:1 | 4.5:1 | ✅ pass |
+| gestplate | light | `success-foreground` on `success` | 4.53:1 | 4.5:1 | ✅ pass |
+| gestplate | light | `warning-foreground` on `warning` | 4.67:1 | 4.5:1 | ✅ pass |
 | gestplate | dark | `foreground` on `background` | 14.33:1 | 4.5:1 | ✅ pass |
 | gestplate | dark | `card-foreground` on `card` | 12.93:1 | 4.5:1 | ✅ pass |
 | gestplate | dark | `popover-foreground` on `popover` | 12.93:1 | 4.5:1 | ✅ pass |
@@ -63,9 +63,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | gestplate | dark | `primary-foreground` on `primary` | 7.29:1 | 3.0:1 | ✅ pass |
 | gestplate | dark | `secondary-foreground` on `secondary` | 12.41:1 | 4.5:1 | ✅ pass |
 | gestplate | dark | `accent-foreground` on `accent` | 9.81:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `destructive-foreground` on `destructive` | 3.05:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `success-foreground` on `success` | 7.39:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `warning-foreground` on `warning` | 10.74:1 | 3.0:1 | ✅ pass |
+| gestplate | dark | `destructive-foreground` on `destructive` | 5.79:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | `success-foreground` on `success` | 7.39:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | `warning-foreground` on `warning` | 10.74:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `foreground` on `background` | 17.73:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `card-foreground` on `card` | 17.73:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `popover-foreground` on `popover` | 17.73:1 | 4.5:1 | ✅ pass |
@@ -76,9 +76,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | modern-neutral | light | `primary-foreground` on `primary` | 4.38:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `secondary-foreground` on `secondary` | 16.11:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `accent-foreground` on `accent` | 16.11:1 | 4.5:1 | ✅ pass |
-| modern-neutral | light | `destructive-foreground` on `destructive` | 4.56:1 | 3.0:1 | ✅ pass |
-| modern-neutral | light | `success-foreground` on `success` | 3.51:1 | 3.0:1 | ✅ pass |
-| modern-neutral | light | `warning-foreground` on `warning` | 5.86:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `destructive-foreground` on `destructive` | 4.56:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `success-foreground` on `success` | 4.84:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `warning-foreground` on `warning` | 5.86:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `foreground` on `background` | 16.98:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `card-foreground` on `card` | 14.45:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `popover-foreground` on `popover` | 14.45:1 | 4.5:1 | ✅ pass |
@@ -89,9 +89,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | modern-neutral | dark | `primary-foreground` on `primary` | 5.68:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | `secondary-foreground` on `secondary` | 14.45:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `accent-foreground` on `accent` | 10.02:1 | 4.5:1 | ✅ pass |
-| modern-neutral | dark | `destructive-foreground` on `destructive` | 3.05:1 | 3.0:1 | ✅ pass |
-| modern-neutral | dark | `success-foreground` on `success` | 7.20:1 | 3.0:1 | ✅ pass |
-| modern-neutral | dark | `warning-foreground` on `warning` | 10.32:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `destructive-foreground` on `destructive` | 5.57:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `success-foreground` on `success` | 7.20:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `warning-foreground` on `warning` | 10.32:1 | 4.5:1 | ✅ pass |
 | spartan | light | `foreground` on `background` | 17.73:1 | 4.5:1 | ✅ pass |
 | spartan | light | `card-foreground` on `card` | 17.73:1 | 4.5:1 | ✅ pass |
 | spartan | light | `popover-foreground` on `popover` | 17.73:1 | 4.5:1 | ✅ pass |
@@ -102,9 +102,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | spartan | light | `primary-foreground` on `primary` | 7.53:1 | 3.0:1 | ✅ pass |
 | spartan | light | `secondary-foreground` on `secondary` | 16.11:1 | 4.5:1 | ✅ pass |
 | spartan | light | `accent-foreground` on `accent` | 16.11:1 | 4.5:1 | ✅ pass |
-| spartan | light | `destructive-foreground` on `destructive` | 4.56:1 | 3.0:1 | ✅ pass |
-| spartan | light | `success-foreground` on `success` | 3.51:1 | 3.0:1 | ✅ pass |
-| spartan | light | `warning-foreground` on `warning` | 5.86:1 | 3.0:1 | ✅ pass |
+| spartan | light | `destructive-foreground` on `destructive` | 4.56:1 | 4.5:1 | ✅ pass |
+| spartan | light | `success-foreground` on `success` | 4.84:1 | 4.5:1 | ✅ pass |
+| spartan | light | `warning-foreground` on `warning` | 5.86:1 | 4.5:1 | ✅ pass |
 | spartan | dark | `foreground` on `background` | 16.98:1 | 4.5:1 | ✅ pass |
 | spartan | dark | `card-foreground` on `card` | 14.45:1 | 4.5:1 | ✅ pass |
 | spartan | dark | `popover-foreground` on `popover` | 14.45:1 | 4.5:1 | ✅ pass |
@@ -115,9 +115,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | spartan | dark | `primary-foreground` on `primary` | 4.57:1 | 3.0:1 | ✅ pass |
 | spartan | dark | `secondary-foreground` on `secondary` | 14.45:1 | 4.5:1 | ✅ pass |
 | spartan | dark | `accent-foreground` on `accent` | 10.02:1 | 4.5:1 | ✅ pass |
-| spartan | dark | `destructive-foreground` on `destructive` | 3.05:1 | 3.0:1 | ✅ pass |
-| spartan | dark | `success-foreground` on `success` | 7.20:1 | 3.0:1 | ✅ pass |
-| spartan | dark | `warning-foreground` on `warning` | 10.32:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `destructive-foreground` on `destructive` | 5.57:1 | 4.5:1 | ✅ pass |
+| spartan | dark | `success-foreground` on `success` | 7.20:1 | 4.5:1 | ✅ pass |
+| spartan | dark | `warning-foreground` on `warning` | 10.32:1 | 4.5:1 | ✅ pass |
 | sprout | light | `foreground` on `background` | 12.39:1 | 4.5:1 | ✅ pass |
 | sprout | light | `card-foreground` on `card` | 12.90:1 | 4.5:1 | ✅ pass |
 | sprout | light | `popover-foreground` on `popover` | 12.90:1 | 4.5:1 | ✅ pass |
@@ -128,9 +128,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | sprout | light | `primary-foreground` on `primary` | 5.08:1 | 3.0:1 | ✅ pass |
 | sprout | light | `secondary-foreground` on `secondary` | 10.61:1 | 4.5:1 | ✅ pass |
 | sprout | light | `accent-foreground` on `accent` | 9.70:1 | 4.5:1 | ✅ pass |
-| sprout | light | `destructive-foreground` on `destructive` | 3.87:1 | 3.0:1 | ✅ pass |
-| sprout | light | `success-foreground` on `success` | 3.57:1 | 3.0:1 | ✅ pass |
-| sprout | light | `warning-foreground` on `warning` | 4.53:1 | 3.0:1 | ✅ pass |
+| sprout | light | `destructive-foreground` on `destructive` | 4.58:1 | 4.5:1 | ✅ pass |
+| sprout | light | `success-foreground` on `success` | 4.53:1 | 4.5:1 | ✅ pass |
+| sprout | light | `warning-foreground` on `warning` | 4.53:1 | 4.5:1 | ✅ pass |
 | sprout | dark | `foreground` on `background` | 14.99:1 | 4.5:1 | ✅ pass |
 | sprout | dark | `card-foreground` on `card` | 12.83:1 | 4.5:1 | ✅ pass |
 | sprout | dark | `popover-foreground` on `popover` | 12.83:1 | 4.5:1 | ✅ pass |
@@ -141,9 +141,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | sprout | dark | `primary-foreground` on `primary` | 6.95:1 | 3.0:1 | ✅ pass |
 | sprout | dark | `secondary-foreground` on `secondary` | 11.95:1 | 4.5:1 | ✅ pass |
 | sprout | dark | `accent-foreground` on `accent` | 7.79:1 | 4.5:1 | ✅ pass |
-| sprout | dark | `destructive-foreground` on `destructive` | 3.04:1 | 3.0:1 | ✅ pass |
-| sprout | dark | `success-foreground` on `success` | 6.52:1 | 3.0:1 | ✅ pass |
-| sprout | dark | `warning-foreground` on `warning` | 9.23:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `destructive-foreground` on `destructive` | 5.22:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `success-foreground` on `success` | 6.52:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `warning-foreground` on `warning` | 9.23:1 | 4.5:1 | ✅ pass |
 | walrus | light | `foreground` on `background` | 16.91:1 | 4.5:1 | ✅ pass |
 | walrus | light | `card-foreground` on `card` | 17.50:1 | 4.5:1 | ✅ pass |
 | walrus | light | `popover-foreground` on `popover` | 17.50:1 | 4.5:1 | ✅ pass |
@@ -154,9 +154,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | walrus | light | `primary-foreground` on `primary` | 6.85:1 | 3.0:1 | ✅ pass |
 | walrus | light | `secondary-foreground` on `secondary` | 12.60:1 | 4.5:1 | ✅ pass |
 | walrus | light | `accent-foreground` on `accent` | 12.60:1 | 4.5:1 | ✅ pass |
-| walrus | light | `destructive-foreground` on `destructive` | 5.01:1 | 3.0:1 | ✅ pass |
-| walrus | light | `success-foreground` on `success` | 4.44:1 | 3.0:1 | ✅ pass |
-| walrus | light | `warning-foreground` on `warning` | 5.59:1 | 3.0:1 | ✅ pass |
+| walrus | light | `destructive-foreground` on `destructive` | 5.01:1 | 4.5:1 | ✅ pass |
+| walrus | light | `success-foreground` on `success` | 4.57:1 | 4.5:1 | ✅ pass |
+| walrus | light | `warning-foreground` on `warning` | 5.59:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `foreground` on `background` | 16.49:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `card-foreground` on `card` | 15.26:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `popover-foreground` on `popover` | 15.26:1 | 4.5:1 | ✅ pass |
@@ -167,9 +167,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | walrus | dark | `primary-foreground` on `primary` | 10.60:1 | 3.0:1 | ✅ pass |
 | walrus | dark | `secondary-foreground` on `secondary` | 12.53:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `accent-foreground` on `accent` | 10.42:1 | 4.5:1 | ✅ pass |
-| walrus | dark | `destructive-foreground` on `destructive` | 6.07:1 | 3.0:1 | ✅ pass |
-| walrus | dark | `success-foreground` on `success` | 9.44:1 | 3.0:1 | ✅ pass |
-| walrus | dark | `warning-foreground` on `warning` | 11.14:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `destructive-foreground` on `destructive` | 6.07:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `success-foreground` on `success` | 9.44:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `warning-foreground` on `warning` | 11.14:1 | 4.5:1 | ✅ pass |
 | warm | light | `foreground` on `background` | 15.09:1 | 4.5:1 | ✅ pass |
 | warm | light | `card-foreground` on `card` | 15.51:1 | 4.5:1 | ✅ pass |
 | warm | light | `popover-foreground` on `popover` | 15.51:1 | 4.5:1 | ✅ pass |
@@ -180,9 +180,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | warm | light | `primary-foreground` on `primary` | 5.41:1 | 3.0:1 | ✅ pass |
 | warm | light | `secondary-foreground` on `secondary` | 11.51:1 | 4.5:1 | ✅ pass |
 | warm | light | `accent-foreground` on `accent` | 10.97:1 | 4.5:1 | ✅ pass |
-| warm | light | `destructive-foreground` on `destructive` | 5.05:1 | 3.0:1 | ✅ pass |
-| warm | light | `success-foreground` on `success` | 5.10:1 | 3.0:1 | ✅ pass |
-| warm | light | `warning-foreground` on `warning` | 4.99:1 | 3.0:1 | ✅ pass |
+| warm | light | `destructive-foreground` on `destructive` | 5.05:1 | 4.5:1 | ✅ pass |
+| warm | light | `success-foreground` on `success` | 5.10:1 | 4.5:1 | ✅ pass |
+| warm | light | `warning-foreground` on `warning` | 4.99:1 | 4.5:1 | ✅ pass |
 | warm | dark | `foreground` on `background` | 15.81:1 | 4.5:1 | ✅ pass |
 | warm | dark | `card-foreground` on `card` | 14.09:1 | 4.5:1 | ✅ pass |
 | warm | dark | `popover-foreground` on `popover` | 14.09:1 | 4.5:1 | ✅ pass |
@@ -193,9 +193,9 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | warm | dark | `primary-foreground` on `primary` | 6.92:1 | 3.0:1 | ✅ pass |
 | warm | dark | `secondary-foreground` on `secondary` | 12.63:1 | 4.5:1 | ✅ pass |
 | warm | dark | `accent-foreground` on `accent` | 9.38:1 | 4.5:1 | ✅ pass |
-| warm | dark | `destructive-foreground` on `destructive` | 4.60:1 | 3.0:1 | ✅ pass |
-| warm | dark | `success-foreground` on `success` | 7.04:1 | 3.0:1 | ✅ pass |
-| warm | dark | `warning-foreground` on `warning` | 10.03:1 | 3.0:1 | ✅ pass |
+| warm | dark | `destructive-foreground` on `destructive` | 4.60:1 | 4.5:1 | ✅ pass |
+| warm | dark | `success-foreground` on `success` | 7.04:1 | 4.5:1 | ✅ pass |
+| warm | dark | `warning-foreground` on `warning` | 10.03:1 | 4.5:1 | ✅ pass |
 
 ## Alert text
 
@@ -580,4 +580,55 @@ held to 3:1. This measures the solid colour, not a translucent border or tint.
 | warm | dark | `destructive` on `card` | 3.34:1 | 3.0:1 | ✅ pass |
 | warm | dark | `destructive` on `popover` | 3.34:1 | 3.0:1 | ✅ pass |
 
-All 532 pairs meet their threshold.
+## Control boundaries
+
+`input` draws the border of `Input`, `Textarea`, `Select`, `Checkbox` and the
+outline `Button`, and fills the unchecked `Switch` track: non-text, held to 3:1.
+A translucent value is blended over the surface.
+
+| Theme | Mode | Pair | Ratio | Min | Result |
+|---|---|---|---:|---:|---|
+| cobalt | light | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
+| cobalt | light | `input` on `card` | 3.10:1 | 3.0:1 | ✅ pass |
+| cobalt | light | `input` on `popover` | 3.10:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `input` on `background` | 3.07:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `input` on `card` | 3.11:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `input` on `popover` | 3.11:1 | 3.0:1 | ✅ pass |
+| gestplate | light | `input` on `background` | 3.00:1 | 3.0:1 | ✅ pass |
+| gestplate | light | `input` on `card` | 3.14:1 | 3.0:1 | ✅ pass |
+| gestplate | light | `input` on `popover` | 3.14:1 | 3.0:1 | ✅ pass |
+| gestplate | dark | `input` on `background` | 3.11:1 | 3.0:1 | ✅ pass |
+| gestplate | dark | `input` on `card` | 3.10:1 | 3.0:1 | ✅ pass |
+| gestplate | dark | `input` on `popover` | 3.10:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `input` on `background` | 3.12:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `input` on `card` | 3.04:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `input` on `popover` | 3.04:1 | 3.0:1 | ✅ pass |
+| spartan | light | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
+| spartan | light | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
+| spartan | light | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `input` on `background` | 3.12:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `input` on `card` | 3.04:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `input` on `popover` | 3.04:1 | 3.0:1 | ✅ pass |
+| sprout | light | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
+| sprout | light | `input` on `card` | 3.13:1 | 3.0:1 | ✅ pass |
+| sprout | light | `input` on `popover` | 3.13:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `input` on `background` | 3.19:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `input` on `card` | 3.06:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `input` on `popover` | 3.06:1 | 3.0:1 | ✅ pass |
+| walrus | light | `input` on `background` | 3.00:1 | 3.0:1 | ✅ pass |
+| walrus | light | `input` on `card` | 3.11:1 | 3.0:1 | ✅ pass |
+| walrus | light | `input` on `popover` | 3.11:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `input` on `background` | 3.06:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `input` on `card` | 3.09:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `input` on `popover` | 3.09:1 | 3.0:1 | ✅ pass |
+| warm | light | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
+| warm | light | `input` on `card` | 3.09:1 | 3.0:1 | ✅ pass |
+| warm | light | `input` on `popover` | 3.09:1 | 3.0:1 | ✅ pass |
+| warm | dark | `input` on `background` | 3.11:1 | 3.0:1 | ✅ pass |
+| warm | dark | `input` on `card` | 3.07:1 | 3.0:1 | ✅ pass |
+| warm | dark | `input` on `popover` | 3.07:1 | 3.0:1 | ✅ pass |
+
+All 574 pairs meet their threshold.

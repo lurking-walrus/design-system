@@ -12,6 +12,7 @@ import {
 	navClasses,
 	scoreAlerts,
 	scoreAvatar,
+	scoreControls,
 	scoreNav,
 	scoreStatus,
 	scoreThemeMode,
@@ -34,6 +35,7 @@ const alertRows = [];
 const navRows = [];
 const avatarRows = [];
 const statusRows = [];
+const controlRows = [];
 let failCount = 0;
 
 for (const file of themeFiles) {
@@ -62,6 +64,10 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			statusRows.push({ theme, mode, ...r });
 		}
+		for (const r of scoreControls(tokens)) {
+			if (!r.pass) failCount++;
+			controlRows.push({ theme, mode, ...r });
+		}
 		for (const r of scoreNav(tokens, nav)) {
 			if (!r.pass) failCount++;
 			navRows.push({ theme, mode, ...r });
@@ -75,9 +81,9 @@ const header = `# Token contrast report
 
 WCAG contrast ratio for every foreground/background token pair defined in
 \`src/styles/themes/*.css\`, for every theme, in both \`:root\` (light) and
-\`.dark\`. \`min\` is the WCAG 2.1 AA threshold that pair is held to — 4.5:1 for
-body text, 3.0:1 for the bold/large UI-accent text these components render
-(button labels, badge text). Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
+\`.dark\`. \`min\` is the WCAG 2.1 AA threshold that pair is held to: 4.5:1 for
+text, including text on status fills. \`primary-foreground\` on \`primary\` is
+held to 3.0:1 only, because changing the brand colour is a separate decision. Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
 \`src/__tests__/theme-contrast.test.ts\`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
 
@@ -161,10 +167,32 @@ ${statusRows
 	)
 	.join("\n")}`;
 
+const controlSection = `
+
+## Control boundaries
+
+\`input\` draws the border of \`Input\`, \`Textarea\`, \`Select\`, \`Checkbox\` and the
+outline \`Button\`, and fills the unchecked \`Switch\` track: non-text, held to 3:1.
+A translucent value is blended over the surface.
+
+| Theme | Mode | Pair | Ratio | Min | Result |
+|---|---|---|---:|---:|---|
+${controlRows
+	.map(
+		(r) =>
+			`| ${r.theme} | ${r.mode} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
+	)
+	.join("\n")}`;
+
 const total =
-	rows.length + alertRows.length + navRows.length + avatarRows.length + statusRows.length;
+	rows.length +
+	alertRows.length +
+	navRows.length +
+	avatarRows.length +
+	statusRows.length +
+	controlRows.length;
 const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
-writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + footer);
+writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + controlSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
 if (failCount > 0) process.exitCode = 1;

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-31
+
+### Changed
+
+- `--input` is at least 3:1 against `background`, `card` and `popover` in every theme,
+  light and dark (WCAG 1.4.11). It was 1.2:1 to 1.7:1. `Input`, `Textarea`, `Select`,
+  unchecked `Checkbox` and outline `Button` borders, and the unchecked `Switch` track,
+  are visibly stronger. `--border` is unchanged.
+- Text on `success` and `destructive` fills is at least 4.5:1 in every theme (it was as
+  low as 3.04:1). Only the `-foreground` tokens changed, no fill: to near-black for
+  `success` in `modern-neutral`, `spartan`, `gestplate` and `sprout` light; for
+  `destructive` in `cobalt` and `sprout` light and in `modern-neutral`, `cobalt`,
+  `spartan`, `gestplate` and `sprout` dark; and to pure white for `success` in `walrus`
+  light.
+
 ## [0.17.0] - 2026-12-31
 
 ### Changed
