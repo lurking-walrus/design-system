@@ -8,7 +8,9 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
 	alertClasses,
+	navClasses,
 	scoreAlerts,
+	scoreNav,
 	scoreThemeMode,
 	tokensInBlock,
 } from "./lib/color-contrast.mjs";
@@ -21,9 +23,11 @@ const themeFiles = readdirSync(THEMES_DIR)
 	.sort();
 
 const alert = alertClasses(readFileSync("src/components/ui/alert.tsx", "utf-8"));
+const nav = navClasses(readFileSync("src/components/ui/sidebar.tsx", "utf-8"));
 
 const rows = [];
 const alertRows = [];
+const navRows = [];
 let failCount = 0;
 
 for (const file of themeFiles) {
@@ -44,6 +48,10 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			alertRows.push({ theme, mode, ...r });
 		}
+		for (const r of scoreNav(tokens, nav)) {
+			if (!r.pass) failCount++;
+			navRows.push({ theme, mode, ...r });
+		}
 	}
 }
 
@@ -55,7 +63,7 @@ WCAG contrast ratio for every foreground/background token pair defined in
 \`src/styles/themes/*.css\`, for every theme, in both \`:root\` (light) and
 \`.dark\`. \`min\` is the WCAG 2.1 AA threshold that pair is held to — 4.5:1 for
 body text, 3.0:1 for the bold/large UI-accent text these components render
-(button labels, badge text). Alert text is listed separately below. The same thresholds are asserted in CI by
+(button labels, badge text). Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
 \`src/__tests__/theme-contrast.test.ts\`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
 
@@ -91,9 +99,25 @@ ${alertRows
 	)
 	.join("\n")}`;
 
-const total = rows.length + alertRows.length;
+const navSection = `
+
+## Navigation text
+
+What \`NavItem\` renders, read from the classes in \`src/components/ui/sidebar.tsx\`,
+in a \`Sidebar\` and in the header of an \`AppShell\`.
+
+| Theme | Mode | Place | State | Pair | Ratio | Min | Result |
+|---|---|---|---|---|---:|---:|---|
+${navRows
+	.map(
+		(r) =>
+			`| ${r.theme} | ${r.mode} | ${r.place} | ${r.state} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
+	)
+	.join("\n")}`;
+
+const total = rows.length + alertRows.length + navRows.length;
 const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
-writeFileSync(OUT_FILE, header + body + alertSection + footer);
+writeFileSync(OUT_FILE, header + body + alertSection + navSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
 if (failCount > 0) process.exitCode = 1;

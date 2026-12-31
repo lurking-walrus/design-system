@@ -226,3 +226,58 @@ export function scoreAlerts(tokens, { variants, parts }) {
 	}
 	return results;
 }
+
+/**
+ * Read what NavItem renders out of sidebar.tsx's source, like alertClasses: the
+ * classes of each state, and the Sidebar's own surface.
+ */
+export function navClasses(source) {
+	const block = source.match(/active:\s*{\s*true:\s*"([^"]*)",\s*false:\s*"([^"]*)"/);
+	const sidebar = source.match(/function Sidebar\([\s\S]*?cn\("([^"]*)"/)?.[1];
+	if (!block || sidebar === undefined) {
+		throw new Error("Could not read the navigation classes from sidebar.tsx");
+	}
+	const [, active, inactive] = block;
+	const hover = [...inactive.matchAll(/hover:(\S+)/g)].map((match) => match[1]).join(" ");
+	return { sidebar, states: { active, inactive, hover } };
+}
+
+/**
+ * Score NavItem's text in every state for one mode's token map, on the Sidebar
+ * and on the page background (a `nav` in AppShell's header).
+ */
+export function scoreNav(tokens, { sidebar, states }) {
+	const srgb = (name) => {
+		const value = tokens.get(name);
+		if (value === undefined) throw new Error(`Navigation uses a missing token: --${name}`);
+		return toSrgb(parseOklch(value));
+	};
+	const sidebarColor = colorClass(sidebar, "bg", tokens);
+	if (!sidebarColor) throw new Error("Sidebar has no bg- color");
+	const results = [];
+	for (const [place, base] of [
+		["sidebar", sidebarColor.token],
+		["header", "background"],
+	]) {
+		for (const [state, classes] of Object.entries(states)) {
+			const text = colorClass(classes, "text", tokens);
+			if (!text) throw new Error(`NavItem state "${state}" has no text- color`);
+			const surface = colorClass(classes, "bg", tokens);
+			const under = srgb(base);
+			const bg = surface ? composite(srgb(surface.token), surface.alpha, under) : under;
+			const fg = composite(srgb(text.token), text.alpha, bg);
+			const ratio = luminanceRatio(srgbLuminance(fg), srgbLuminance(bg));
+			const tint = surface && surface.alpha < 1 ? `/${Math.round(surface.alpha * 100)}` : "";
+			results.push({
+				place,
+				state,
+				fg: text.token,
+				bg: surface ? `${surface.token}${tint}` : base,
+				ratio,
+				minRatio: 4.5,
+				pass: ratio >= 4.5,
+			});
+		}
+	}
+	return results;
+}

@@ -6,7 +6,7 @@ WCAG contrast ratio for every foreground/background token pair defined in
 `src/styles/themes/*.css`, for every theme, in both `:root` (light) and
 `.dark`. `min` is the WCAG 2.1 AA threshold that pair is held to — 4.5:1 for
 body text, 3.0:1 for the bold/large UI-accent text these components render
-(button labels, badge text). Alert text is listed separately below. The same thresholds are asserted in CI by
+(button labels, badge text). Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
 `src/__tests__/theme-contrast.test.ts`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
 
@@ -318,4 +318,96 @@ opacity on the text is blended over that surface.
 | warm | dark | warning | title | `foreground` on `warning/5` | 14.44:1 | 4.5:1 | ✅ pass |
 | warm | dark | warning | description | `foreground/90` on `warning/5` | 11.90:1 | 4.5:1 | ✅ pass |
 
-All 294 pairs meet their threshold.
+## Navigation text
+
+What `NavItem` renders, read from the classes in `src/components/ui/sidebar.tsx`,
+in a `Sidebar` and in the header of an `AppShell`.
+
+| Theme | Mode | Place | State | Pair | Ratio | Min | Result |
+|---|---|---|---|---|---:|---:|---|
+| cobalt | light | sidebar | active | `accent-foreground` on `accent` | 13.44:1 | 4.5:1 | ✅ pass |
+| cobalt | light | sidebar | inactive | `muted-foreground` on `card` | 5.90:1 | 4.5:1 | ✅ pass |
+| cobalt | light | sidebar | hover | `accent-foreground` on `accent/50` | 14.58:1 | 4.5:1 | ✅ pass |
+| cobalt | light | header | active | `accent-foreground` on `accent` | 13.44:1 | 4.5:1 | ✅ pass |
+| cobalt | light | header | inactive | `muted-foreground` on `background` | 5.73:1 | 4.5:1 | ✅ pass |
+| cobalt | light | header | hover | `accent-foreground` on `accent/50` | 14.37:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | sidebar | active | `accent-foreground` on `accent` | 10.89:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | sidebar | inactive | `muted-foreground` on `card` | 6.65:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | sidebar | hover | `accent-foreground` on `accent/50` | 13.36:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | header | active | `accent-foreground` on `accent` | 10.89:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | header | inactive | `muted-foreground` on `background` | 7.18:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | header | hover | `accent-foreground` on `accent/50` | 14.13:1 | 4.5:1 | ✅ pass |
+| gestplate | light | sidebar | active | `accent-foreground` on `accent` | 13.99:1 | 4.5:1 | ✅ pass |
+| gestplate | light | sidebar | inactive | `muted-foreground` on `card` | 5.13:1 | 4.5:1 | ✅ pass |
+| gestplate | light | sidebar | hover | `accent-foreground` on `accent/50` | 15.30:1 | 4.5:1 | ✅ pass |
+| gestplate | light | header | active | `accent-foreground` on `accent` | 13.99:1 | 4.5:1 | ✅ pass |
+| gestplate | light | header | inactive | `muted-foreground` on `background` | 4.91:1 | 4.5:1 | ✅ pass |
+| gestplate | light | header | hover | `accent-foreground` on `accent/50` | 14.96:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | sidebar | active | `accent-foreground` on `accent` | 9.81:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | sidebar | inactive | `muted-foreground` on `card` | 6.46:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | sidebar | hover | `accent-foreground` on `accent/50` | 11.36:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | header | active | `accent-foreground` on `accent` | 9.81:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | header | inactive | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
+| gestplate | dark | header | hover | `accent-foreground` on `accent/50` | 12.14:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | sidebar | active | `accent-foreground` on `accent` | 16.11:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | sidebar | inactive | `muted-foreground` on `card` | 5.01:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | sidebar | hover | `accent-foreground` on `accent/50` | 16.91:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | header | active | `accent-foreground` on `accent` | 16.11:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | header | inactive | `muted-foreground` on `background` | 5.01:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | header | hover | `accent-foreground` on `accent/50` | 16.91:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | sidebar | active | `accent-foreground` on `accent` | 10.02:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | sidebar | inactive | `muted-foreground` on `card` | 5.89:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | sidebar | hover | `accent-foreground` on `accent/50` | 12.13:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | header | active | `accent-foreground` on `accent` | 10.02:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | header | inactive | `muted-foreground` on `background` | 6.92:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | header | hover | `accent-foreground` on `accent/50` | 13.41:1 | 4.5:1 | ✅ pass |
+| spartan | light | sidebar | active | `accent-foreground` on `accent` | 16.11:1 | 4.5:1 | ✅ pass |
+| spartan | light | sidebar | inactive | `muted-foreground` on `card` | 5.01:1 | 4.5:1 | ✅ pass |
+| spartan | light | sidebar | hover | `accent-foreground` on `accent/50` | 16.91:1 | 4.5:1 | ✅ pass |
+| spartan | light | header | active | `accent-foreground` on `accent` | 16.11:1 | 4.5:1 | ✅ pass |
+| spartan | light | header | inactive | `muted-foreground` on `background` | 5.01:1 | 4.5:1 | ✅ pass |
+| spartan | light | header | hover | `accent-foreground` on `accent/50` | 16.91:1 | 4.5:1 | ✅ pass |
+| spartan | dark | sidebar | active | `accent-foreground` on `accent` | 10.02:1 | 4.5:1 | ✅ pass |
+| spartan | dark | sidebar | inactive | `muted-foreground` on `card` | 5.89:1 | 4.5:1 | ✅ pass |
+| spartan | dark | sidebar | hover | `accent-foreground` on `accent/50` | 12.13:1 | 4.5:1 | ✅ pass |
+| spartan | dark | header | active | `accent-foreground` on `accent` | 10.02:1 | 4.5:1 | ✅ pass |
+| spartan | dark | header | inactive | `muted-foreground` on `background` | 6.92:1 | 4.5:1 | ✅ pass |
+| spartan | dark | header | hover | `accent-foreground` on `accent/50` | 13.41:1 | 4.5:1 | ✅ pass |
+| sprout | light | sidebar | active | `accent-foreground` on `accent` | 9.70:1 | 4.5:1 | ✅ pass |
+| sprout | light | sidebar | inactive | `muted-foreground` on `card` | 5.42:1 | 4.5:1 | ✅ pass |
+| sprout | light | sidebar | hover | `accent-foreground` on `accent/50` | 11.21:1 | 4.5:1 | ✅ pass |
+| sprout | light | header | active | `accent-foreground` on `accent` | 9.70:1 | 4.5:1 | ✅ pass |
+| sprout | light | header | inactive | `muted-foreground` on `background` | 5.21:1 | 4.5:1 | ✅ pass |
+| sprout | light | header | hover | `accent-foreground` on `accent/50` | 10.98:1 | 4.5:1 | ✅ pass |
+| sprout | dark | sidebar | active | `accent-foreground` on `accent` | 7.79:1 | 4.5:1 | ✅ pass |
+| sprout | dark | sidebar | inactive | `muted-foreground` on `card` | 6.35:1 | 4.5:1 | ✅ pass |
+| sprout | dark | sidebar | hover | `accent-foreground` on `accent/50` | 10.13:1 | 4.5:1 | ✅ pass |
+| sprout | dark | header | active | `accent-foreground` on `accent` | 7.79:1 | 4.5:1 | ✅ pass |
+| sprout | dark | header | inactive | `muted-foreground` on `background` | 7.42:1 | 4.5:1 | ✅ pass |
+| sprout | dark | header | hover | `accent-foreground` on `accent/50` | 11.11:1 | 4.5:1 | ✅ pass |
+| walrus | light | sidebar | active | `accent-foreground` on `accent` | 12.60:1 | 4.5:1 | ✅ pass |
+| walrus | light | sidebar | inactive | `muted-foreground` on `card` | 6.71:1 | 4.5:1 | ✅ pass |
+| walrus | light | sidebar | hover | `accent-foreground` on `accent/50` | 13.68:1 | 4.5:1 | ✅ pass |
+| walrus | light | header | active | `accent-foreground` on `accent` | 12.60:1 | 4.5:1 | ✅ pass |
+| walrus | light | header | inactive | `muted-foreground` on `background` | 6.48:1 | 4.5:1 | ✅ pass |
+| walrus | light | header | hover | `accent-foreground` on `accent/50` | 13.44:1 | 4.5:1 | ✅ pass |
+| walrus | dark | sidebar | active | `accent-foreground` on `accent` | 10.42:1 | 4.5:1 | ✅ pass |
+| walrus | dark | sidebar | inactive | `muted-foreground` on `card` | 7.44:1 | 4.5:1 | ✅ pass |
+| walrus | dark | sidebar | hover | `accent-foreground` on `accent/50` | 12.85:1 | 4.5:1 | ✅ pass |
+| walrus | dark | header | active | `accent-foreground` on `accent` | 10.42:1 | 4.5:1 | ✅ pass |
+| walrus | dark | header | inactive | `muted-foreground` on `background` | 8.04:1 | 4.5:1 | ✅ pass |
+| walrus | dark | header | hover | `accent-foreground` on `accent/50` | 13.58:1 | 4.5:1 | ✅ pass |
+| warm | light | sidebar | active | `accent-foreground` on `accent` | 10.97:1 | 4.5:1 | ✅ pass |
+| warm | light | sidebar | inactive | `muted-foreground` on `card` | 5.28:1 | 4.5:1 | ✅ pass |
+| warm | light | sidebar | hover | `accent-foreground` on `accent/50` | 12.25:1 | 4.5:1 | ✅ pass |
+| warm | light | header | active | `accent-foreground` on `accent` | 10.97:1 | 4.5:1 | ✅ pass |
+| warm | light | header | inactive | `muted-foreground` on `background` | 5.14:1 | 4.5:1 | ✅ pass |
+| warm | light | header | hover | `accent-foreground` on `accent/50` | 12.08:1 | 4.5:1 | ✅ pass |
+| warm | dark | sidebar | active | `accent-foreground` on `accent` | 9.38:1 | 4.5:1 | ✅ pass |
+| warm | dark | sidebar | inactive | `muted-foreground` on `card` | 6.85:1 | 4.5:1 | ✅ pass |
+| warm | dark | sidebar | hover | `accent-foreground` on `accent/50` | 11.64:1 | 4.5:1 | ✅ pass |
+| warm | dark | header | active | `accent-foreground` on `accent` | 9.38:1 | 4.5:1 | ✅ pass |
+| warm | dark | header | inactive | `muted-foreground` on `background` | 7.68:1 | 4.5:1 | ✅ pass |
+| warm | dark | header | hover | `accent-foreground` on `accent/50` | 12.53:1 | 4.5:1 | ✅ pass |
+
+All 378 pairs meet their threshold.
