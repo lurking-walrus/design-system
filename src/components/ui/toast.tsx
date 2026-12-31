@@ -9,6 +9,7 @@ import {
 	getServerToasts,
 	getToasts,
 	MAX_VISIBLE,
+	MAX_WITH_ERRORS,
 	subscribe,
 	type ToastItem,
 	type ToastVariant,
@@ -38,24 +39,22 @@ function useStartedInBackground() {
 	return away;
 }
 
-interface ToastCardProps {
-	item: ToastItem;
-	closeLabel: string;
-	onClosed: () => void;
-}
+/** A ref: brings a new toast into view when the list is too tall. */
+const reveal = (node: HTMLLIElement | null) => {
+	node?.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+};
 
-function ToastCard({ item, closeLabel, onClosed }: ToastCardProps) {
+function ToastCard({ item, closeLabel }: { item: ToastItem; closeLabel: string }) {
 	const { icon: Icon, border, color } = variants[item.variant];
 	const away = useStartedInBackground();
 	return (
 		<ToastPrimitive.Root
+			ref={reveal}
 			// `foreground` is announced assertively, `background` politely.
 			type={item.variant === "error" ? "foreground" : "background"}
 			duration={away ? Number.POSITIVE_INFINITY : item.duration}
 			onOpenChange={(open) => {
-				if (open) return;
-				onClosed();
-				toast.dismiss(item.id);
+				if (!open) toast.dismiss(item.id);
 			}}
 			data-variant={item.variant}
 			// Keeps it clickable beside an open dialog or sheet. Inline, because Radix sets
@@ -119,7 +118,7 @@ export interface ToasterProps {
  * Where `toast()` messages show. Mount it once, near the root of the app.
  *
  * Bottom right, or full width at the bottom below 768px, with at most three at a
- * time, plus any errors. F8 moves the focus to them and Escape closes one. Timers
+ * time, or five with errors. F8 moves the focus to them and Escape closes one. Timers
  * stop while the pointer or the focus is on them, or the window is in the background.
  */
 export function Toaster({
@@ -132,73 +131,48 @@ export function Toaster({
 	const isEmpty = items.length === 0;
 
 	// Where the focus was before it came to the toasts.
-	const returnTo = React.useRef<HTMLElement | null>(null);
-
-	// Radix orders Tab newest first. These keep it in the order on screen, oldest first,
-	// and remember where the focus came from.
+	const returnTo = React.useRef<EventTarget | null>(null);
 	React.useEffect(() => {
-		const list = viewport.current;
-		const region = list?.parentElement;
-		if (!list || !region) return;
-		const stops = () => [
-			...list.querySelectorAll<HTMLElement>("li[data-variant], li[data-variant] button"),
-		];
-		const onFocusIn = (event: FocusEvent) => {
-			const from = event.relatedTarget as HTMLElement | null;
-			if (from && region.contains(from)) return;
-			returnTo.current = from;
-			// Tabbing in lands on a hidden Radix element at either end. Stop Radix there.
-			const target = event.target as Node;
-			if (target === region || list.contains(target)) return;
-			event.stopPropagation();
-			stops()
-				.at(target === region.firstElementChild ? 0 : -1)
-				?.focus();
-		};
-		const onKeyDown = (event: KeyboardEvent) => {
-			if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
-			const all = stops();
-			const index = all.indexOf(document.activeElement as HTMLElement);
-			const next = event.shiftKey ? all[index - 1] : all[index + 1];
-			event.stopPropagation();
-			if (next) {
-				event.preventDefault();
-				next.focus();
-			} else {
-				// Leave the region: the browser moves on from its hidden end.
-				const end = event.shiftKey ? region.firstElementChild : region.lastElementChild;
-				(end as HTMLElement | null)?.focus();
+		const region = viewport.current?.parentElement;
+		const remember = (event: FocusEvent) => {
+			if (!region?.contains(event.relatedTarget as Node | null)) {
+				returnTo.current = event.relatedTarget;
 			}
 		};
-		region.addEventListener("focusin", onFocusIn);
-		region.addEventListener("keydown", onKeyDown, true);
-		return () => {
-			region.removeEventListener("focusin", onFocusIn);
-			region.removeEventListener("keydown", onKeyDown, true);
-		};
+		region?.addEventListener("focusin", remember);
+		return () => region?.removeEventListener("focusin", remember);
 	}, []);
 
-	// Radix moves the focus to the list when the focused toast closes. Send it back.
-	const restoreFocus = () => {
-		if (document.activeElement !== viewport.current) return;
-		if (returnTo.current?.isConnected) returnTo.current.focus({ preventScroll: true });
-		else viewport.current?.blur();
-	};
-
-	// Radix stays paused if the last toast is closed under the pointer or the focus:
-	// it drops the listeners that would resume it, and later toasts never time out.
-	// This runs before it drops them, and the event reads as "focus left the region".
-	// On a Radix upgrade, re-check that its resume still listens for `focusout` on the region.
+	// The rest of Tab order and focus is Radix's own. On a Radix upgrade, re-check what
+	// this file relies on:
+	// - Closing a toast that has the focus moves it to the list.
+	// - The viewport's parent is the region, with everything focusable in it.
+	// - Resuming listens for `focusout` on the region.
+	// - The `ref` on a toast is set once, when it appears.
+	// - Its inline `touch-action` and `pointer-events` can be overridden by `style`.
 	React.useLayoutEffect(() => {
-		if (isEmpty) viewport.current?.parentElement?.dispatchEvent(new FocusEvent("focusout"));
+		const list = viewport.current;
+		if (!isEmpty || !list) return;
+		// Radix stays paused if the last toast is closed under the pointer or the focus:
+		// it drops the listeners that would resume it, and later toasts never time out.
+		// This runs before it drops them, and the event reads as "focus left the region".
+		list.parentElement?.dispatchEvent(new FocusEvent("focusout"));
+		// The last toast is gone: don't leave the focus on an empty list.
+		if (document.activeElement !== list) return;
+		(returnTo.current as HTMLElement | null)?.focus({ preventScroll: true });
+		// Still here: the element is gone, disabled or hidden.
+		if (document.activeElement === list) list.blur();
 	}, [isEmpty]);
 
 	return (
 		<ToastPrimitive.Provider label={announcementLabel}>
 			{items
-				.filter((item, index) => index < MAX_VISIBLE || item.variant === "error")
+				.filter(
+					(item, index) =>
+						index < MAX_VISIBLE || (item.variant === "error" && index < MAX_WITH_ERRORS),
+				)
 				.map((item) => (
-					<ToastCard key={item.id} item={item} closeLabel={closeLabel} onClosed={restoreFocus} />
+					<ToastCard key={item.id} item={item} closeLabel={closeLabel} />
 				))}
 			<ToastPrimitive.Viewport
 				ref={viewport}

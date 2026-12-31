@@ -27,8 +27,11 @@ export interface ToastItem extends ToastOptions {
 	duration: number;
 }
 
-/** How many show at once. More wait their turn, except errors. */
+/** How many show at once. More wait their turn. */
 export const MAX_VISIBLE = 3;
+
+/** How many may show when the extra ones are errors, which don't wait behind others. */
+export const MAX_WITH_ERRORS = 5;
 
 /** The shortest time for a toast that has to be read or acted on. */
 const MIN_IMPORTANT_DURATION = 10_000;

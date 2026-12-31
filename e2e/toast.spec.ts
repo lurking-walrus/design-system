@@ -192,33 +192,104 @@ test("with nowhere to return to, the focus goes to the body without scrolling", 
 	expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
 
-test("Tab follows the order on screen, both ways and from outside", async ({ page }) => {
+test("Tab goes through the toasts newest first", async ({ page }) => {
 	await open(page);
 	await fire(page, "Four at once");
-	// The error did not wait, though three were already up.
-	await fire(page, "Error");
-	await expect(toasts(page)).toHaveCount(4);
-	const stops = page.locator("li[data-variant], li[data-variant] button");
 	await page.keyboard.press("F8");
-	for (let index = 0; index < 8; index++) {
+	for (const name of ["Third", "Second", "First"]) {
 		await page.keyboard.press("Tab");
-		await expect(stops.nth(index)).toBeFocused();
+		await expect(toasts(page).filter({ hasText: name })).toBeFocused();
+		await page.keyboard.press("Tab");
+		await expect(toasts(page).filter({ hasText: name }).getByRole("button")).toBeFocused();
 	}
-	for (let index = 6; index >= 0; index--) {
-		await page.keyboard.press("Shift+Tab");
-		await expect(stops.nth(index)).toBeFocused();
-	}
-	await page.keyboard.press("Shift+Tab");
-	expect(await page.evaluate(() => !!document.activeElement?.closest("[role=region] ol"))).toBe(
-		false,
-	);
-	// Back in from before the region, then from after it.
+});
+
+test("a link inside a toast is reached and followed by keyboard", async ({ page }) => {
+	await open(page);
+	await fire(page, "With link");
+	await page.keyboard.press("F8");
 	await page.keyboard.press("Tab");
-	await expect(stops.first()).toBeFocused();
-	for (let index = 0; index < 8; index++) await page.keyboard.press("Tab");
-	await expect(stops.nth(7)).not.toBeFocused();
-	await page.keyboard.press("Shift+Tab");
-	await expect(stops.last()).toBeFocused();
+	await page.keyboard.press("Tab");
+	await expect(toasts(page).getByRole("link", { name: "Downloads" })).toBeFocused();
+	await page.keyboard.press("Enter");
+	await expect(page).toHaveURL(/#downloads$/);
+});
+
+test("closing one of several leaves the focus on the list, the last returns it", async ({
+	page,
+}) => {
+	await open(page);
+	await fire(page, "Four at once");
+	const origin = page.getByRole("button", { name: "Default" });
+	await origin.focus();
+	await page.keyboard.press("F8");
+	for (let left = 4; left > 1; left--) {
+		await page.keyboard.press("Tab");
+		await page.keyboard.press("Escape");
+		await expect(toasts(page)).toHaveCount(Math.min(left - 1, 3));
+		await expect(page.locator("ol")).toBeFocused();
+	}
+	await page.keyboard.press("Tab");
+	await page.keyboard.press("Escape");
+	await expect(toasts(page)).toHaveCount(0);
+	await expect(origin).toBeFocused();
+});
+
+for (const [state, change] of [
+	["removed", (node: HTMLElement) => node.remove()],
+	["disabled", (node: HTMLElement) => node.setAttribute("disabled", "")],
+	["hidden", (node: HTMLElement) => node.style.setProperty("visibility", "hidden")],
+] as const) {
+	test(`with the origin ${state}, the focus is not left on the empty list`, async ({ page }) => {
+		await open(page);
+		await fire(page, "Success");
+		const origin = page.getByRole("button", { name: "Default" });
+		await origin.focus();
+		await page.keyboard.press("F8");
+		await origin.evaluate(change);
+		await page.keyboard.press("Tab");
+		await page.keyboard.press("Escape");
+		await expect(toasts(page)).toHaveCount(0);
+		expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+	});
+}
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+	test(`390x500, motion ${reducedMotion}: each new toast is scrolled into view`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 500 });
+		await page.emulateMedia({ reducedMotion });
+		await open(page);
+		const button = page.getByRole("button", { name: "Long text" });
+		for (let count = 1; count <= 3; count++) {
+			await button.dispatchEvent("click");
+			await expect(toasts(page)).toHaveCount(count);
+			await finishAnimations(page);
+			await expect(toasts(page).last()).toBeInViewport({ ratio: 0.99 });
+		}
+		expect(await page.locator("ol").evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+	});
+}
+
+// Pins a documented limit: the dialog's focus trap wins over F8.
+test("F8 does not take the focus out of an open dialog", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/design-system/app-shell");
+	await page.getByRole("button", { name: "Export" }).click();
+	await expect(toasts(page)).toHaveCount(1);
+	await page.getByRole("button", { name: "Menu" }).click();
+	const sheet = page.getByRole("dialog", { name: "Menu" });
+	await expect(sheet).toBeVisible();
+	const inside = () => sheet.evaluate((node) => node.contains(document.activeElement));
+	await expect.poll(inside).toBe(true);
+	await page.keyboard.press("F8");
+	expect(await inside()).toBe(true);
+	for (let step = 0; step < 8; step++) {
+		await page.keyboard.press("Tab");
+		expect(await inside()).toBe(true);
+	}
+	await expect(toasts(page)).toHaveCount(1);
 });
 
 test.describe("touch on a short phone", () => {
@@ -239,13 +310,14 @@ test.describe("touch on a short phone", () => {
 		expect(await list.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
 		await expect(toasts(page).first()).toHaveCSS("touch-action", "pan-y");
 		const session = await page.context().newCDPSession(page);
+		const before = await list.evaluate((node) => node.scrollTop);
 		await session.send("Input.synthesizeScrollGesture", {
 			x: 120,
-			y: 400,
-			yDistance: -250,
+			y: 200,
+			yDistance: 250,
 			gestureSourceType: "touch",
 		});
-		await expect.poll(() => list.evaluate((node) => node.scrollTop)).toBeGreaterThan(100);
+		await expect.poll(() => list.evaluate((node) => node.scrollTop)).toBeLessThan(before - 100);
 		await expect(toasts(page)).toHaveCount(3);
 	});
 

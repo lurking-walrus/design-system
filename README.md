@@ -142,7 +142,7 @@ const id = toast("Report archived", { action: { label: "Undo", onClick: restore 
 toast.dismiss(id);
 ```
 
-Three show at a time; newer ones wait, but an error shows at once. They close after 5 seconds (warnings 8), and an
+Three show at a time and newer ones wait; errors can take it to five. They close after 5 seconds (warnings 8), and an
 error or a toast with an action stays at least 10. F8 moves the focus to them and Escape
 closes one.
 

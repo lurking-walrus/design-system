@@ -484,14 +484,17 @@ export function SaveButton({ save }: { save: () => Promise<void> }) {
 - `toast()`, `toast.success`, `toast.error` and `toast.warning` take a title and
   `{ description, action: { label, onClick }, duration }`. Each returns an id for
   `toast.dismiss(id)`.
-- At most three show; newer ones wait their turn. An error never waits: it shows at
-  once, as a fourth or later toast if need be, and the list scrolls if it is too tall.
+- At most three show; newer ones wait their turn. An error does not wait behind other
+  kinds: it can be a fourth or fifth toast. Never more than five show; further errors
+  wait too, ahead of everything else. A list that is too tall scrolls to each new toast.
 - Default time on screen is 5 seconds, 8 for a warning. An error or a toast with an action
   stays at least 10. The timer stops while the pointer or focus is on the toasts, or the
   window is in the background; a toast made in the background starts when it gets focus.
-- F8 moves the focus to the toasts (some Mac keyboards need Fn), Tab goes through them
-  oldest first and Escape closes one. Closing one from the keyboard puts the focus back
-  where it was.
+- F8 moves the focus to the toasts (some Mac keyboards need Fn) and Escape closes one.
+- Tab goes through the toasts newest first, including any links in them.
+- Closing a toast from the keyboard leaves the focus on the list while others remain.
+  Closing the last one puts it back where it was, or on the page if that element is
+  gone, disabled or hidden.
 - Screen readers hear "Notification" before each message. Change it with
   `<Toaster announcementLabel="…" />`; `label` names the region and `closeLabel` the
   close buttons.

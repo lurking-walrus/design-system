@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Toaster` and `toast()`: short messages from anywhere in the app, with `toast.success`,
   `toast.error`, `toast.warning`, an optional `description` and one `action`, and
-  `toast.dismiss(id)`. Mount `<Toaster />` once. Three show at a time and the rest wait, except errors.
+  `toast.dismiss(id)`. Mount `<Toaster />` once. Three show at a time and the rest wait; errors can take it to five.
   Errors are announced assertively and the others politely. F8 moves the focus to them.
   It uses the Toast primitive from `radix-ui`, so there is no new dependency.
 

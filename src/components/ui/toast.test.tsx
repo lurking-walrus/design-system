@@ -175,6 +175,35 @@ describe("toast", () => {
 		expect(texts()).toEqual(["two", "three", "broken", "also broken"]);
 	});
 
+	it("shows five of ten errors at once, and queues the rest ahead of other toasts", () => {
+		const texts = () => toasts().map((item) => item.textContent?.trim());
+		const close = () => fireEvent.click(within(toastAt(0)).getByRole("button", { name: "Close" }));
+		show(() => {
+			toast("waiting");
+			toast("waiting too");
+			toast("and a third");
+			toast("fourth");
+		});
+		show(() => {
+			for (let n = 1; n <= 10; n++) toast.error(`e${n}`);
+		});
+		expect(texts()).toEqual(["waiting", "waiting too", "and a third", "e1", "e2"]);
+		close();
+		close();
+		close();
+		expect(texts()).toEqual(["e1", "e2", "e3", "e4", "e5"]);
+		// The waiting toast comes after the last error.
+		for (let n = 0; n < 10; n++) close();
+		expect(texts()).toEqual(["fourth"]);
+		act(() => toast.dismiss());
+		show(() => {
+			for (let n = 1; n <= 10; n++) toast.error(`e${n}`);
+		});
+		expect(texts()).toEqual(["e1", "e2", "e3", "e4", "e5"]);
+		close();
+		expect(texts()).toEqual(["e2", "e3", "e4", "e5", "e6"]);
+	});
+
 	it("waits for the window before timing a toast made in the background", () => {
 		vi.mocked(document.hasFocus).mockReturnValue(false);
 		show(() => toast("m"));

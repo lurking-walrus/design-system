@@ -73,6 +73,24 @@ export default function ToastPage() {
 				</Button>
 				<Button
 					variant="outline"
+					onClick={() =>
+						toast("Export ready", {
+							description: (
+								<>
+									Your file is in{" "}
+									<a href="#downloads" className="underline">
+										Downloads
+									</a>
+									.
+								</>
+							),
+						})
+					}
+				>
+					With link
+				</Button>
+				<Button
+					variant="outline"
 					onClick={() => {
 						toast("First");
 						toast.success("Second");
