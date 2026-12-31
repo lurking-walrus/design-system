@@ -9,6 +9,9 @@ component, all seven feels, light and dark, from one page. No install required.
 
 ## Using it in an app
 
+Moving an existing app onto the library? Follow the
+[adoption guide](./docs/ADOPTION.md).
+
 ```bash
 pnpm add @kornorg/design-system   # workspace / git / published dependency
 ```
