@@ -13,6 +13,7 @@ import {
 	scoreAlerts,
 	scoreAvatar,
 	scoreNav,
+	scoreStatus,
 	scoreThemeMode,
 	tokensInBlock,
 } from "./lib/color-contrast.mjs";
@@ -32,6 +33,7 @@ const rows = [];
 const alertRows = [];
 const navRows = [];
 const avatarRows = [];
+const statusRows = [];
 let failCount = 0;
 
 for (const file of themeFiles) {
@@ -55,6 +57,10 @@ for (const file of themeFiles) {
 		for (const r of scoreAvatar(tokens, avatar)) {
 			if (!r.pass) failCount++;
 			avatarRows.push({ theme, mode, ...r });
+		}
+		for (const r of scoreStatus(tokens)) {
+			if (!r.pass) failCount++;
+			statusRows.push({ theme, mode, ...r });
 		}
 		for (const r of scoreNav(tokens, nav)) {
 			if (!r.pass) failCount++;
@@ -139,9 +145,26 @@ ${avatarRows
 	)
 	.join("\n")}`;
 
-const total = rows.length + alertRows.length + navRows.length + avatarRows.length;
+const statusSection = `
+
+## Status colours as icons and borders
+
+\`warning\`, \`success\` and \`destructive\` on the surfaces they draw on: non-text,
+held to 3:1. This measures the solid colour, not a translucent border or tint.
+
+| Theme | Mode | Pair | Ratio | Min | Result |
+|---|---|---|---:|---:|---|
+${statusRows
+	.map(
+		(r) =>
+			`| ${r.theme} | ${r.mode} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${result(r)} |`,
+	)
+	.join("\n")}`;
+
+const total =
+	rows.length + alertRows.length + navRows.length + avatarRows.length + statusRows.length;
 const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
-writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + footer);
+writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
 if (failCount > 0) process.exitCode = 1;

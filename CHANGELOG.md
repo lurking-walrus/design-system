@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-31
+
+### Changed
+
+- Status colours darkened to meet 3:1 as icons and borders: `warning` in light mode in
+  every theme (with a slightly darker `warning-foreground` in Sprout), and `success` in
+  Cobalt light.
+
 ## [0.15.0] - 2026-12-31
 
 ### Added

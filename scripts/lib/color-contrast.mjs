@@ -311,3 +311,21 @@ export function scoreAvatar(tokens, fallback) {
 		return { place, fg: border.token, bg: place, ratio, minRatio: 3, pass: ratio >= 3 };
 	});
 }
+
+/**
+ * Score the status colours as graphics: they draw icons and borders on these
+ * surfaces (Alert), so WCAG 1.4.11 holds each to 3:1.
+ */
+export function scoreStatus(tokens) {
+	const color = (name) => {
+		const value = tokens.get(name);
+		if (value === undefined) throw new Error(`Status check needs a missing token: --${name}`);
+		return parseOklch(value);
+	};
+	return ["warning", "success", "destructive"].flatMap((fg) =>
+		["background", "card", "popover"].map((bg) => {
+			const ratio = contrastRatio(color(fg), color(bg));
+			return { fg, bg, ratio, minRatio: 3, pass: ratio >= 3 };
+		}),
+	);
+}
