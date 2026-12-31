@@ -4,6 +4,7 @@ export default defineConfig({
 	entry: {
 		index: "src/components/ui/index.ts",
 		tokens: "src/tokens.ts",
+		"theme-script": "src/lib/theme-script.ts",
 	},
 	format: ["esm"],
 	// Declarations are emitted by TypeScript 7's native `tsc` (rolldown-plugin-dts

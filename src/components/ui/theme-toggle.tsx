@@ -3,6 +3,7 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import * as React from "react";
 import { Button, type ButtonProps } from "@/components/ui/button";
+import { getThemeInitScript, THEME_STORAGE_KEY } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,8 +19,15 @@ import { cn } from "@/lib/utils";
 
 export type ThemeMode = "light" | "dark" | "system";
 
-/** localStorage key shared by <ThemeScript /> and <ThemeToggle /> unless overridden. */
-export const THEME_STORAGE_KEY = "theme";
+export { THEME_STORAGE_KEY };
+
+/** Tells the other useTheme() instances on the page about a choice made by one. */
+const THEME_CHANGE_EVENT = "kornorg-theme-change";
+
+interface ThemeChange {
+	storageKey: string;
+	mode: ThemeMode;
+}
 
 function prefersDark(): boolean {
 	return window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -51,6 +59,8 @@ function readMode(storageKey: string): ThemeMode {
 export function useTheme(storageKey: string = THEME_STORAGE_KEY) {
 	const [theme, setThemeState] = React.useState<ThemeMode>("system");
 	const [mounted, setMounted] = React.useState(false);
+	// resolvedTheme is read from matchMedia while rendering, so an OS change has to render again.
+	const [, renderAgain] = React.useReducer((count: number) => count + 1, 0);
 
 	React.useEffect(() => {
 		setThemeState(readMode(storageKey));
@@ -61,10 +71,34 @@ export function useTheme(storageKey: string = THEME_STORAGE_KEY) {
 	React.useEffect(() => {
 		if (theme !== "system") return;
 		const mq = window.matchMedia("(prefers-color-scheme: dark)");
-		const onChange = () => applyMode("system");
+		const onChange = () => {
+			applyMode("system");
+			renderAgain();
+		};
 		mq.addEventListener("change", onChange);
 		return () => mq.removeEventListener("change", onChange);
 	}, [theme]);
+
+	// Follow choices made elsewhere: by another instance here, or in another tab.
+	React.useEffect(() => {
+		const onLocalChange = (event: Event) => {
+			const change = (event as CustomEvent<ThemeChange>).detail;
+			if (change.storageKey === storageKey) setThemeState(change.mode);
+		};
+		const onStorage = (event: StorageEvent) => {
+			// A null key means the other tab cleared all of storage.
+			if (event.key !== storageKey && event.key !== null) return;
+			const next = readMode(storageKey);
+			setThemeState(next);
+			applyMode(next);
+		};
+		window.addEventListener(THEME_CHANGE_EVENT, onLocalChange);
+		window.addEventListener("storage", onStorage);
+		return () => {
+			window.removeEventListener(THEME_CHANGE_EVENT, onLocalChange);
+			window.removeEventListener("storage", onStorage);
+		};
+	}, [storageKey]);
 
 	const setTheme = React.useCallback(
 		(next: ThemeMode) => {
@@ -75,6 +109,11 @@ export function useTheme(storageKey: string = THEME_STORAGE_KEY) {
 			} catch {
 				// Non-persistent is still better than not switching at all.
 			}
+			window.dispatchEvent(
+				new CustomEvent<ThemeChange>(THEME_CHANGE_EVENT, {
+					detail: { storageKey, mode: next },
+				}),
+			);
 		},
 		[storageKey],
 	);
@@ -87,31 +126,27 @@ export function useTheme(storageKey: string = THEME_STORAGE_KEY) {
 	};
 }
 
-/**
- * `JSON.stringify` for a value spliced into an inline <script>. It leaves `<`
- * alone, so a value containing `</script>` would end the element early and the
- * rest would be parsed as HTML. `\u003c` is the same character to JavaScript.
- */
-function toScriptLiteral(value: unknown): string {
-	return JSON.stringify(value).replace(/</g, "\\u003c");
-}
-
 export interface ThemeScriptProps {
 	storageKey?: string;
+	/** The request's CSP nonce, for a policy that allows inline scripts by nonce. */
+	nonce?: string;
 }
 
 /**
  * Blocking inline script that sets the `dark` class before first paint. Render
  * it inside <head> (in Next's App Router: directly in the root layout's <head>),
  * and add `suppressHydrationWarning` to <html> since the class it writes is not
- * present in the server-rendered markup.
+ * present in the server-rendered markup. React does not run it in an app that
+ * renders only in the browser: use `@kornorg/design-system/theme-init.js` there.
  */
-export function ThemeScript({ storageKey = THEME_STORAGE_KEY }: ThemeScriptProps) {
-	const key = toScriptLiteral(storageKey);
-	const js = `(function(){try{var s=localStorage.getItem(${key});var d=s==="dark"||((s===null||s==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+export function ThemeScript({ storageKey = THEME_STORAGE_KEY, nonce }: ThemeScriptProps) {
 	return (
-		// biome-ignore lint/security/noDangerouslySetInnerHtml: only interpolates an escaped literal
-		<script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: js }} />
+		<script
+			nonce={nonce}
+			suppressHydrationWarning
+			// biome-ignore lint/security/noDangerouslySetInnerHtml: only interpolates an escaped literal
+			dangerouslySetInnerHTML={{ __html: getThemeInitScript(storageKey) }}
+		/>
 	);
 }
 

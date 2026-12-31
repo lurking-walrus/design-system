@@ -154,6 +154,57 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
+#### With a Content-Security-Policy
+
+With a nonce-based policy, pass the request's nonce (the one your middleware or
+proxy put in the header):
+
+```tsx
+const nonce = (await headers()).get("x-nonce") ?? undefined;
+// ...
+<ThemeScript nonce={nonce} />
+```
+
+With a hash-only policy, allow the script by its hash and render `<ThemeScript />`
+as above:
+
+```ts
+import { THEME_INIT_SCRIPT_HASH } from "@kornorg/design-system/theme-script";
+
+const csp = `script-src 'self' '${THEME_INIT_SCRIPT_HASH}'`;
+```
+
+The hash is for the default storage key. For your own `storageKey`, hash
+`getThemeInitScript(storageKey)` yourself.
+
+#### Vite, Electron and plain HTML
+
+React does not run a `<script>` it renders in the browser, so a client-only app
+loads the script from its HTML. In a Vite or Electron app, write it into the folder
+served as is (`public/`) from `vite.config.ts`, so every dev run and build has the
+installed version:
+
+```ts
+import { mkdirSync, writeFileSync } from "node:fs";
+import { THEME_INIT_SCRIPT } from "@kornorg/design-system/theme-script";
+
+mkdirSync("public", { recursive: true });
+writeFileSync("public/theme-init.js", THEME_INIT_SCRIPT);
+```
+
+Without a build step, copy
+`node_modules/@kornorg/design-system/dist/theme-init.js` next to your HTML.
+
+Then load it in the `<head>` of `index.html`, as a plain (not `module`) script:
+
+```html
+<script src="./theme-init.js"></script>
+```
+
+This works under `script-src 'self'`. The relative path also works over `file://`
+(Electron; set Vite's `base` to `"./"`); an app with nested client-side routes uses
+`/theme-init.js`.
+
 Dependency-free by design; if your app already uses `next-themes`, prefer that
 and use only the token layer from here (i.e. skip `class="dark"` manually).
 

@@ -3,9 +3,12 @@
 //     condition (and the design-sync converter's .d.ts glob) resolve them.
 //  2. Prepend "use client" to the component entry — bundling drops per-module
 //     directives, so it must be added after the bundle is written.
+//  3. Write the theme script to dist/theme-init.js, for pages that load it
+//     with <script src>.
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { THEME_INIT_SCRIPT } from "../dist/theme-script.mjs";
 
-for (const name of ["index", "tokens"]) {
+for (const name of ["index", "tokens", "theme-script"]) {
 	const mts = `dist/${name}.d.mts`;
 	if (existsSync(mts)) renameSync(mts, `dist/${name}.d.ts`);
 }
@@ -15,3 +18,5 @@ const src = readFileSync(entry, "utf8");
 if (!src.startsWith('"use client"')) {
 	writeFileSync(entry, `"use client";\n${src}`);
 }
+
+writeFileSync("dist/theme-init.js", THEME_INIT_SCRIPT);

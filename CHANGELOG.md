@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-31
+
+### Added
+
+- `ThemeScript` takes a `nonce` prop, for a Content-Security-Policy that uses nonces.
+- `@kornorg/design-system/theme-script`, importable from server code and build configs:
+  `THEME_INIT_SCRIPT` (the script `ThemeScript` renders), `THEME_INIT_SCRIPT_HASH` (its
+  `sha256-…` CSP source), `getThemeInitScript(storageKey)` and `THEME_STORAGE_KEY`.
+- `@kornorg/design-system/theme-init.js`, the same script as a file, for Vite, Electron and
+  plain HTML apps to load with `<script src>`.
+
+### Fixed
+
+- `useTheme`: `resolvedTheme` now follows an OS light/dark change while the theme is
+  `system`.
+- `useTheme`: every user of the hook on a page, and in other tabs, now sees a new choice.
+  Before, a component still on `system` could also override an explicit choice on the next
+  OS change.
+
 ## [0.10.1] - 2026-12-31
 
 ### Fixed
