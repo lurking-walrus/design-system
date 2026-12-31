@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 // The parts of AppShell that need a real layout: which of the column and the
 // sheet shows at each width, overflow, target sizes and focus. Local only (ADR-0008).
@@ -69,6 +69,36 @@ for (const theme of ["light", "dark"]) {
 
 		const link = await nav(page).getByRole("link", { name: "Reports" }).boundingBox();
 		expect(link?.height).toBe(36);
+	});
+}
+
+// Computed colours, not class names: unlayered CSS once beat every border utility.
+const computedToken = (page: Page, token: string) =>
+	page.evaluate((name) => {
+		const probe = document.body.appendChild(document.createElement("span"));
+		probe.style.color = `var(${name})`;
+		const { color } = getComputedStyle(probe);
+		probe.remove();
+		return color;
+	}, token);
+
+const borderColor = (locator: Locator) =>
+	locator.evaluate((el) => getComputedStyle(el).borderTopColor);
+
+for (const theme of ["light", "dark"]) {
+	test(`${theme}: colour border utilities beat the default border colour`, async ({ page }) => {
+		await open(page, DESKTOP, theme);
+		const avatar = page.getByRole("complementary").getByText("AL", { exact: true });
+		expect(await borderColor(avatar)).toBe(await computedToken(page, "--muted-foreground"));
+		expect(await borderColor(avatar)).not.toBe(await computedToken(page, "--border"));
+
+		await page.goto("/design-system");
+		const checkbox = page.getByRole("checkbox", { name: "Accept terms and conditions" });
+		await expect(checkbox).toBeChecked();
+		// The checkbox transitions its colours from the unstyled state.
+		await expect
+			.poll(() => borderColor(checkbox))
+			.toBe(await computedToken(page, "--primary"));
 	});
 }
 

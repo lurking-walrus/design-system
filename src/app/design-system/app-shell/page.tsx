@@ -215,7 +215,7 @@ export default function AppShellDemo() {
 						<TableBody>
 							{invoices.map(([number, customer, amount, status]) => (
 								<TableRow key={number}>
-									<TableCell>{number}</TableCell>
+									<TableCell className="whitespace-nowrap">{number}</TableCell>
 									<TableCell>{customer}</TableCell>
 									<TableCell>{amount}</TableCell>
 									<TableCell>

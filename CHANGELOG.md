@@ -28,6 +28,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `AvatarFallback` has a border, so it stays visible on a surface of its own fill color.
 
+### Fixed
+
+- Colour border utilities (`border-primary`, `border-destructive`, …) now take effect in
+  the complete theme stylesheets; previously every border used the default border colour.
+  `border-transparent` (solid `Badge`, `Switch`) takes effect too.
+
 ## [0.13.0] - 2026-12-31
 
 ### Added
