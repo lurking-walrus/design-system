@@ -164,6 +164,10 @@ that order. A failed load must never show the empty state.
 | 9.1 | A test of colour asserts computed style or pixels, never class names: a class can be present and still lose in the cascade or compile to nothing. | R | — | House |
 | 9.2 | A change to the interface changes only what its stated intent says. Compare before and after screenshots. | S | F4 | House |
 
+[`design-system-check`](./ADOPTION.md#check-your-app) checks source for rules 1.14, 2.1, 2.8,
+3.6, 5.10, 6.1 (raw `<label>` only) and 9.1, and in part only: a pass from it is not a pass of
+the rule. Every other rule needs a browser or a judge.
+
 ## 10. Platforms that are not React
 
 Sections 2, 5, 6 and 8 apply in meaning everywhere there is a screen. The library's components
@@ -204,5 +208,4 @@ tokens across all seven themes, light and dark.
 | `Checkbox` is 16px and `Switch` 20px high. `Button`, `Input`, `Select` and tabs are under 44px by default. | 4.9, 4.10 | Check spacing; enlarge primary targets. |
 | Toasts: a new toast can scroll a focused one out of view, `toast.dismiss` on a focused toast drops focus, nothing shows that more are above, and links inside use the browser's focus ring. | 4.1, 4.3 | Keep toasts short, without links. |
 | No component yet for radio groups or dropdown menus. | 3.6 | Keep your own, styled with tokens. |
-| No command that checks an app against these rules. | All | Check with the codes above. |
 | Browser tests run in Chromium only. CI runs one browser scan: axe on the showcase, default theme, WCAG 2.0 and 2.1 A/AA, with colour contrast off and no overlay opened. No screen reader, Safari, Firefox or iOS testing. | All | Do not treat a green library build as proof. |

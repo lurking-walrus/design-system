@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-31
+
+### Added
+
+- `design-system-check`, a command that checks an app's source against the UI standard:
+  palette classes, raw colours, arbitrary spacing, raw controls, status colour on words,
+  `window.confirm`, a double Tailwind build and colour class assertions in tests. A baseline
+  file lets an app with existing violations fail only on new ones. See "Check your app" in the
+  adoption guide. No new dependencies; Node 20 or later.
+
 ## [0.17.1] - 2026-12-31
 
 ### Changed

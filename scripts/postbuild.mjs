@@ -5,7 +5,15 @@
 //     directives, so it must be added after the bundle is written.
 //  3. Write the theme script to dist/theme-init.js, for pages that load it
 //     with <script src>.
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+//  4. Copy the design-system-check command, plain Node, to dist/check/.
+import {
+	chmodSync,
+	cpSync,
+	existsSync,
+	readFileSync,
+	renameSync,
+	writeFileSync,
+} from "node:fs";
 import { THEME_INIT_SCRIPT } from "../dist/theme-script.mjs";
 
 for (const name of ["index", "tokens", "theme-script"]) {
@@ -20,3 +28,6 @@ if (!src.startsWith('"use client"')) {
 }
 
 writeFileSync("dist/theme-init.js", THEME_INIT_SCRIPT);
+
+cpSync("scripts/check", "dist/check", { recursive: true });
+chmodSync("dist/check/cli.mjs", 0o755);

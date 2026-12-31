@@ -9,62 +9,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { PALETTE_CLASS } from "../../scripts/check/rules.mjs";
 
 const UI_DIR = join(__dirname, "../components/ui");
 
-/** Utility prefixes that accept a Tailwind color as their value. */
-const COLOR_PREFIXES = [
-	"bg",
-	"text",
-	"border",
-	"ring",
-	"ring-offset",
-	"fill",
-	"stroke",
-	"outline",
-	"decoration",
-	"caret",
-	"accent",
-	"divide",
-	"placeholder",
-	"from",
-	"via",
-	"to",
-	"shadow",
-];
-
-/** Tailwind's built-in raw palette families — never allowed directly on a component. */
-const RAW_PALETTE_COLORS = [
-	"black",
-	"white",
-	"slate",
-	"gray",
-	"zinc",
-	"neutral",
-	"stone",
-	"red",
-	"orange",
-	"amber",
-	"yellow",
-	"lime",
-	"green",
-	"emerald",
-	"teal",
-	"cyan",
-	"sky",
-	"blue",
-	"indigo",
-	"violet",
-	"purple",
-	"fuchsia",
-	"pink",
-	"rose",
-];
-
-const RAW_PALETTE_CLASS_RE = new RegExp(
-	`\\b(?:${COLOR_PREFIXES.join("|")})-(?:${RAW_PALETTE_COLORS.join("|")})(?:-\\d{2,3})?(?:/\\d{1,3})?\\b`,
-	"g",
-);
+// The same pattern the published design-system-check command uses.
+const RAW_PALETTE_CLASS_RE = new RegExp(`\\b${PALETTE_CLASS}`, "g");
 
 function findViolations(source: string): string[] {
 	return [...source.matchAll(RAW_PALETTE_CLASS_RE)].map((match) => match[0]);
