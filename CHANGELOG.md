@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Added
+
+- `@kornorg/design-system/tailwind.css`, for apps that run their own Tailwind CSS v4
+  build. Until now such an app got two sets of Tailwind utilities, and a plain `hidden`
+  or `text-center` in the app could override the components' own variants (a blank
+  `ThemeToggle` in dark mode, a centred `DialogHeader`). With this entry your build
+  generates the components' classes itself. Import it after `tailwindcss`, then one
+  variables-only theme:
+
+  ```css
+  @import "tailwindcss";
+  @import "@kornorg/design-system/tailwind.css";
+  @import "@kornorg/design-system/themes/cobalt.vars.css";
+  ```
+
+- `@kornorg/design-system/themes/<name>.vars.css` for all seven feels: only the custom
+  properties, light and dark.
+
+### Changed
+
+- `tw-animate-css` is now a dependency, because `tailwind.css` imports it.
+
+`styles.css` and `themes/<name>.css` are unchanged; apps without Tailwind need do
+nothing. If you switch to the new entry, border colour utilities start to apply (for
+example the red border of an invalid `Input`): the self-contained themes set a default
+border colour outside any layer, which overrides them.
+
 ## [0.9.1] - 2026-12-28
 
 ### Fixed

@@ -15,14 +15,16 @@ shadows, light + dark mode.
 
 - **Components are theme-agnostic** — they use only semantic token utilities (`bg-primary`, `border-input`, …), never hard-coded colors. A new "feel" is a new token set, NOT new components.
 - **Tokens** are organized for multiple feels:
-  - `src/styles/base.css` — feel-agnostic: Tailwind import, `@theme inline` token→utility mappings, `@source inline` utility vocabulary, base styles. Defines NO token values.
+  - `src/styles/mapping.css` — `@theme inline` token→utility mappings and the `dark` variant, shared by the two entries below.
+  - `src/styles/tailwind.css` — published entry for apps with their own Tailwind build: mapping, fonts, `@source` on the built components; never imports Tailwind.
+  - `src/styles/base.css` — feel-agnostic: Tailwind import, `mapping.css`, `@source inline` utility vocabulary, base styles. Defines NO token values.
   - `src/styles/themes/<feel>.css` — one per feel; `@import`s base + fonts and supplies the `:root`/`.dark` token values (colors, radius, shadows, fonts). Today: `modern-neutral.css`, `cobalt.css`, `spartan.css`, `gestplate.css`, `sprout.css`, `warm.css`, `walrus.css`.
   - `src/tokens.ts` — types the values with no CSS backing (spacing, type scale, font weights). The build (`scripts/build-css.mjs`) resolves the rest — Modern Neutral's colors, radii, and font families — from CSS to literal values and appends them as `light`/`dark`/`radii`/`fontFamily` on the built `dist/tokens.mjs`, for code that needs real values, not `var()` references (charts, canvas, email).
 - **Components** live in `src/components/ui/`, one file per component, re-exported from `src/components/ui/index.ts`. Within the repo, import via `@/components/ui`; consumers import from `design-system`.
   - Variants use `class-variance-authority` (cva); class merging uses `cn()` from `src/lib/utils.ts` (clsx + tailwind-merge).
   - Interactive components (Dialog, Select, Checkbox, Switch, Tabs, Tooltip, Label, Avatar) wrap **Radix UI** primitives (the unified `radix-ui` package) and carry `"use client"`. Icons are from `lucide-react`. Enter/exit animations from `tw-animate-css`.
   - Components consume **semantic token utilities only** (`bg-primary`, `border-input`, …) — never hard-coded colors like `bg-indigo-600`. This is what lets the whole system re-skin by editing tokens.
-- **Dark mode** is class-based: the `dark` variant is defined in `src/styles/base.css` and
+- **Dark mode** is class-based: the `dark` variant is defined in `src/styles/mapping.css` and
   activated by putting the `dark` class on a root element. Every feel ships BOTH a `:root`
   and a `.dark` token set, so mode is orthogonal to theme — one switch works for all of them.
   The package exports the switching pieces (`src/components/ui/theme-toggle.tsx`):
@@ -56,8 +58,9 @@ Tailwind CLI (config: `tsdown.config.mts`, `tsconfig.build.json`, `scripts/build
 - `dist/index.mjs` + `dist/index.d.ts` — components. react/react-dom are peers; radix-ui/lucide/cva/clsx/tailwind-merge are externalized. `"use client"` is prepended post-build (bundling can't keep per-module directives).
 - `dist/tokens.mjs` + `.d.ts` — typed tokens. tsdown compiles `src/tokens.ts` (spacing, type scale, font weights — the values with no CSS backing); `scripts/build-css.mjs` then appends `light`/`dark`/`radii`/`fontFamily`, resolved from the default theme's CSS to literal values (see `scripts/generate-tokens.mjs`) so the export works outside a DOM styling context (chart libraries, canvas/SVG rendering, email templates).
 - `dist/themes/<feel>.css` (+ `dist/themes/fonts/`) — one Tailwind-compiled stylesheet per feel: utilities + that feel's tokens + Geist `@font-face`. Self-contained; consumers need no Tailwind setup. `dist/styles.css` re-exports the default feel. Built by `scripts/build-css.mjs` (auto-discovers `src/styles/themes/*`).
+- `dist/tailwind.css` (+ `mapping.css`, `fonts.css`) and `dist/themes/<feel>.vars.css` — for apps with their own Tailwind v4 build: uncompiled mapping + `@source`, and the feel's custom properties only. A theme source file must therefore contain nothing but its two imports and the `:root`/`.dark` variables (`src/__tests__/tailwind-entry.test.ts`).
 
-`package.json` `exports` expose `.`, `./tokens`, `./styles.css`, and `./themes/*`
+`package.json` `exports` expose `.`, `./tokens`, `./styles.css`, `./tailwind.css`, and `./themes/*`
 (wildcard — new themes need no exports change). Published as `@kornorg/design-system`
 (`prepack` builds `dist/`, which is gitignored).
 
@@ -124,7 +127,9 @@ src/
 │   └── ui/              # the component library (one file each) + index.ts barrel
 │                        #   incl. theme-toggle.tsx (ThemeToggle/ThemeScript/useTheme)
 ├── styles/
-│   ├── base.css         # feel-agnostic: @theme mappings + @source inline + base styles
+│   ├── base.css         # feel-agnostic: Tailwind + mapping + @source inline + base styles
+│   ├── mapping.css      # @theme token→utility mappings + dark variant (shared)
+│   ├── tailwind.css     # published entry for apps with their own Tailwind build
 │   ├── fonts.css        # Geist @font-face
 │   ├── fonts/           # vendored Geist woff2
 │   └── themes/          # one token set per feel (modern-neutral, cobalt, spartan, gestplate, sprout, warm, walrus)
