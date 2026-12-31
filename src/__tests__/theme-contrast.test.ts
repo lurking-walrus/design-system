@@ -19,6 +19,7 @@ import {
 	scoreAlerts,
 	scoreAvatar,
 	scoreNav,
+	scoreStatus,
 	scoreThemeMode,
 	tokensInBlock,
 } from "../../scripts/lib/color-contrast.mjs";
@@ -74,6 +75,13 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 
 				it.each(scoreAvatar(tokens, avatar))(
 					"Avatar fallback outline on the $place (`$fg` on `$bg`) meets $minRatio:1",
+					({ ratio, minRatio, pass }) => {
+						expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
+					},
+				);
+
+				it.each(scoreStatus(tokens))(
+					"`$fg` as an icon or border on `$bg` meets $minRatio:1",
 					({ ratio, minRatio, pass }) => {
 						expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
 					},

@@ -28,8 +28,8 @@
 	--destructive-foreground: oklch(0.99 0.01 95);
 	--success: oklch(0.6 0.14 160);
 	--success-foreground: oklch(0.99 0.01 95);
-	--warning: oklch(0.81 0.142 82);
-	--warning-foreground: oklch(0.31 0.045 165);
+	--warning: oklch(0.66 0.142 82);
+	--warning-foreground: oklch(0.281 0.045 165);
 
 	--border: oklch(0.9 0.014 150);
 	--input: oklch(0.9 0.014 150);
