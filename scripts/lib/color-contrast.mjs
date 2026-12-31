@@ -314,7 +314,8 @@ export function scoreAvatar(tokens, fallback) {
 
 /**
  * Score the status colours as graphics: they draw icons and borders on these
- * surfaces (Alert), so WCAG 1.4.11 holds each to 3:1.
+ * surfaces, so WCAG 1.4.11 holds each to 3:1. Alert's tint and its translucent
+ * border are not scored here.
  */
 export function scoreStatus(tokens) {
 	const color = (name) => {
