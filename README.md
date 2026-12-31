@@ -88,6 +88,7 @@ them together if you copy the fonts elsewhere. The rest of the package is MIT.
 | `Dialog` | `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`, `DialogClose` | — | `Dialog` |
 | `EmptyState` | — | — | — |
 | `ErrorState` | — | — | — |
+| `Field` | — | — | `Label` |
 | `Input` | — | — | — |
 | `Label` | — | — | `Label` |
 | `NavGroup` | — | — | — |
@@ -110,6 +111,25 @@ assistive technology, so set `aria-busy` on the region that is loading.
 
 Use `ConfirmDialog` instead of `window.confirm`, and `ErrorState` (not `EmptyState`)
 when loading failed.
+
+`Field` ties a label, help text and an error to one control, so you write no ids:
+
+```tsx
+<Field label="Email" help="Use your work address." error={errors.email} required>
+	<Input type="email" />
+</Field>
+
+<Field label="Role">
+	<Select>
+		<SelectTrigger>…</SelectTrigger>
+		<SelectContent>…</SelectContent>
+	</Select>
+</Field>
+```
+
+The child must be the control itself (or `Select`), not a wrapper around it. Use
+`orientation="horizontal"` for `Checkbox` and `Switch`. A non-empty `error` marks the
+control invalid. Validation is your app's.
 
 `ThemeToggle` is also exported as a component — see [Dark mode](#dark-mode) below.
 Where a "Radix primitive" is named, that's where the accessibility behavior

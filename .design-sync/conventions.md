@@ -16,6 +16,8 @@ utility classes named here.
 - **Dark mode is class-based**: add `class="dark"` to a root element (e.g.
   `<html>`). Every token flips automatically — you do not write `dark:` variants
   for the semantic colors; they are already dark-aware.
+- **Label form controls with `Field`** (`label`, `help`, `error`, `required`); its
+  child is the control, and you write no ids.
 - Every component accepts a `className` prop that merges with its own classes
   (Tailwind-aware), so you can extend any component without overriding its base.
 
