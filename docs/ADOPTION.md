@@ -1,0 +1,558 @@
+# Adoption guide
+
+How to move an existing app onto `@kornorg/design-system`. Written for version 0.14.0.
+
+1. [Install and load the styles](#1-install-and-load-the-styles)
+2. [Theme and dark mode](#2-theme-and-dark-mode)
+3. [App shell](#3-app-shell)
+4. [States every page needs](#4-states-every-page-needs)
+5. [Migration checklist](#5-migration-checklist)
+6. [Don't](#6-dont)
+7. [Not React](#7-not-react)
+
+## 1. Install and load the styles
+
+You need React 19 or later. The package is ESM only, and its `package.json` asks for
+Node 24 or later.
+
+```bash
+pnpm add @kornorg/design-system
+pnpm add lucide-react   # if your code imports icons, as the examples here do
+```
+
+### Apps with Tailwind CSS v4
+
+Run one Tailwind build: yours. Install `tailwindcss` with `@tailwindcss/vite` or
+`@tailwindcss/postcss` if the app does not have them yet. Then make your main
+stylesheet start like this:
+
+```css
+@import "tailwindcss";
+@import "@kornorg/design-system/tailwind.css";
+@import "@kornorg/design-system/themes/cobalt.vars.css"; /* <name>.vars.css */
+```
+
+Delete these from the app first:
+
+- Any copy of the token mapping: an `@theme` block that maps `--color-*`, `--radius-*`
+  or `--shadow-*` to theme variables, and a copied `@custom-variant dark`.
+- `@import "tw-animate-css"`. The package's entry imports it.
+- Any import of `@kornorg/design-system/styles.css` or `themes/<name>.css`, in CSS or
+  in code. Those are complete Tailwind builds.
+- Any copy of a theme's `:root` and `.dark` variables, and any `@source` or wrapper
+  `@layer` added for this package.
+
+Keep your own `:root` variables only where you mean to override the theme. Put them
+after the theme import.
+
+What you get:
+
+- Your build generates the utilities the components use, plus the ones your app uses.
+- `dark:` is class-based, in your own markup too. It follows the `dark` class on
+  `<html>`, not the OS setting.
+- Geist loads from the package. `@tailwindcss/vite` and `@tailwindcss/postcss` resolve
+  the font files. The standalone Tailwind CLI does not: copy the package's
+  `dist/themes/fonts` folder to `themes/fonts` beside your output file.
+
+### Apps without Tailwind
+
+Import one complete stylesheet, once:
+
+```tsx
+import "@kornorg/design-system/themes/cobalt.css"; // <name>.css
+// or "@kornorg/design-system/styles.css", which is modern-neutral
+```
+
+It styles the components and includes Tailwind's base reset. It is not a full utility
+set: it has the classes the components use and the semantic colour, radius and shadow
+classes. Classes such as `p-8` or `grid-cols-2` are not in it. Write your layout in
+your own CSS, with the variables (`var(--primary)`, `var(--border)`).
+
+Use one of the two setups, never both. Two Tailwind builds in one page override each
+other by load order.
+
+## 2. Theme and dark mode
+
+### Pick a theme
+
+The [README table](../README.md#feels-themes) lists every theme and its look. Among
+them: `modern-neutral` (the default), `cobalt`, `spartan`, `sprout`, `warm` and
+`walrus`. Replace `<name>` in the imports above with the theme's file name. Each theme
+has light and dark values. Dark mode is the `dark` class on `<html>`.
+
+`ThemeToggle` is the ready-made control. `useTheme()` is for your own. The default
+choice is `system`.
+
+If the app already uses `next-themes` with the `class` attribute, you can keep it and
+skip the rest of this section.
+
+### Next.js App Router
+
+Put `ThemeScript` in the root layout's `<head>`. It sets the class before first paint.
+`suppressHydrationWarning` is needed because the server does not render that class.
+
+```tsx
+// app/layout.tsx
+import { ThemeScript } from "@kornorg/design-system";
+import "./globals.css";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+	return (
+		<html lang="en" suppressHydrationWarning>
+			<head>
+				<ThemeScript />
+			</head>
+			<body>{children}</body>
+		</html>
+	);
+}
+```
+
+With a nonce-based Content-Security-Policy, pass the nonce your proxy or middleware put
+in the header:
+
+```tsx
+// app/layout.tsx
+import { ThemeScript } from "@kornorg/design-system";
+import { headers } from "next/headers";
+import "./globals.css";
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+	const nonce = (await headers()).get("x-nonce") ?? undefined;
+	return (
+		<html lang="en" suppressHydrationWarning>
+			<head>
+				<ThemeScript nonce={nonce} />
+			</head>
+			<body>{children}</body>
+		</html>
+	);
+}
+```
+
+With a hash-based policy, render `<ThemeScript />` without a nonce and add its hash to
+`script-src`:
+
+```ts
+import { THEME_INIT_SCRIPT_HASH } from "@kornorg/design-system/theme-script";
+
+export const scriptSrc = `script-src 'self' '${THEME_INIT_SCRIPT_HASH}'`;
+```
+
+The hash covers the default storage key only. It does not cover Next's own inline
+scripts. For your own `storageKey`, hash `getThemeInitScript(storageKey)`.
+
+### Client-only apps (Vite, Electron renderer, Tauri)
+
+React does not run a `<script>` it renders in the browser, so do not use `ThemeScript`.
+Load the same script as a file. In a Vite project, write it into `public/` from the
+config, so it always matches the installed version:
+
+```ts
+// vite.config.ts
+import { mkdirSync, writeFileSync } from "node:fs";
+import tailwindcss from "@tailwindcss/vite";
+import { THEME_INIT_SCRIPT } from "@kornorg/design-system/theme-script";
+import { defineConfig } from "vite";
+
+mkdirSync("public", { recursive: true });
+writeFileSync("public/theme-init.js", THEME_INIT_SCRIPT);
+
+export default defineConfig({
+	base: "./", // for pages opened over file://, such as a packaged Electron app
+	plugins: [tailwindcss()],
+});
+```
+
+```html
+<!-- index.html: a plain script, not type="module" -->
+<head>
+	<script src="./theme-init.js"></script>
+</head>
+```
+
+This works under `script-src 'self'`. An app with nested client-side routes on a web
+server needs `/theme-init.js` and the default `base`. Without a build step, copy
+`node_modules/@kornorg/design-system/dist/theme-init.js` next to your HTML.
+
+### Follow the OS setting
+
+The script runs once, at load. Changes to the OS setting after that are picked up by
+`useTheme()`, which `ThemeToggle` uses. If no `ThemeToggle` is mounted on every page,
+mount the hook once near the root:
+
+```tsx
+"use client";
+
+import { useTheme } from "@kornorg/design-system";
+
+export function FollowSystemTheme() {
+	useTheme();
+	return null;
+}
+```
+
+## 3. App shell
+
+`AppShell` is the frame of a signed-in page: a skip link, an optional sidebar, an
+optional top bar and `<main>`. The library imports no router. Wrap your router's link
+in `NavItem asChild` and set `active` yourself.
+
+```tsx
+// Next.js App Router
+"use client";
+
+import {
+	AppShell,
+	NavGroup,
+	NavItem,
+	Sidebar,
+	SidebarContent,
+	SidebarFooter,
+	ThemeToggle,
+} from "@kornorg/design-system";
+import { ChartColumn, House } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export function Shell({ children }: { children: React.ReactNode }) {
+	const path = usePathname();
+	const sidebar = (
+		<Sidebar>
+			<SidebarContent>
+				<NavItem asChild active={path === "/"} icon={<House />}>
+					<Link href="/">Overview</Link>
+				</NavItem>
+				<NavGroup label="Work">
+					<NavItem
+						asChild
+						active={path === "/reports"}
+						icon={<ChartColumn />}
+						badge={3}
+						badgeLabel="3 new"
+					>
+						<Link href="/reports">Reports</Link>
+					</NavItem>
+				</NavGroup>
+			</SidebarContent>
+			<SidebarFooter>
+				<ThemeToggle />
+			</SidebarFooter>
+		</Sidebar>
+	);
+	return (
+		<AppShell sidebar={sidebar} header="Acme">
+			{children}
+		</AppShell>
+	);
+}
+```
+
+With React Router, only the link and the path change:
+
+```tsx
+import { NavItem } from "@kornorg/design-system";
+import { Link, useLocation } from "react-router";
+
+export function ReportsItem() {
+	const { pathname } = useLocation();
+	return (
+		<NavItem asChild active={pathname === "/reports"}>
+			<Link to="/reports">Reports</Link>
+		</NavItem>
+	);
+}
+```
+
+Rules:
+
+- `AppShell` renders `<main>`. Remove the `<main>` your pages render.
+- `Sidebar` holds `SidebarStrip`, `SidebarHeader`, `SidebarContent` (the `nav`
+  landmark) and `SidebarFooter`.
+- Below 768px the sidebar is a `Sheet` behind a menu button. Following a link closes
+  it. You write no code for this.
+- The sheet unmounts its copy of the sidebar when closed. Keep sidebar state (a
+  select's value, an open section) in your app.
+- For top navigation, leave out `sidebar` and put a `<nav aria-label="Main">` with
+  `NavItem`s in `header`.
+
+Start each page with one `PageHeader` (an `h1`) and put each titled part in a
+`PageSection` (an `h2`):
+
+```tsx
+import { Button, PageHeader, PageSection } from "@kornorg/design-system";
+
+export function ReportsPage() {
+	return (
+		<>
+			<PageHeader
+				title="Reports"
+				description="Everything sent this month."
+				actions={<Button>New report</Button>}
+			/>
+			<PageSection title="Recent">
+				<p>…</p>
+			</PageSection>
+		</>
+	);
+}
+```
+
+For your own panel, such as filters on a phone, use `Sheet`. Always give it a
+`SheetTitle`:
+
+```tsx
+import {
+	Button,
+	Sheet,
+	SheetContent,
+	SheetDescription,
+	SheetHeader,
+	SheetTitle,
+	SheetTrigger,
+} from "@kornorg/design-system";
+
+export function Filters() {
+	return (
+		<Sheet>
+			<SheetTrigger asChild>
+				<Button variant="outline">Filters</Button>
+			</SheetTrigger>
+			<SheetContent side="bottom">
+				<SheetHeader>
+					<SheetTitle>Filters</SheetTitle>
+					<SheetDescription>Narrow the list of reports.</SheetDescription>
+				</SheetHeader>
+				{/* your fields */}
+			</SheetContent>
+		</Sheet>
+	);
+}
+```
+
+## 4. States every page needs
+
+A page that loads data has three states besides the content: loading, failed and
+empty. Check them in that order. A failed load must never show the empty state: the
+user would think their data is gone.
+
+```tsx
+"use client";
+
+import { Button, EmptyState, ErrorState, Skeleton } from "@kornorg/design-system";
+
+interface Props {
+	reports: { id: string; name: string }[] | undefined;
+	error: Error | null;
+	reload: () => void;
+	create: () => void;
+}
+
+export function ReportList({ reports, error, reload, create }: Props) {
+	if (error) {
+		return (
+			<ErrorState
+				title="Could not load reports"
+				description="Check your connection and try again."
+				onRetry={reload}
+			/>
+		);
+	}
+	if (!reports) {
+		return (
+			<div aria-busy="true" className="space-y-2">
+				<Skeleton className="h-8 w-full" />
+				<Skeleton className="h-8 w-2/3" />
+			</div>
+		);
+	}
+	if (reports.length === 0) {
+		return (
+			<EmptyState title="No reports yet" description="Your first report will show here.">
+				<Button onClick={create}>Create report</Button>
+			</EmptyState>
+		);
+	}
+	return (
+		<ul>
+			{reports.map((report) => (
+				<li key={report.id}>{report.name}</li>
+			))}
+		</ul>
+	);
+}
+```
+
+- `Skeleton` is hidden from assistive technology, so set `aria-busy` on the loading
+  region.
+- `Spinner` is for a wait with no known shape: `<Spinner label="Loading reports" />`.
+- For a button that is working, use `loading`. It blocks a second click:
+
+```tsx
+<Button type="submit" loading={saving} loadingText="Saving">
+	Save
+</Button>
+```
+
+Ask before anything that destroys data. Use `ConfirmDialog`, not `window.confirm`. If
+`onConfirm` returns a promise, the dialog waits. It closes when the promise resolves
+and stays open when it rejects. It does not show the error for you:
+
+```tsx
+"use client";
+
+import { Button, ConfirmDialog } from "@kornorg/design-system";
+import { useState } from "react";
+
+export function DeleteReport({ remove }: { remove: () => Promise<void> }) {
+	const [open, setOpen] = useState(false);
+	const [failed, setFailed] = useState(false);
+	return (
+		<>
+			<Button
+				variant="destructive"
+				onClick={() => {
+					setFailed(false);
+					setOpen(true);
+				}}
+			>
+				Delete report
+			</Button>
+			<ConfirmDialog
+				open={open}
+				onOpenChange={setOpen}
+				title="Delete this report?"
+				description={failed ? "Could not delete it. Try again." : "This cannot be undone."}
+				confirmLabel="Delete"
+				destructive
+				onConfirm={async () => {
+					setFailed(false);
+					try {
+						await remove();
+					} catch (error) {
+						setFailed(true);
+						throw error;
+					}
+				}}
+			/>
+		</>
+	);
+}
+```
+
+### Server components
+
+The main entry is marked `"use client"`. A server component can render the components,
+but cannot call a function such as `buttonVariants()`, and cannot pass an event handler
+to them. Put `onClick`, `onRetry` and `onConfirm` in your own `"use client"` file.
+
+## 5. Migration checklist
+
+Do these in order. Ship each step on its own if you can.
+
+1. **Entry CSS.** Follow [section 1](#1-install-and-load-the-styles). Build, and check
+   a page in light and dark.
+2. **Theme script.** Follow [section 2](#2-theme-and-dark-mode). Delete the app's own
+   theme script and toggle. A different `localStorage` key loses users' saved choice:
+   pass yours as `storageKey` to `ThemeScript`, `ThemeToggle` and `useTheme()`. The
+   values must be `light`, `dark` or `system`. The `theme-init.js` file and the CSP
+   hash use the key `theme` only.
+3. **Shell.** Replace the app's frame and navigation with `AppShell`.
+4. **Shared states.** Replace the app's own spinner, skeleton, empty, error and confirm
+   components.
+5. **Page by page.** Replace raw colours and raw elements with the tables below. Check
+   each page in light and dark, on a phone and with the keyboard.
+
+To find what is left (adjust `src`):
+
+```bash
+grep -rnE '(bg|text|border|ring|fill|stroke|divide|outline|from|via|to)-(white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)\b' src
+grep -rnE '#[0-9a-fA-F]{3,8}\b|(rgb|rgba|hsl|hsla|oklch)\(' src
+grep -rnE '<(button|input|textarea|select|table|label)\b' src
+```
+
+### Replace colours
+
+| Replace this | With this |
+|---|---|
+| `bg-white`, `dark:bg-gray-900` (page) | `bg-background` |
+| `bg-white` (card or panel) | `bg-card text-card-foreground`, or `Card` |
+| `text-black`, `text-gray-900` | `text-foreground` |
+| `text-gray-400`, `text-gray-500`, `text-gray-600` | `text-muted-foreground` |
+| `bg-gray-50`, `bg-gray-100` | `bg-muted` |
+| `hover:bg-gray-100` | `hover:bg-accent hover:text-accent-foreground` |
+| `border-gray-200` | `border-border` |
+| `border-gray-300` on a field | `border-input`, or `Input` |
+| `bg-blue-600 text-white` | `bg-primary text-primary-foreground`, or `Button` |
+| `ring-blue-500` | `ring-ring` |
+| `bg-red-600 text-white` | `bg-destructive text-destructive-foreground`, or `Button variant="destructive"` |
+| `bg-green-600`, `bg-yellow-500` | `bg-success text-success-foreground`, `bg-warning text-warning-foreground`, or `Badge` |
+| `bg-red-50 text-red-700` (message box) | `Alert variant="destructive"` |
+| `bg-green-50`, `bg-yellow-50` (message box) | `Alert variant="success"` or `"warning"` |
+| `text-red-600`, `text-green-600`, `text-yellow-600` | `text-foreground` beside an icon in `text-destructive`, `text-success` or `text-warning` |
+| `bg-black/50` (scrim) | `bg-overlay` |
+| `rounded-[8px]`, `shadow-[…]` | `rounded-sm` to `rounded-xl`, `shadow-xs` to `shadow-lg` |
+
+Delete the matching `dark:` variants: the tokens already change in dark mode.
+
+Do not use `text-success` or `text-warning` for words on a page or card. Warning text
+on a light background is below 3:1 in every theme, and success text is below 4.5:1 in
+several.
+
+### Replace elements
+
+| Replace this | With this | Note |
+|---|---|---|
+| `<button>` | `Button` | Variants `primary`, `secondary`, `destructive`, `outline`, `ghost`, `link`. It keeps the native `type` default, so set `type="button"` inside a form. |
+| `<a>` styled as a button | `<Button asChild><a …/></Button>` | |
+| Icon-only button | `Button size="icon"` | Give it an `aria-label`. |
+| `<input>` (text, email, date, file and so on) | `Input` | |
+| `<textarea>` | `Textarea` | |
+| `<label>` | `Label` | |
+| `<input type="checkbox">` | `Checkbox` | Uses `onCheckedChange`, not `onChange`. |
+| On/off control | `Switch` | Uses `onCheckedChange`. |
+| `<select>` | `Select` and its parts | Different API: `onValueChange`, and no item with an empty value. |
+| `<table>` | `Table` and its parts | |
+| Hand-made modal | `Dialog` | |
+| Hand-made tabs or tooltip | `Tabs`, `Tooltip` | Wrap the app in `TooltipProvider` once. |
+
+There is no component yet for radio groups, toasts, dropdown menus, or a form field
+with its help and error text. Keep your own, styled with the tokens. Link error text to
+its input with `aria-describedby`.
+
+## 6. Don't
+
+- Don't use raw palette colours (`bg-gray-100`, `text-red-600`). They ignore the theme.
+- Don't use hex, `rgb()` or `oklch()` values in components. Use a token.
+- Don't build the library's styles twice: no complete stylesheet next to your own
+  Tailwind build.
+- Don't copy components into the app. Change them with `className`, or open an issue
+  here.
+- Don't use colour as the only signal. Add text or an icon.
+
+## 7. Not React
+
+The components are React only. The package has no build for other frameworks. What
+`dist/` has that works without React:
+
+| File | What it is |
+|---|---|
+| `themes/<name>.vars.css` | Only the theme's CSS custom properties, `:root` and `.dark`. Colours are `oklch()`. No fonts and no classes. |
+| `themes/<name>.css`, `styles.css` | A complete stylesheet with the variables and Geist. Its utility classes are limited, as in [section 1](#apps-without-tailwind). |
+| `theme-init.js` | A plain script that sets the `dark` class on `<html>`. |
+| `tokens.mjs` (`@kornorg/design-system/tokens`) | JavaScript values with no `var()` references. Colours, radii and font names are for `modern-neutral` only. |
+
+```html
+<link rel="stylesheet" href="./node_modules/@kornorg/design-system/dist/themes/cobalt.vars.css" />
+<script src="./node_modules/@kornorg/design-system/dist/theme-init.js"></script>
+<style>
+	body {
+		background: var(--background);
+		color: var(--foreground);
+	}
+</style>
+```
+
+There is no JSON token file, no hex values for every theme, and no Swift, Go or Rust
+output. They are planned in
+[issue #223](https://github.com/lurking-walrus/design-system/issues/223), steps 20 to 22.
