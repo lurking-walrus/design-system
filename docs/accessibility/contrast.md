@@ -41,32 +41,32 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | cobalt | dark | `destructive-foreground` on `destructive` | 6.01:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `success-foreground` on `success` | 9.18:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `warning-foreground` on `warning` | 11.29:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `foreground` on `background` | 15.93:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `card-foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `popover-foreground` on `popover` | 16.63:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `muted-foreground` on `muted` | 4.55:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `muted-foreground` on `background` | 4.91:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `muted-foreground` on `card` | 5.13:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `primary-foreground` on `primary` | 5.44:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `secondary-foreground` on `secondary` | 14.75:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `accent-foreground` on `accent` | 13.97:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `destructive-foreground` on `destructive` | 4.57:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `success-foreground` on `success` | 4.52:1 | 4.5:1 | ✅ pass |
-| gestplate | light | `warning-foreground` on `warning` | 4.68:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `foreground` on `background` | 14.35:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `card-foreground` on `card` | 12.97:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `popover-foreground` on `popover` | 12.97:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `muted-foreground` on `muted` | 6.19:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `foreground` on `card` | 12.97:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `muted-foreground` on `card` | 6.48:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `primary-foreground` on `primary` | 7.31:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `secondary-foreground` on `secondary` | 12.39:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `accent-foreground` on `accent` | 9.79:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `destructive-foreground` on `destructive` | 5.80:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `success-foreground` on `success` | 7.41:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | `warning-foreground` on `warning` | 10.69:1 | 4.5:1 | ✅ pass |
+| jade | light | `foreground` on `background` | 15.93:1 | 4.5:1 | ✅ pass |
+| jade | light | `card-foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
+| jade | light | `popover-foreground` on `popover` | 16.63:1 | 4.5:1 | ✅ pass |
+| jade | light | `muted-foreground` on `muted` | 4.55:1 | 4.5:1 | ✅ pass |
+| jade | light | `muted-foreground` on `background` | 4.91:1 | 4.5:1 | ✅ pass |
+| jade | light | `foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
+| jade | light | `muted-foreground` on `card` | 5.13:1 | 4.5:1 | ✅ pass |
+| jade | light | `primary-foreground` on `primary` | 5.44:1 | 3.0:1 | ✅ pass |
+| jade | light | `secondary-foreground` on `secondary` | 14.75:1 | 4.5:1 | ✅ pass |
+| jade | light | `accent-foreground` on `accent` | 13.97:1 | 4.5:1 | ✅ pass |
+| jade | light | `destructive-foreground` on `destructive` | 4.57:1 | 4.5:1 | ✅ pass |
+| jade | light | `success-foreground` on `success` | 4.52:1 | 4.5:1 | ✅ pass |
+| jade | light | `warning-foreground` on `warning` | 4.68:1 | 4.5:1 | ✅ pass |
+| jade | dark | `foreground` on `background` | 14.35:1 | 4.5:1 | ✅ pass |
+| jade | dark | `card-foreground` on `card` | 12.97:1 | 4.5:1 | ✅ pass |
+| jade | dark | `popover-foreground` on `popover` | 12.97:1 | 4.5:1 | ✅ pass |
+| jade | dark | `muted-foreground` on `muted` | 6.19:1 | 4.5:1 | ✅ pass |
+| jade | dark | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
+| jade | dark | `foreground` on `card` | 12.97:1 | 4.5:1 | ✅ pass |
+| jade | dark | `muted-foreground` on `card` | 6.48:1 | 4.5:1 | ✅ pass |
+| jade | dark | `primary-foreground` on `primary` | 7.31:1 | 3.0:1 | ✅ pass |
+| jade | dark | `secondary-foreground` on `secondary` | 12.39:1 | 4.5:1 | ✅ pass |
+| jade | dark | `accent-foreground` on `accent` | 9.79:1 | 4.5:1 | ✅ pass |
+| jade | dark | `destructive-foreground` on `destructive` | 5.80:1 | 4.5:1 | ✅ pass |
+| jade | dark | `success-foreground` on `success` | 7.41:1 | 4.5:1 | ✅ pass |
+| jade | dark | `warning-foreground` on `warning` | 10.69:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `foreground` on `background` | 17.72:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `card-foreground` on `card` | 17.72:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `popover-foreground` on `popover` | 17.72:1 | 4.5:1 | ✅ pass |
@@ -222,22 +222,22 @@ opacity on the text is blended over that surface.
 | cobalt | dark | success | description | `foreground/90` on `success/5` | 13.03:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | warning | title | `foreground` on `warning/5` | 15.93:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | warning | description | `foreground/90` on `warning/5` | 13.03:1 | 4.5:1 | ✅ pass |
-| gestplate | light | default | title | `card-foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
-| gestplate | light | default | description | `card-foreground/90` on `card` | 12.27:1 | 4.5:1 | ✅ pass |
-| gestplate | light | destructive | title | `foreground` on `destructive/5` | 14.55:1 | 4.5:1 | ✅ pass |
-| gestplate | light | destructive | description | `foreground/90` on `destructive/5` | 10.98:1 | 4.5:1 | ✅ pass |
-| gestplate | light | success | title | `foreground` on `success/5` | 14.90:1 | 4.5:1 | ✅ pass |
-| gestplate | light | success | description | `foreground/90` on `success/5` | 11.29:1 | 4.5:1 | ✅ pass |
-| gestplate | light | warning | title | `foreground` on `warning/5` | 15.18:1 | 4.5:1 | ✅ pass |
-| gestplate | light | warning | description | `foreground/90` on `warning/5` | 11.46:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | default | title | `card-foreground` on `card` | 12.97:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | default | description | `card-foreground/90` on `card` | 10.69:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | destructive | title | `foreground` on `destructive/5` | 13.72:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | destructive | description | `foreground/90` on `destructive/5` | 11.30:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | success | title | `foreground` on `success/5` | 13.50:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | success | description | `foreground/90` on `success/5` | 11.10:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | warning | title | `foreground` on `warning/5` | 13.23:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | warning | description | `foreground/90` on `warning/5` | 10.89:1 | 4.5:1 | ✅ pass |
+| jade | light | default | title | `card-foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
+| jade | light | default | description | `card-foreground/90` on `card` | 12.27:1 | 4.5:1 | ✅ pass |
+| jade | light | destructive | title | `foreground` on `destructive/5` | 14.55:1 | 4.5:1 | ✅ pass |
+| jade | light | destructive | description | `foreground/90` on `destructive/5` | 10.98:1 | 4.5:1 | ✅ pass |
+| jade | light | success | title | `foreground` on `success/5` | 14.90:1 | 4.5:1 | ✅ pass |
+| jade | light | success | description | `foreground/90` on `success/5` | 11.29:1 | 4.5:1 | ✅ pass |
+| jade | light | warning | title | `foreground` on `warning/5` | 15.18:1 | 4.5:1 | ✅ pass |
+| jade | light | warning | description | `foreground/90` on `warning/5` | 11.46:1 | 4.5:1 | ✅ pass |
+| jade | dark | default | title | `card-foreground` on `card` | 12.97:1 | 4.5:1 | ✅ pass |
+| jade | dark | default | description | `card-foreground/90` on `card` | 10.69:1 | 4.5:1 | ✅ pass |
+| jade | dark | destructive | title | `foreground` on `destructive/5` | 13.72:1 | 4.5:1 | ✅ pass |
+| jade | dark | destructive | description | `foreground/90` on `destructive/5` | 11.30:1 | 4.5:1 | ✅ pass |
+| jade | dark | success | title | `foreground` on `success/5` | 13.50:1 | 4.5:1 | ✅ pass |
+| jade | dark | success | description | `foreground/90` on `success/5` | 11.10:1 | 4.5:1 | ✅ pass |
+| jade | dark | warning | title | `foreground` on `warning/5` | 13.23:1 | 4.5:1 | ✅ pass |
+| jade | dark | warning | description | `foreground/90` on `warning/5` | 10.89:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | default | title | `card-foreground` on `card` | 17.72:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | default | description | `card-foreground/90` on `card` | 13.35:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | destructive | title | `foreground` on `destructive/5` | 16.21:1 | 4.5:1 | ✅ pass |
@@ -338,18 +338,18 @@ in a `Sidebar` and in the header of an `AppShell`.
 | cobalt | dark | header | active | `accent-foreground` on `accent` | 10.96:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | header | inactive | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | header | hover | `accent-foreground` on `accent/50` | 14.15:1 | 4.5:1 | ✅ pass |
-| gestplate | light | sidebar | active | `accent-foreground` on `accent` | 13.97:1 | 4.5:1 | ✅ pass |
-| gestplate | light | sidebar | inactive | `muted-foreground` on `card` | 5.13:1 | 4.5:1 | ✅ pass |
-| gestplate | light | sidebar | hover | `accent-foreground` on `accent/50` | 15.26:1 | 4.5:1 | ✅ pass |
-| gestplate | light | header | active | `accent-foreground` on `accent` | 13.97:1 | 4.5:1 | ✅ pass |
-| gestplate | light | header | inactive | `muted-foreground` on `background` | 4.91:1 | 4.5:1 | ✅ pass |
-| gestplate | light | header | hover | `accent-foreground` on `accent/50` | 14.98:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | sidebar | active | `accent-foreground` on `accent` | 9.79:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | sidebar | inactive | `muted-foreground` on `card` | 6.48:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | sidebar | hover | `accent-foreground` on `accent/50` | 11.36:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | header | active | `accent-foreground` on `accent` | 9.79:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | header | inactive | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
-| gestplate | dark | header | hover | `accent-foreground` on `accent/50` | 12.12:1 | 4.5:1 | ✅ pass |
+| jade | light | sidebar | active | `accent-foreground` on `accent` | 13.97:1 | 4.5:1 | ✅ pass |
+| jade | light | sidebar | inactive | `muted-foreground` on `card` | 5.13:1 | 4.5:1 | ✅ pass |
+| jade | light | sidebar | hover | `accent-foreground` on `accent/50` | 15.26:1 | 4.5:1 | ✅ pass |
+| jade | light | header | active | `accent-foreground` on `accent` | 13.97:1 | 4.5:1 | ✅ pass |
+| jade | light | header | inactive | `muted-foreground` on `background` | 4.91:1 | 4.5:1 | ✅ pass |
+| jade | light | header | hover | `accent-foreground` on `accent/50` | 14.98:1 | 4.5:1 | ✅ pass |
+| jade | dark | sidebar | active | `accent-foreground` on `accent` | 9.79:1 | 4.5:1 | ✅ pass |
+| jade | dark | sidebar | inactive | `muted-foreground` on `card` | 6.48:1 | 4.5:1 | ✅ pass |
+| jade | dark | sidebar | hover | `accent-foreground` on `accent/50` | 11.36:1 | 4.5:1 | ✅ pass |
+| jade | dark | header | active | `accent-foreground` on `accent` | 9.79:1 | 4.5:1 | ✅ pass |
+| jade | dark | header | inactive | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
+| jade | dark | header | hover | `accent-foreground` on `accent/50` | 12.12:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | sidebar | active | `accent-foreground` on `accent` | 16.12:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | sidebar | inactive | `muted-foreground` on `card` | 5.04:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | sidebar | hover | `accent-foreground` on `accent/50` | 16.97:1 | 4.5:1 | ✅ pass |
@@ -422,10 +422,10 @@ non-text boundary, held to 3:1.
 | cobalt | light | `muted-foreground` on `background` | 5.71:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `muted-foreground` on `card` | 6.63:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `muted-foreground` on `background` | 7.16:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `muted-foreground` on `card` | 5.13:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `muted-foreground` on `background` | 4.91:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `muted-foreground` on `card` | 6.48:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `muted-foreground` on `background` | 7.16:1 | 3.0:1 | ✅ pass |
+| jade | light | `muted-foreground` on `card` | 5.13:1 | 3.0:1 | ✅ pass |
+| jade | light | `muted-foreground` on `background` | 4.91:1 | 3.0:1 | ✅ pass |
+| jade | dark | `muted-foreground` on `card` | 6.48:1 | 3.0:1 | ✅ pass |
+| jade | dark | `muted-foreground` on `background` | 7.16:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `muted-foreground` on `card` | 5.04:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `muted-foreground` on `background` | 5.04:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | `muted-foreground` on `card` | 5.89:1 | 3.0:1 | ✅ pass |
@@ -472,24 +472,24 @@ held to 3:1. This measures the solid colour, not a translucent border or tint.
 | cobalt | dark | `destructive` on `background` | 5.89:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `destructive` on `card` | 5.46:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `destructive` on `popover` | 5.46:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `warning` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `warning` on `card` | 3.15:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `warning` on `popover` | 3.15:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `success` on `background` | 4.52:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `success` on `card` | 4.72:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `success` on `popover` | 4.72:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `destructive` on `background` | 4.57:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `destructive` on `card` | 4.77:1 | 3.0:1 | ✅ pass |
-| gestplate | light | `destructive` on `popover` | 4.77:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `warning` on `background` | 10.69:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `warning` on `card` | 9.67:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `warning` on `popover` | 9.67:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `success` on `background` | 7.41:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `success` on `card` | 6.70:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `success` on `popover` | 6.70:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `destructive` on `background` | 5.80:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `destructive` on `card` | 5.25:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | `destructive` on `popover` | 5.25:1 | 3.0:1 | ✅ pass |
+| jade | light | `warning` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
+| jade | light | `warning` on `card` | 3.15:1 | 3.0:1 | ✅ pass |
+| jade | light | `warning` on `popover` | 3.15:1 | 3.0:1 | ✅ pass |
+| jade | light | `success` on `background` | 4.52:1 | 3.0:1 | ✅ pass |
+| jade | light | `success` on `card` | 4.72:1 | 3.0:1 | ✅ pass |
+| jade | light | `success` on `popover` | 4.72:1 | 3.0:1 | ✅ pass |
+| jade | light | `destructive` on `background` | 4.57:1 | 3.0:1 | ✅ pass |
+| jade | light | `destructive` on `card` | 4.77:1 | 3.0:1 | ✅ pass |
+| jade | light | `destructive` on `popover` | 4.77:1 | 3.0:1 | ✅ pass |
+| jade | dark | `warning` on `background` | 10.69:1 | 3.0:1 | ✅ pass |
+| jade | dark | `warning` on `card` | 9.67:1 | 3.0:1 | ✅ pass |
+| jade | dark | `warning` on `popover` | 9.67:1 | 3.0:1 | ✅ pass |
+| jade | dark | `success` on `background` | 7.41:1 | 3.0:1 | ✅ pass |
+| jade | dark | `success` on `card` | 6.70:1 | 3.0:1 | ✅ pass |
+| jade | dark | `success` on `popover` | 6.70:1 | 3.0:1 | ✅ pass |
+| jade | dark | `destructive` on `background` | 5.80:1 | 3.0:1 | ✅ pass |
+| jade | dark | `destructive` on `card` | 5.25:1 | 3.0:1 | ✅ pass |
+| jade | dark | `destructive` on `popover` | 5.25:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `warning` on `background` | 3.02:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `warning` on `card` | 3.02:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `warning` on `popover` | 3.02:1 | 3.0:1 | ✅ pass |
@@ -602,16 +602,16 @@ one (`Checkbox`, `Switch` track) is blended over the surface.
 | cobalt | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | unfilled | `input` on `card` | 3.28:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | unfilled | `input` on `popover` | 3.28:1 | 3.0:1 | ✅ pass |
-| gestplate | light | filled | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
-| gestplate | light | filled | `input` on `card` | 3.14:1 | 3.0:1 | ✅ pass |
-| gestplate | light | filled | `input` on `popover` | 3.14:1 | 3.0:1 | ✅ pass |
-| gestplate | light | unfilled | `input` on `card` | 3.14:1 | 3.0:1 | ✅ pass |
-| gestplate | light | unfilled | `input` on `popover` | 3.14:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | filled | `input` on `background` | 3.33:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | filled | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | unfilled | `input` on `card` | 3.33:1 | 3.0:1 | ✅ pass |
-| gestplate | dark | unfilled | `input` on `popover` | 3.33:1 | 3.0:1 | ✅ pass |
+| jade | light | filled | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
+| jade | light | filled | `input` on `card` | 3.14:1 | 3.0:1 | ✅ pass |
+| jade | light | filled | `input` on `popover` | 3.14:1 | 3.0:1 | ✅ pass |
+| jade | light | unfilled | `input` on `card` | 3.14:1 | 3.0:1 | ✅ pass |
+| jade | light | unfilled | `input` on `popover` | 3.14:1 | 3.0:1 | ✅ pass |
+| jade | dark | filled | `input` on `background` | 3.33:1 | 3.0:1 | ✅ pass |
+| jade | dark | filled | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
+| jade | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
+| jade | dark | unfilled | `input` on `card` | 3.33:1 | 3.0:1 | ✅ pass |
+| jade | dark | unfilled | `input` on `popover` | 3.33:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | filled | `input` on `background` | 3.03:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | filled | `input` on `card` | 3.03:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | filled | `input` on `popover` | 3.03:1 | 3.0:1 | ✅ pass |

@@ -30,7 +30,7 @@ export const FEELS: Feel[] = [
 	{ id: "modern-neutral", label: "Modern Neutral" },
 	{ id: "cobalt", label: "Cobalt" },
 	{ id: "spartan", label: "Spartan" },
-	{ id: "gestplate", label: "GestPlate" },
+	{ id: "jade", label: "Jade" },
 	{ id: "sprout", label: "Sprout" },
 	{ id: "warm", label: "Warm" },
 	{ id: "walrus", label: "Walrus" },

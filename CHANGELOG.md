@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-31
+
+### Changed
+
+- **Breaking:** theme `gestplate` is renamed `jade`, because themes carry neutral names.
+  Its colours and other values are unchanged. There is no alias under the old name.
+
+### Migration
+
+For an app that uses this theme:
+
+- Change the import to `@kornorg/design-system/themes/jade.css` (or `themes/jade.vars.css`).
+- Token files are now `tokens/jade.json`, `tokens/jade.hex.css`, `swift/JadeTokens.swift`
+  (the type is `JadeTokens`) and `terminal/jade.json`. The key in `tokens/tokens.json`
+  and the theme name inside these files are `jade`.
+- If the app stores a theme name or sets it as a class or attribute value, use `jade` and
+  map a previously stored value in the app. The library stores only the light/dark mode,
+  so its stored preference is not affected.
+
 ## [0.20.0] - 2026-12-31
 
 ### Added
