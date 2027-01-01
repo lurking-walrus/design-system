@@ -14,6 +14,7 @@ import {
 	distanceTable,
 	freeHues,
 	freeHueTable,
+	themePairs,
 	themePrimaries,
 	withFreeHues,
 	withTable,
@@ -35,6 +36,12 @@ const blue = theme("oklch(0.55 0.15 250)");
 describe("the package's themes", () => {
 	it("are distinct, or a recorded close pair that has not got closer", () => {
 		expect(checkDistances(primaries)).toEqual([]);
+	});
+
+	// `paper`'s light ink is what keeps it from `coral`: a green-black one would not.
+	it.each(["light", "dark"] as const)("keep coral and paper apart by the rule in %s", (mode) => {
+		const pair = themePairs(primaries).find(({ themes }) => themes.join() === "coral,paper");
+		expect(pair?.[mode]).toMatchObject({ distinct: true });
 	});
 
 	it("would fail without the recorded close pairs", () => {

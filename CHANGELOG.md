@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-31
+
+### Fixed
+
+- Theme `paper` now draws the palette of the product it was made for; its neutrals and
+  status colours were approximations. **An app that uses `paper` will look different:**
+  - Light: slightly different paper surfaces, a greener and darker `muted-foreground`, a
+    darker `warning` with a near-white label, and a lighter, translucent-ink `overlay`.
+  - Dark: the neutrals turn from warm brown to cool green-grey, with a darker `card` and
+    `popover`, and new `success` and `warning` fills.
+  - `input` is a little stronger in both modes, so that it is 3:1 on `secondary` too.
+  - Light `accent` is a shade lighter and dark `destructive` a shade lighter, so that
+    `destructive` and `warning` words are 4.5:1 on `accent`.
+  - The brand colour, light ink, radius and shadows are unchanged.
+- The contrast check measures `input` on `secondary`, and `destructive` and `warning` as
+  words on `accent`. Themes that miss them are recorded; their colours are unchanged.
+
 ## [0.22.0] - 2026-12-31
 
 ### Added
