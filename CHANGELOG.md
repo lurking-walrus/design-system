@@ -16,9 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A theme distinctness check, run with the tests: a new theme's `primary` must be at least
   30° of hue and 0.04 in the OKLab a/b plane from every other theme's, in light and dark.
   The six pairs that were already closer are kept and may not get closer.
-  `pnpm themes:distance` prints the table.
+  `pnpm themes:distance` prints the table. A near-neutral primary (chroma under 0.04) must
+  also be 0.04 from a hued one, and 30° of hue if it still has a tint (chroma 0.02 or more).
 - The docs (the adoption guide, the UI standard and the rest of `docs/`, without the
   archive) now ship in the npm package.
+
+### Fixed
+
+- The contrast and distance checks ignore commented-out CSS and reject a theme with two
+  `:root` or `.dark` blocks.
+- The tests find the themes by file name, so adding one does not mean editing them.
 
 No theme's colours changed.
 

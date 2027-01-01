@@ -42,8 +42,8 @@ falls short, it is listed under [known exceptions](#known-exceptions).
 - **Dark mode is designed, not inverted**: a dark background, `card` and `popover` lighter
   than it, and `primary` lighter than in light mode, in the same hue family.
 - **States are built from the tokens** by the components, so they match in every theme:
-  hover lowers a fill's opacity (`primary/90`) or moves to `accent` or `muted`, and disabled
-  is 50% opacity. Pressed has no style of its own.
+  hover lowers a fill's opacity (`primary/90`) or moves to `accent` or `muted`, and a disabled
+  control is 50% opacity. Pressed has no style of its own.
 
 There are no `info`, chart or sidebar tokens.
 
@@ -62,6 +62,7 @@ There are no `info`, chart or sidebar tokens.
 |---|---|
 | `modern-neutral`, `cobalt` (light) | `primary-foreground` on `primary` is under 4.5:1. |
 | `cobalt` light, `spartan` dark | `primary` as text (the `link` button) is under 4.5:1. |
+| All | The `Label` of a disabled control is 70% opacity, not 50%. |
 | Several | Hovered `destructive` button text, and status colours as words, are under 4.5:1. See [known gaps](./UI-STANDARD.md#11-known-gaps-in-the-library-today). |
 | `sprout` | A second hue: `accent` is a sand colour. |
 | `walrus` | Cool `secondary` and `accent` on warm neutrals in light mode. |
@@ -78,8 +79,10 @@ least:
 - **0.04** apart in the OKLab a/b plane. This is ΔE-OK without lightness, so a lighter or
   darker step of one colour does not count as a new colour.
 
-A primary with chroma under 0.04 is **neutral**. It is distinct from every hued theme. Two
-neutral themes must be at least 0.25 apart in OKLab lightness.
+A primary with chroma under 0.04 is **neutral**. Against a hued theme it must still be 0.04
+apart in the a/b plane and, if its chroma is 0.02 or more, 30° of hue apart too: a greyed
+copy of a theme is not a new colour. Two neutral themes must be at least 0.25 apart in OKLab
+lightness.
 
 **Why these numbers.** 30° falls in a gap in the current themes: the closest pairs measure
 up to 28.3° in their closer mode, and the next pair 32.6°. Hue alone is too generous for
@@ -127,11 +130,17 @@ neutrals, radius or fonts, so compare the showcase too.
 ## How to add a theme
 
 1. Copy a theme file to `src/styles/themes/<name>.css` and change the values. Keep the two
-   imports and the `:root` and `.dark` blocks, and nothing else.
+   imports and one `:root` and one `.dark` block, and nothing else.
 2. Give it a neutral name that describes the look. Never use the name of a private product.
-3. Run `pnpm themes:distance --write`. Change the new theme until it is not "too close".
-4. Run `pnpm check:contrast` and `pnpm test`. Then `pnpm build`: the build, the package
-   exports and the token files pick the theme up by file name.
-5. Add it to the theme table in the [README](../README.md#feels-themes), bump the minor
-   version and add a `CHANGELOG.md` entry.
-6. Optional: a Claude Design project and `.design-sync/<name>.json`.
+3. Add it to the showcase, which keeps its own copy:
+   - an entry in `FEELS` in `src/app/design-system/feel-picker.tsx`;
+   - its `:root` and `.dark` variables in `src/app/design-system/feel-tokens.css`, scoped as
+     `[data-feel="<name>"]` and `[data-feel="<name>"].dark`.
+4. Add a row to the theme table in the [README](../README.md#feels-themes).
+5. Run `pnpm themes:distance --write`. Change the new theme until it is not "too close".
+6. Run `pnpm check:contrast`, `pnpm test` and `pnpm build`. The checks, the build, the
+   package exports and the token files find the theme by its file name. Commit the
+   updated `docs/accessibility/contrast.md`.
+7. Bump the minor version and add a `CHANGELOG.md` entry.
+8. Optional: a Claude Design project and `.design-sync/<name>.json` (see
+   `.design-sync/NOTES.md`).

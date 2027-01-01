@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { tokensInBlock } from "../../scripts/lib/color-contrast.mjs";
 import {
 	CLOSE_PAIRS,
 	checkDistances,
@@ -35,6 +36,17 @@ describe("the package's themes", () => {
 
 	it("would fail without the recorded close pairs", () => {
 		expect(checkDistances(primaries, []).length).toBeGreaterThan(0);
+	});
+
+	it("allow existing pairs only: a new theme must meet the threshold", () => {
+		expect(CLOSE_PAIRS.map((pair) => pair.themes.join(" + "))).toEqual([
+			"cobalt + modern-neutral",
+			"gestplate + spartan",
+			"gestplate + sprout",
+			"gestplate + walrus",
+			"spartan + sprout",
+			"spartan + walrus",
+		]);
 	});
 
 	it("have their current table in docs/THEMES.md", () => {
@@ -84,6 +96,24 @@ describe("neutral primaries", () => {
 		expect(checkDistances({ blue, ink }, [])).toEqual([]);
 	});
 
+	const quiet = theme("oklch(0.5 0.073 170)");
+
+	it("fail as a near-neutral copy of a quiet hued one", () => {
+		const copy = theme("oklch(0.5 0.039 170)");
+		expect(checkDistances({ quiet, copy }, [])).toHaveLength(2);
+	});
+
+	it("fail as a greyed copy of a saturated one that still shows its hue", () => {
+		const copy = theme("oklch(0.55 0.03 250)");
+		expect(checkDistances({ blue, copy }, [])).toHaveLength(2);
+	});
+
+	it("cannot get past the check by crossing the neutral chroma limit", () => {
+		expect(comparePrimaries("oklch(0.5 0.039 170)", "oklch(0.5 0.041 170)")).toMatchObject({
+			distinct: false,
+		});
+	});
+
 	it("allow no second neutral of similar lightness, whatever its tint", () => {
 		const other = theme("oklch(0.3 0.02 60)", "oklch(0.9 0.01 60)");
 		expect(checkDistances({ ink, other }, [])).toHaveLength(2);
@@ -115,5 +145,19 @@ describe("the close-pair allowlist", () => {
 
 	it("fails on an entry for a theme that is not there", () => {
 		expect(checkDistances({ blue }, record)).toEqual([expect.stringContaining("not a pair")]);
+	});
+});
+
+describe("reading a theme's tokens", () => {
+	const real = ":root { --primary: oklch(0.5 0.1 200); }";
+
+	it("ignores commented-out declarations and blocks", () => {
+		const css = `/* :root { --primary: oklch(0.5 0.1 10); } */
+:root { --primary: oklch(0.5 0.1 200); /* --primary: oklch(0.5 0.1 90); */ }`;
+		expect(tokensInBlock(css, ":root").get("primary")).toBe("oklch(0.5 0.1 200)");
+	});
+
+	it("refuses a second block for the same selector", () => {
+		expect(() => tokensInBlock(`${real}\n${real}`, ":root")).toThrow("More than one");
 	});
 });

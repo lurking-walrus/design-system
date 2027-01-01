@@ -16,10 +16,19 @@ export const MODES = [
  * - `ab`: distance in the OKLab a/b plane (ΔE-OK without the lightness term, so
  *   a lighter or darker step of one colour never counts as another colour).
  *   It catches two quiet colours whose hues differ but look alike.
- * - `neutralChroma`: a primary under this has no usable hue.
+ * - `neutralChroma`: a primary under this counts as neutral. Against a hued
+ *   primary it must still be `ab` away.
+ * - `neutralTint`: a neutral at or over this chroma still shows its hue, so it
+ *   must also be `hue` away from a hued primary: a greyed copy is not a new colour.
  * - `neutralLightness`: how far apart in OKLab L two neutral primaries must be.
  */
-export const THRESHOLDS = { hue: 30, ab: 0.04, neutralChroma: 0.04, neutralLightness: 0.25 };
+export const THRESHOLDS = {
+	hue: 30,
+	ab: 0.04,
+	neutralChroma: 0.04,
+	neutralTint: 0.02,
+	neutralLightness: 0.25,
+};
 
 /**
  * Pairs that were already closer than the thresholds when the check was added.
@@ -81,7 +90,6 @@ const round = (value, places) => Number(value.toFixed(places));
 export function comparePrimaries(first, second, thresholds = THRESHOLDS) {
 	const [p, q] = [first, second].map(paintedColor);
 	const neutrals = [p, q].filter((color) => color.c < thresholds.neutralChroma).length;
-	if (neutrals === 1) return { kind: "neutral-hued", distinct: true };
 	if (neutrals === 2) {
 		const lightness = round(Math.abs(p.l - q.l), 3);
 		return { kind: "neutral", lightness, distinct: lightness >= thresholds.neutralLightness };
@@ -89,6 +97,12 @@ export function comparePrimaries(first, second, thresholds = THRESHOLDS) {
 	const turn = Math.abs(p.h - q.h) % 360;
 	const hue = round(Math.min(turn, 360 - turn), 1);
 	const ab = round(Math.hypot(p.a - q.a, p.b - q.b), 3);
+	if (neutrals === 1) {
+		if (Math.min(p.c, q.c) < thresholds.neutralTint) {
+			return { kind: "neutral-hued", ab, distinct: ab >= thresholds.ab };
+		}
+		return { kind: "neutral-hued", hue, ab, distinct: hue >= thresholds.hue && ab >= thresholds.ab };
+	}
 	return { kind: "hued", hue, ab, distinct: hue >= thresholds.hue && ab >= thresholds.ab };
 }
 
@@ -164,7 +178,9 @@ export function checkDistances(primaries, closePairs = CLOSE_PAIRS, thresholds =
 
 /** One comparison as table text: `14.0° / 0.023`. */
 export function describe(result) {
-	if (result.kind === "neutral-hued") return "neutral and hued";
+	if (result.hue === undefined && result.kind === "neutral-hued") {
+		return `neutral and hued, ab ${result.ab.toFixed(3)}`;
+	}
 	if (result.kind === "neutral") return `neutrals, ΔL ${result.lightness.toFixed(3)}`;
 	return `${result.hue.toFixed(1)}° / ${result.ab.toFixed(3)}`;
 }

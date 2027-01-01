@@ -201,7 +201,7 @@ for game engines today.
 ## 11. Known gaps in the library today
 
 Using the library does not by itself make a page pass. Contrast figures are from the theme
-tokens across all seven themes, light and dark.
+tokens across all themes, light and dark.
 
 | Gap | Rule | What to do in the app |
 |---|---|---|

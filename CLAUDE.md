@@ -136,7 +136,7 @@ src/
 │   ├── tailwind.css     # published entry for apps with their own Tailwind build
 │   ├── fonts.css        # Geist @font-face
 │   ├── fonts/           # vendored Geist woff2
-│   └── themes/          # one token set per feel (modern-neutral, cobalt, spartan, gestplate, sprout, warm, walrus)
+│   └── themes/          # one token set per feel
 ├── lib/utils.ts         # cn()
 ├── tokens.ts            # typed tokens with no CSS backing (spacing, type scale, weights)
 └── __tests__/           # unit tests
