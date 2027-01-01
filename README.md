@@ -243,11 +243,9 @@ with one above. That's asserted in CI, not just assumed:
   regresses contrast fails CI. The numbers are recorded in
   [`docs/accessibility/contrast.md`](./docs/accessibility/contrast.md) rather
   than left to be re-derived by hand.
-- **Known gap**: the axe scan excludes its `color-contrast` rule. `Button` (14px)
-  and `Badge` (12px) text is held to the 4.5:1 body-text threshold, and
-  `primary-foreground` on `primary` falls short of it by a few tenths in two
-  theme modes. Fixing it means changing a brand color, a design call rather than
-  a code fix, so the token check holds that one pair to 3:1. See
+- **The axe scan excludes its `color-contrast` rule**: the token check above measures
+  contrast instead, and holds `Button` and `Badge` text, including
+  `primary-foreground` on `primary`, to 4.5:1. See
   [ADR-0014](./docs/adr/0014-accessibility-verified-in-ci.md) for the
   reasoning and exactly what's covered by which check.
 

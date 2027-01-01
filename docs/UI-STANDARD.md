@@ -205,9 +205,8 @@ tokens across all themes, light and dark.
 
 | Gap | Rule | What to do in the app |
 |---|---|---|
-| Text on `primary` buttons and badges is under 4.5:1 in `modern-neutral` light (4.38:1) and `cobalt` light (4.03:1). The contrast check allows 3:1 for this pair. | 2.2 | Check your theme and mode. |
 | Hovered `destructive` button text is 4.0:1 to 4.5:1 in seven theme modes: light in every theme but `warm`, and `sprout` dark (lowest `sprout` light, 3.95:1). | 2.2 | Check your theme and mode. |
-| `text-primary` (the `link` button) is under 4.5:1 in two theme modes. `text-success`, `text-warning` and `text-destructive` are under 4.5:1 in several. | 2.2 | Do not use status colours for words. Check links. |
+| `text-primary` (the `link` button) is under 4.5:1 in one theme mode (`spartan` dark). `text-success`, `text-warning` and `text-destructive` are under 4.5:1 in several. | 2.2 | Do not use status colours for words. Check links. |
 | `Alert`'s icon on its tint is about 2.85:1 for warning in all themes, and for success in one. Its translucent border is about 1.9:1. | 2.3 | The words carry the meaning. |
 | `ConfirmDialog` has no place for an error. | 5.11 | Put it in `description`, as in the [adoption guide](./ADOPTION.md#4-states-every-page-needs). |
 | `Checkbox` is 16px and `Switch` 20px high. `Button`, `Input`, `Select` and tabs are under 44px by default. | 4.9, 4.10 | Check spacing; enlarge primary targets. |

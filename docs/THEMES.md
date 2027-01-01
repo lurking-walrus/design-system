@@ -33,8 +33,8 @@ falls short, it is listed under [known exceptions](#known-exceptions).
   ([UI standard 2.6](./UI-STANDARD.md#2-colour-and-contrast)).
 - **Contrast floors**, checked in light and dark by `theme-contrast.test.ts`
   ([numbers](./accessibility/contrast.md)):
-  - text pairs, including text on status fills and in `Alert` and `NavItem`, 4.5:1
-    (`primary-foreground` on `primary`: 3:1);
+  - text pairs, including text on `primary` and status fills and in `Alert` and `NavItem`,
+    4.5:1;
   - `input` control borders, status colours as icons and borders, and the avatar outline,
     3:1.
 - **Focus** is a solid 2px `ring`. Every theme's `ring` is at least 3:1 on `background` and
@@ -60,8 +60,7 @@ There are no `info`, chart or sidebar tokens.
 
 | Themes | Exception |
 |---|---|
-| `modern-neutral`, `cobalt` (light) | `primary-foreground` on `primary` is under 4.5:1. |
-| `cobalt` light, `spartan` dark | `primary` as text (the `link` button) is under 4.5:1. |
+| `spartan` dark | `primary` as text (the `link` button) is under 4.5:1. |
 | All | The `Label` of a disabled control is 70% opacity, not 50%. |
 | Several | Hovered `destructive` button text, and status colours as words, are under 4.5:1. See [known gaps](./UI-STANDARD.md#11-known-gaps-in-the-library-today). |
 | `sprout` | A second hue: `accent` is a sand colour. |
@@ -109,22 +108,22 @@ neutrals, radius or fonts, so compare the showcase too.
 | spartan | sprout | 14.0° / 0.041 | 17.4° / 0.060 | kept |
 | spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | kept |
 | jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | kept |
-| cobalt | modern-neutral | 28.3° / 0.117 | 43.5° / 0.123 | kept |
-| cobalt | walrus | 32.6° / 0.103 | 38.5° / 0.096 | distinct |
+| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | kept |
+| cobalt | walrus | 32.2° / 0.093 | 38.5° / 0.096 | distinct |
 | sprout | walrus | 60.3° / 0.098 | 43.0° / 0.094 | distinct |
-| cobalt | jade | 64.9° / 0.148 | 51.5° / 0.119 | distinct |
-| modern-neutral | walrus | 60.9° / 0.204 | 82.0° / 0.188 | distinct |
-| cobalt | spartan | 78.9° / 0.164 | 64.1° / 0.137 | distinct |
-| cobalt | sprout | 92.9° / 0.199 | 81.5° / 0.188 | distinct |
+| cobalt | jade | 64.5° / 0.137 | 51.5° / 0.119 | distinct |
+| modern-neutral | walrus | 60.6° / 0.233 | 82.0° / 0.188 | distinct |
+| cobalt | spartan | 78.5° / 0.153 | 64.1° / 0.137 | distinct |
+| cobalt | sprout | 92.5° / 0.189 | 81.5° / 0.188 | distinct |
 | sprout | warm | 106.6° / 0.201 | 90.0° / 0.200 | distinct |
-| jade | modern-neutral | 93.2° / 0.251 | 95.0° / 0.219 | distinct |
-| modern-neutral | spartan | 107.2° / 0.262 | 107.6° / 0.219 | distinct |
+| jade | modern-neutral | 92.9° / 0.280 | 95.0° / 0.219 | distinct |
+| modern-neutral | spartan | 106.9° / 0.292 | 107.6° / 0.219 | distinct |
 | spartan | warm | 120.6° / 0.189 | 107.4° / 0.191 | distinct |
 | jade | warm | 134.6° / 0.213 | 120.0° / 0.226 | distinct |
-| modern-neutral | sprout | 121.2° / 0.301 | 125.0° / 0.279 | distinct |
-| modern-neutral | warm | 132.2° / 0.342 | 145.0° / 0.307 | distinct |
+| modern-neutral | sprout | 120.9° / 0.331 | 125.0° / 0.279 | distinct |
+| modern-neutral | warm | 132.5° / 0.372 | 145.0° / 0.307 | distinct |
 | walrus | warm | 166.9° / 0.221 | 133.0° / 0.221 | distinct |
-| cobalt | warm | 160.5° / 0.299 | 171.5° / 0.294 | distinct |
+| cobalt | warm | 161.0° / 0.288 | 171.5° / 0.294 | distinct |
 <!-- theme-distance:end -->
 
 ## How to add a theme

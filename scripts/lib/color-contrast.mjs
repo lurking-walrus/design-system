@@ -104,9 +104,7 @@ function srgbLuminance(rgb) {
  * component renders text (or an icon carrying meaning) directly on a
  * token-colored surface. `minRatio` is the WCAG 2.1 threshold that applies —
  * 4.5 (AA, normal text). Button labels and badges are 12-16px `font-medium`,
- * which is not "large text", so status fills get 4.5 too. `primary` is the one
- * pair still held to 3.0: `--primary` is a brand colour, and changing it is a
- * decision of its own (several themes are below 4.5).
+ * which is not "large text", so status fills and `primary` get 4.5 too.
  */
 export const TOKEN_PAIRS = [
 	{ fg: "foreground", bg: "background", minRatio: 4.5 },
@@ -117,7 +115,7 @@ export const TOKEN_PAIRS = [
 	// EmptyState and ErrorState text inside a Card.
 	{ fg: "foreground", bg: "card", minRatio: 4.5 },
 	{ fg: "muted-foreground", bg: "card", minRatio: 4.5 },
-	{ fg: "primary-foreground", bg: "primary", minRatio: 3.0, exempt: true },
+	{ fg: "primary-foreground", bg: "primary", minRatio: 4.5 },
 	{ fg: "secondary-foreground", bg: "secondary", minRatio: 4.5 },
 	{ fg: "accent-foreground", bg: "accent", minRatio: 4.5 },
 	{ fg: "destructive-foreground", bg: "destructive", minRatio: 4.5 },
@@ -155,12 +153,12 @@ export function tokensInBlock(css, selector) {
  */
 export function scoreThemeMode(tokens) {
 	const results = [];
-	for (const { fg, bg, minRatio, exempt = false } of TOKEN_PAIRS) {
+	for (const { fg, bg, minRatio } of TOKEN_PAIRS) {
 		const fgValue = tokens.get(fg);
 		const bgValue = tokens.get(bg);
 		if (fgValue === undefined || bgValue === undefined) continue;
 		const ratio = contrastRatio(parseOklch(fgValue), parseOklch(bgValue));
-		results.push({ fg, bg, ratio, minRatio, exempt, pass: ratio >= minRatio });
+		results.push({ fg, bg, ratio, minRatio, pass: ratio >= minRatio });
 	}
 	return results;
 }

@@ -39,7 +39,7 @@ export const THRESHOLDS = {
 export const CLOSE_PAIRS = [
 	{
 		themes: ["cobalt", "modern-neutral"],
-		light: { hue: 28.3, ab: 0.117 },
+		light: { hue: 28.5, ab: 0.148 },
 		dark: { hue: 43.5, ab: 0.123 },
 	},
 	{
