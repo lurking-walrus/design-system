@@ -499,7 +499,6 @@ export const KNOWN_GAPS = {
 		"warning on accent": 2.67,
 	},
 	"warm light": {
-		"ring apart from destructive": 0.11,
 		"primary-text on accent": 4.46,
 		"hovered primary on card": 4.46,
 		"filled input on muted": 2.76,
@@ -550,9 +549,6 @@ export const KNOWN_GAPS = {
 	"plum dark": {
 		"filled input on secondary": 2.8,
 		"destructive on accent": 4.15,
-	},
-	"paper dark": {
-		"ring apart from destructive": 0.14,
 	},
 	"coral light": {
 		"warning on accent": 2.78,

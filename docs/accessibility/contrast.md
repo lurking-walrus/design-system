@@ -1373,8 +1373,8 @@ its threshold before it was measured; it may not get worse.
 | paper | dark | `primary-text` on `accent` | 6.64:1 | 4.5:1 | ✅ pass |
 | paper | dark | `destructive` on `accent` | 4.50:1 | 4.5:1 | ✅ pass |
 | paper | dark | `warning` on `accent` | 6.81:1 | 4.5:1 | ✅ pass |
-| paper | dark | `ring` on `background` | 9.94:1 | 3.0:1 | ✅ pass |
-| paper | dark | `ring` on `card` | 9.08:1 | 3.0:1 | ✅ pass |
+| paper | dark | `ring` on `background` | 10.33:1 | 3.0:1 | ✅ pass |
+| paper | dark | `ring` on `card` | 9.44:1 | 3.0:1 | ✅ pass |
 | paper | dark | `primary-foreground` on `primary/90 over background` | 8.17:1 | 4.5:1 | ✅ pass |
 | paper | dark | `primary-foreground` on `primary/90 over card` | 8.26:1 | 4.5:1 | ✅ pass |
 | paper | dark | `destructive-foreground` on `destructive/90 over background` | 5.56:1 | 4.5:1 | ✅ pass |
@@ -1490,8 +1490,8 @@ its threshold before it was measured; it may not get worse.
 | warm | light | `primary-text` on `accent` | 4.46:1 | 4.5:1 | known gap |
 | warm | light | `destructive` on `accent` | 4.15:1 | 4.5:1 | known gap |
 | warm | light | `warning` on `accent` | 2.51:1 | 4.5:1 | known gap |
-| warm | light | `ring` on `background` | 5.39:1 | 3.0:1 | ✅ pass |
-| warm | light | `ring` on `card` | 5.52:1 | 3.0:1 | ✅ pass |
+| warm | light | `ring` on `background` | 5.59:1 | 3.0:1 | ✅ pass |
+| warm | light | `ring` on `card` | 5.73:1 | 3.0:1 | ✅ pass |
 | warm | light | `primary-foreground` on `primary/90 over background` | 4.52:1 | 4.5:1 | ✅ pass |
 | warm | light | `primary-foreground` on `primary/90 over card` | 4.46:1 | 4.5:1 | known gap |
 | warm | light | `destructive-foreground` on `destructive/90 over background` | 4.53:1 | 4.5:1 | ✅ pass |
@@ -1531,7 +1531,7 @@ least 0.15, so that a focused field never reads as an invalid one.
 | modern-neutral | light | 0.420 | 0.15 | ✅ pass |
 | modern-neutral | dark | 0.292 | 0.15 | ✅ pass |
 | paper | light | 0.215 | 0.15 | ✅ pass |
-| paper | dark | 0.141 | 0.15 | known gap |
+| paper | dark | 0.152 | 0.15 | ✅ pass |
 | plum | light | 0.262 | 0.15 | ✅ pass |
 | plum | dark | 0.202 | 0.15 | ✅ pass |
 | spartan | light | 0.337 | 0.15 | ✅ pass |
@@ -1540,7 +1540,7 @@ least 0.15, so that a focused field never reads as an invalid one.
 | sprout | dark | 0.284 | 0.15 | ✅ pass |
 | walrus | light | 0.299 | 0.15 | ✅ pass |
 | walrus | dark | 0.308 | 0.15 | ✅ pass |
-| warm | light | 0.108 | 0.15 | known gap |
+| warm | light | 0.152 | 0.15 | ✅ pass |
 | warm | dark | 0.185 | 0.15 | ✅ pass |
 
-All 1464 pairs meet their threshold, apart from 61 known gaps.
+All 1464 pairs meet their threshold, apart from 59 known gaps.

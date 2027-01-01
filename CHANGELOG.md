@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.3] - 2026-12-31
+
+### Fixed
+
+- Theme `warm`: the light focus ring is a slightly greyer, more golden amber, so that a focused
+  field no longer reads as an invalid one. **Apps on `warm` will see this change in light
+  mode**; `primary` and dark mode are unchanged.
+- Theme `paper`: the dark focus ring is a slightly paler rose than `primary`, for the same
+  reason. Light mode is unchanged.
+
 ## [0.22.2] - 2026-12-31
 
 ### Fixed

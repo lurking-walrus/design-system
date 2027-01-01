@@ -36,7 +36,8 @@
 
 	--border: oklch(0.905 0.018 78);
 	--input: oklch(0.66 0.018 78);
-	--ring: oklch(0.53 0.145 52);
+	/* Toward gold and greyer than `primary`: the same value reads as an error. */
+	--ring: oklch(0.515 0.105 62);
 	--overlay: oklch(0.26 0.022 52 / 0.5);
 
 	--radius: 0.625rem;

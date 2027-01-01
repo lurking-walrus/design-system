@@ -33,7 +33,8 @@ falls short, it is listed under [known exceptions](#known-exceptions).
   `link` button, the border of a checked checkbox and of a checked switch, and the ring round
   a checked switch's thumb. It is
   `var(--primary)` unless a theme's fill is too light to read, as in `coral` and `lime` in
-  light. `ring` is usually the brand too; `coral` draws it in ink, because its brand as text is a red.
+  light. `ring` is usually the brand too; `coral` draws it in ink, because its brand as text is a red; `warm` in light
+  and `paper` in dark shift it within the brand, to keep it apart from `destructive`.
 - **Status colours mean the same everywhere**: `destructive` is red, `success` green,
   `warning` amber. Colour is never the only signal
   ([UI standard 2.6](./UI-STANDARD.md#2-colour-and-contrast)).
@@ -74,7 +75,6 @@ There are no `info`, chart or sidebar tokens.
 |---|---|
 | `cobalt` light, `spartan` dark, `sprout`, `warm`, `modern-neutral` dark | `primary-text` is under 4.5:1 on some surfaces. |
 | `cobalt`, `jade`, `sprout`, `warm` (light) | The label of a hovered `primary` button is under 4.5:1. |
-| `warm` light, `paper` dark | `ring` is under 0.15 ΔE-OK from `destructive`. |
 | All | The `Label` of a disabled control is 70% opacity, not 50%. |
 | Older themes | Hovered `destructive` button text, and status colours as words, are under 4.5:1. See [known gaps](./UI-STANDARD.md#11-known-gaps-in-the-library-today). |
 | `sprout` | A second hue: `accent` is a sand colour. |
