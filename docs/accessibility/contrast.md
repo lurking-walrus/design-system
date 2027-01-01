@@ -21,7 +21,7 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | cobalt | light | `muted-foreground` on `background` | 5.71:1 | 4.5:1 | ✅ pass |
 | cobalt | light | `foreground` on `card` | 18.59:1 | 4.5:1 | ✅ pass |
 | cobalt | light | `muted-foreground` on `card` | 5.90:1 | 4.5:1 | ✅ pass |
-| cobalt | light | `primary-foreground` on `primary` | 4.69:1 | 4.5:1 | ✅ pass |
+| cobalt | light | `primary-foreground` on `primary` | 4.70:1 | 4.5:1 | ✅ pass |
 | cobalt | light | `secondary-foreground` on `secondary` | 13.53:1 | 4.5:1 | ✅ pass |
 | cobalt | light | `accent-foreground` on `accent` | 13.53:1 | 4.5:1 | ✅ pass |
 | cobalt | light | `destructive-foreground` on `destructive` | 4.50:1 | 4.5:1 | ✅ pass |
@@ -73,7 +73,7 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | modern-neutral | light | `muted-foreground` on `background` | 5.04:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `foreground` on `card` | 17.72:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `muted-foreground` on `card` | 5.04:1 | 4.5:1 | ✅ pass |
-| modern-neutral | light | `primary-foreground` on `primary` | 4.69:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `primary-foreground` on `primary` | 6.19:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `secondary-foreground` on `secondary` | 16.12:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `accent-foreground` on `accent` | 16.12:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `destructive-foreground` on `destructive` | 4.57:1 | 4.5:1 | ✅ pass |

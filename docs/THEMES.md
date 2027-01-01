@@ -108,22 +108,22 @@ neutrals, radius or fonts, so compare the showcase too.
 | spartan | sprout | 14.0° / 0.041 | 17.4° / 0.060 | kept |
 | spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | kept |
 | jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | kept |
-| cobalt | modern-neutral | 28.5° / 0.124 | 43.5° / 0.123 | kept |
-| cobalt | walrus | 32.3° / 0.093 | 38.5° / 0.096 | distinct |
+| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | kept |
+| cobalt | walrus | 32.2° / 0.093 | 38.5° / 0.096 | distinct |
 | sprout | walrus | 60.3° / 0.098 | 43.0° / 0.094 | distinct |
-| cobalt | jade | 64.6° / 0.138 | 51.5° / 0.119 | distinct |
-| modern-neutral | walrus | 60.8° / 0.206 | 82.0° / 0.188 | distinct |
-| cobalt | spartan | 78.6° / 0.154 | 64.1° / 0.137 | distinct |
-| cobalt | sprout | 92.6° / 0.189 | 81.5° / 0.188 | distinct |
+| cobalt | jade | 64.5° / 0.137 | 51.5° / 0.119 | distinct |
+| modern-neutral | walrus | 60.6° / 0.233 | 82.0° / 0.188 | distinct |
+| cobalt | spartan | 78.5° / 0.153 | 64.1° / 0.137 | distinct |
+| cobalt | sprout | 92.5° / 0.189 | 81.5° / 0.188 | distinct |
 | sprout | warm | 106.6° / 0.201 | 90.0° / 0.200 | distinct |
-| jade | modern-neutral | 93.1° / 0.253 | 95.0° / 0.219 | distinct |
-| modern-neutral | spartan | 107.1° / 0.264 | 107.6° / 0.219 | distinct |
+| jade | modern-neutral | 92.9° / 0.280 | 95.0° / 0.219 | distinct |
+| modern-neutral | spartan | 106.9° / 0.292 | 107.6° / 0.219 | distinct |
 | spartan | warm | 120.6° / 0.189 | 107.4° / 0.191 | distinct |
 | jade | warm | 134.6° / 0.213 | 120.0° / 0.226 | distinct |
-| modern-neutral | sprout | 121.1° / 0.303 | 125.0° / 0.279 | distinct |
-| modern-neutral | warm | 132.3° / 0.345 | 145.0° / 0.307 | distinct |
+| modern-neutral | sprout | 120.9° / 0.331 | 125.0° / 0.279 | distinct |
+| modern-neutral | warm | 132.5° / 0.372 | 145.0° / 0.307 | distinct |
 | walrus | warm | 166.9° / 0.221 | 133.0° / 0.221 | distinct |
-| cobalt | warm | 160.8° / 0.288 | 171.5° / 0.294 | distinct |
+| cobalt | warm | 161.0° / 0.288 | 171.5° / 0.294 | distinct |
 <!-- theme-distance:end -->
 
 ## How to add a theme
