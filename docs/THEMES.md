@@ -127,12 +127,12 @@ like another through its radius, fonts or other surfaces, so compare the showcas
 | jade | walrus | 32.3° / 0.047 | 13.0° / 0.031 | kept |
 | spartan | sprout | 14.0° / 0.041 | 17.4° / 0.060 | kept |
 | coral | warm | 20.1° / 0.051 | 29.1° / 0.074 | distinct by neutrals (ground / ink: 0.007 / 0.054, 0.037 / 0.002) |
-| magenta | paper | 25.4° / 0.123 | 25.2° / 0.137 | distinct by neutrals (ground / ink: 0.027 / 0.068, 0.060 / 0.040) |
+| magenta | paper | 25.4° / 0.123 | 25.2° / 0.137 | distinct by neutrals (ground / ink: 0.024 / 0.068, 0.058 / 0.038) |
 | spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | distinct by neutrals (ground / ink: 0.017 / 0.032, 0.047 / 0.012) |
 | magenta | plum | 27.0° / 0.100 | 27.0° / 0.106 | distinct by neutrals (ground / ink: 0.034 / 0.042, 0.059 / 0.025) |
 | jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | distinct by neutrals (ground / ink: 0.002 / 0.045, 0.052 / 0.006) |
 | cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | kept |
-| coral | paper | 28.9° / 0.073 | 32.6° / 0.084 | distinct by neutrals (ground / ink: 0.003 / 0.050, 0.031 / 0.002) |
+| coral | paper | 28.9° / 0.073 | 32.6° / 0.084 | distinct by neutrals (ground / ink: 0.006 / 0.050, 0.015 / 0.003) |
 | modern-neutral | plum | 31.1° / 0.137 | 31.0° / 0.091 | distinct |
 | cobalt | walrus | 32.2° / 0.093 | 38.5° / 0.096 | distinct |
 | lime | sprout | 38.0° / 0.116 | 34.0° / 0.101 | distinct |
