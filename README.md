@@ -349,6 +349,8 @@ one may vary and how to add one.
 | Sprout | `@kornorg/design-system/themes/sprout.css` | Warm cream ground, fresh spring-green primary, sunny sand accent, generous 16px radius — friendly and rounded |
 | Warm | `@kornorg/design-system/themes/warm.css` | Cream and clay neutrals, toasted-amber primary, golden warning, 10px radius — a hearth-lit look |
 | Walrus | `@kornorg/design-system/themes/walrus.css` | Tusk-ivory ground, sea-ink text, deep teal primary (glacial in dark), 10px radius — a cold-water look |
+| Plum | `@kornorg/design-system/themes/plum.css` | Violet-tinted neutral greys, violet-purple accent, 8px radius |
+| Paper | `@kornorg/design-system/themes/paper.css` | Warm paper neutrals, burgundy primary (rose in dark), 10px radius |
 
 `@kornorg/design-system/styles.css` re-exports Modern Neutral as the default. Some
 feels also have their own Claude Design project (see `.design-sync/NOTES.md` for which).

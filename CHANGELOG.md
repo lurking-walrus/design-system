@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-31
+
+### Added
+
+- Theme `plum`: a violet-purple brand on neutral greys with a faint violet tint, 8px radius.
+- Theme `paper`: a burgundy brand (`#6b183a` in light, `#faa9c1` in dark) on warm paper
+  neutrals, 10px radius.
+
+Both have light and dark values and are in the token, Swift and terminal exports. No
+existing theme changed.
+
 ## [0.21.1] - 2026-12-31
 
 ### Fixed
