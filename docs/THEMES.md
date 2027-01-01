@@ -90,7 +90,7 @@ every other theme:
   darker step of one colour does not count as a new colour.
 
 **Neutrals differ** in a mode when, as painted, `--background` is at least **0.035** apart in
-OKLab (ΔE-OK with lightness), or `--foreground` is at least **0.02** apart in the a/b plane. A
+OKLab (ΔE-OK with lightness), or `--foreground` is at least **0.04** apart in the a/b plane. A
 lighter or darker ink on the same ground is not seen, so the ink's lightness never counts.
 
 A primary with chroma under 0.04 is **neutral**. Against a hued theme it must still be 0.04
@@ -104,10 +104,11 @@ measures at a chroma of about 0.077, close to the quietest brand colour here (`s
 0.073). Between 20° and 30°, the ground and the ink have to tell the two products apart.
 Grounds that share a look measure under 0.035: most light grounds are within 0.02 of each
 other, so in light it is usually the ink's tint that counts. The pairs that lean on the
-relaxation have inks 0.025 or more apart in tint, or grounds 0.037 or more apart.
+relaxation have inks 0.04 or more apart in tint, or grounds 0.037 or more apart. At 0.02, a
+copy of `warm` 21.6° away with an ink 0.021 more tinted passed and still looked like `warm`.
 
 Pairs that the check passes only because their neutrals differ say so in the table below,
-with the ground and ink-tint differences in light and dark. Three pairs are still closer than the rules:
+with the ground and ink-tint differences in light and dark. Four pairs are still closer than the rules:
 they are marked "kept" and listed in `CLOSE_PAIRS` in `scripts/lib/theme-distance.mjs`. The
 check fails if one of their measures that is under its threshold gets smaller. Do not add a
 new theme to that list.
@@ -130,7 +131,7 @@ like another through its radius, fonts or other surfaces, so compare the showcas
 | spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | distinct by neutrals (ground / ink: 0.017 / 0.032, 0.047 / 0.012) |
 | magenta | plum | 27.0° / 0.100 | 27.0° / 0.106 | distinct by neutrals (ground / ink: 0.034 / 0.042, 0.059 / 0.025) |
 | jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | distinct by neutrals (ground / ink: 0.002 / 0.045, 0.052 / 0.006) |
-| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | distinct by neutrals (ground / ink: 0.016 / 0.025, 0.045 / 0.010) |
+| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | kept |
 | coral | paper | 28.9° / 0.073 | 32.6° / 0.084 | distinct by neutrals (ground / ink: 0.003 / 0.050, 0.031 / 0.002) |
 | modern-neutral | plum | 31.1° / 0.137 | 31.0° / 0.091 | distinct |
 | cobalt | walrus | 32.2° / 0.093 | 38.5° / 0.096 | distinct |
@@ -199,8 +200,8 @@ depends on the new theme's own neutrals, so the table gives three cases.
 <!-- theme-free-hues:start -->
 | New theme's neutrals | Free in light | Free in dark | Free in both |
 |---|---|---|---|
-| Zinc, as `modern-neutral` | 70° to 98° | none | none |
-| Warm paper, as `paper` | 80° to 98° | none | none |
+| Zinc, as `modern-neutral` | 80° to 88° | none | none |
+| Warm paper, as `paper` | 80° to 88° | none | none |
 | Unlike every theme (best case) | 70° to 98° | 82° to 98°, 254° to 257° | 82° to 98° |
 <!-- theme-free-hues:end -->
 

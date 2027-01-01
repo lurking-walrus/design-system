@@ -32,7 +32,7 @@
 	--warning-foreground: oklch(0.24 0.015 50);
 
 	--border: oklch(0.9 0.016 80);
-	--input: oklch(0.635 0.02 75);
+	--input: oklch(0.63 0.02 75);
 	--ring: oklch(0.36 0.1194 0.43);
 	--overlay: oklch(0.24 0.015 50 / 0.5);
 
@@ -82,7 +82,7 @@
 	--warning-foreground: oklch(0.2 0.01 50);
 
 	--border: oklch(1 0 0 / 0.1);
-	--input: oklch(1 0 0 / 0.375);
+	--input: oklch(1 0 0 / 0.38);
 	--ring: oklch(0.8197 0.0994 0.22);
 	--overlay: oklch(0 0 0 / 0.7);
 

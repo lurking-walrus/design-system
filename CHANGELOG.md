@@ -27,21 +27,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `pnpm themes:distance` prints the hues still free for a new theme, and
   [Themes](./docs/THEMES.md) records them.
 - The contrast check measures `primary-text`, the focus ring, hovered button labels and the
-  checked switch thumb against its ring.
+  checked switch thumb against its ring, and `input` on `muted` (earlier themes that miss it are
+  recorded).
   Pairs that earlier themes miss are recorded and may not get worse.
 
 ### Changed
 
 - The theme distance rule: two hued primaries may be 20° of hue apart, instead of 30°, when
   the themes' `background` differs by at least 0.035 in OKLab, or their `foreground` differs
-  in tint by at least 0.02. Three pairs
-  pass under it and left the list of kept pairs: `cobalt` and `modern-neutral`, `jade` and
-  `sprout`, `spartan` and `walrus`.
-
+  in tint by at least 0.04. Two pairs
+  pass under it and left the list of kept pairs: `jade` and `sprout`, `spartan` and `walrus`.
 - The checked `Switch` has a 2px border in `primary-text` and a ring of the same colour round
   its thumb, and an invalid checked `Switch` has a gap inside its red border and a smaller
-  thumb. In every theme this shifts some faint edge pixels (135 to 184 per switch at 1x, each at most 11 of 255), so
-  adopters' pixel-comparison baselines for switches need updating.
+  thumb.
+  - A valid checked switch shifts some faint edge pixels in every theme (135 to 184 per
+    switch at 1x, each at most 11 of 255).
+  - An invalid checked switch changes visibly in every theme, on purpose: the gap and the
+    smaller thumb move about 308 to 388 pixels at 1x.
+  - Adopters' pixel-comparison baselines for switches need updating.
 
 No earlier theme's colours changed.
 

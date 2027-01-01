@@ -32,7 +32,7 @@ export const THRESHOLDS = {
 	hue: 30,
 	hueWithNeutrals: 20,
 	neutralsDelta: 0.035,
-	inkTint: 0.02,
+	inkTint: 0.04,
 	ab: 0.04,
 	neutralChroma: 0.04,
 	neutralTint: 0.02,
@@ -46,6 +46,11 @@ export const THRESHOLDS = {
  * gets smaller. Do not add a pair for a new theme: change the new theme instead.
  */
 export const CLOSE_PAIRS = [
+	{
+		themes: ["cobalt", "modern-neutral"],
+		light: { hue: 28.5, ab: 0.148 },
+		dark: { hue: 43.5, ab: 0.123 },
+	},
 	{
 		themes: ["jade", "spartan"],
 		light: { hue: 14, ab: 0.025 },

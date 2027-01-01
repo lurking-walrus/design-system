@@ -360,7 +360,7 @@ export function scoreStatus(tokens) {
  * `Checkbox` and the `Switch` track have no such fill, so they are blended over
  * the surface itself.
  */
-export function scoreControls(tokens) {
+export function scoreControls(tokens, gaps = {}) {
 	const color = (name) => {
 		const value = tokens.get(name);
 		if (value === undefined) throw new Error(`Control check needs a missing token: --${name}`);
@@ -378,6 +378,15 @@ export function scoreControls(tokens) {
 		...["card", "popover"].map((place) =>
 			score("unfilled", place, paintedOver(toSrgb(color(place)))),
 		),
+		// Controls on a `muted` panel, which earlier themes were not measured on.
+		...[
+			["filled", own],
+			["unfilled", toSrgb(color("muted"))],
+		].map(([control, under]) => {
+			const row = score(control, "muted", paintedOver(under));
+			const name = `${control} input on muted`;
+			return { control, ...gapRow(gaps, name, row.fg, row.bg, row.ratio, 3) };
+		}),
 	];
 }
 
@@ -394,20 +403,28 @@ export const KNOWN_GAPS = {
 		"hovered primary on card": 3.97,
 		"hovered destructive on background": 4.17,
 		"hovered destructive on card": 4.16,
+		"filled input on muted": 2.74,
+		"unfilled input on muted": 2.74,
 	},
 	"jade light": {
 		"hovered primary on card": 4.46,
 		"hovered destructive on background": 4.35,
 		"hovered destructive on card": 4.34,
+		"filled input on muted": 2.79,
+		"unfilled input on muted": 2.79,
 	},
 	"modern-neutral light": {
 		"hovered destructive on background": 4.34,
 		"hovered destructive on card": 4.34,
+		"filled input on muted": 2.75,
+		"unfilled input on muted": 2.75,
 	},
 	"modern-neutral dark": { "primary-text on accent": 3.34 },
 	"spartan light": {
 		"hovered destructive on background": 4.34,
 		"hovered destructive on card": 4.34,
+		"filled input on muted": 2.75,
+		"unfilled input on muted": 2.75,
 	},
 	"spartan dark": {
 		"primary-text on background": 3.72,
@@ -421,17 +438,39 @@ export const KNOWN_GAPS = {
 		"hovered primary on card": 4.19,
 		"hovered destructive on background": 3.95,
 		"hovered destructive on card": 3.95,
+		"filled input on muted": 2.78,
+		"unfilled input on muted": 2.78,
 	},
 	"sprout dark": {
 		"primary-text on accent": 3.62,
 		"hovered destructive on background": 4.46,
+		"filled input on muted": 2.84,
 	},
 	"walrus light": {
 		"hovered destructive on background": 4.43,
 		"hovered destructive on card": 4.4,
+		"filled input on muted": 2.76,
+		"unfilled input on muted": 2.76,
 	},
-	"warm light": { "primary-text on accent": 4.46, "hovered primary on card": 4.46 },
-	"warm dark": { "primary-text on accent": 4.09 },
+	"warm light": {
+		"primary-text on accent": 4.46,
+		"hovered primary on card": 4.46,
+		"filled input on muted": 2.76,
+		"unfilled input on muted": 2.76,
+	},
+	"warm dark": {
+		"primary-text on accent": 4.09,
+		"filled input on muted": 2.73,
+	},
+	"cobalt dark": {
+		"filled input on muted": 2.65,
+	},
+	"jade dark": {
+		"filled input on muted": 2.88,
+	},
+	"walrus dark": {
+		"filled input on muted": 2.67,
+	},
 };
 
 const required = (tokens, name) => {

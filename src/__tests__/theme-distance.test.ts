@@ -43,6 +43,7 @@ describe("the package's themes", () => {
 
 	it("allow existing pairs only: a new theme must meet the threshold", () => {
 		expect(CLOSE_PAIRS.map((pair) => pair.themes.join(" + "))).toEqual([
+			"cobalt + modern-neutral",
 			"jade + spartan",
 			"jade + walrus",
 			"spartan + sprout",
@@ -121,12 +122,50 @@ describe("hues 20 to 30 degrees apart", () => {
 		},
 	);
 
-	it("pass when the ink has another tint on the same ground", () => {
-		const second = with_(225, white);
-		for (const mode of [second.neutrals.light, second.neutrals.dark]) {
-			mode.foreground = "oklch(0.3 0.04 170)";
+	// Two inks of one lightness, `tint` apart in the a/b plane.
+	const inked = (tint: number) => {
+		const pair = { first: with_(200, white), second: with_(225, white) };
+		for (const [added, chroma] of [
+			[pair.first, 0],
+			[pair.second, tint],
+		] as const) {
+			for (const mode of [added.neutrals.light, added.neutrals.dark]) {
+				mode.foreground = `oklch(0.3 ${chroma} 170)`;
+			}
 		}
-		expect(checkDistances({ first: with_(200, white), second }, [])).toEqual([]);
+		return checkDistances(pair, []);
+	};
+
+	it("fail when the ink tints differ by just under the threshold", () => {
+		expect(inked(0.039)).toHaveLength(2);
+	});
+
+	it("pass when the ink tints differ by just over it, on the same ground", () => {
+		expect(inked(0.041)).toEqual([]);
+	});
+
+	it("fail for a copy of `warm` 21.6° away with an ink 0.021 more tinted", () => {
+		const warm = themePrimaries({ warm: readFileSync(join(THEMES_DIR, "warm.css"), "utf-8") })
+			.warm as ReturnType<typeof with_> | undefined;
+		if (!warm) throw new Error("no warm theme");
+		const turn = (value: string) =>
+			value.replace(/ ([\d.]+)\)$/, (_, hue) => ` ${(Number(hue) + 21.6).toFixed(2)})`);
+		const tint = (value: string) =>
+			value.replace(
+				/ ([\d.]+) ([\d.]+)\)$/,
+				(_, c, h) => ` ${(Number(c) + 0.021).toFixed(3)} ${h})`,
+			);
+		const copy = {
+			...warm,
+			light: turn(warm.light),
+			dark: turn(warm.dark),
+			neutrals: { ...warm.neutrals },
+		};
+		for (const mode of ["light", "dark"] as const) {
+			const neutrals = warm.neutrals[mode];
+			copy.neutrals[mode] = { ...neutrals, foreground: tint(neutrals.foreground) };
+		}
+		expect(checkDistances({ warm, copy }, [])).toHaveLength(2);
 	});
 
 	it("fail when the neutrals are the same", () => {

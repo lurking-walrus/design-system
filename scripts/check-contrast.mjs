@@ -88,7 +88,7 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			statusRows.push({ theme, mode, ...r });
 		}
-		for (const r of scoreControls(tokens)) {
+		for (const r of scoreControls(tokens, gaps)) {
 			if (!r.pass) failCount++;
 			controlRows.push({ theme, mode, ...r });
 		}
