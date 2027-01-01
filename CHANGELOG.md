@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.1] - 2026-12-31
+
+### Fixed
+
+- The label on `primary` is now at least 4.5:1 in every theme and mode. Two light themes
+  were under it, and their `primary` and `ring` are darker. Dark mode is unchanged.
+  - `modern-neutral` light: `oklch(0.585 0.233 277.1)` to `oklch(0.567 0.233 277.1)`
+    (label 4.38:1 to 4.69:1).
+  - `cobalt` light: `oklch(0.58 0.17 245)` to `oklch(0.537 0.17 240)` (label 4.03:1 to
+    4.69:1). The hue value moves so the painted colour keeps its hue. The `link` button
+    in this theme now passes 4.5:1 too.
+- The contrast check holds `primary-foreground` on `primary` to 4.5:1 instead of 3:1.
+
 ## [0.21.0] - 2026-12-31
 
 ### Changed

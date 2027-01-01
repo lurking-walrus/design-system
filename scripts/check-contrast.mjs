@@ -82,8 +82,7 @@ const header = `# Token contrast report
 WCAG contrast ratio for every foreground/background token pair defined in
 \`src/styles/themes/*.css\`, for every theme, in both \`:root\` (light) and
 \`.dark\`. \`min\` is the WCAG 2.1 AA threshold that pair is held to: 4.5:1 for
-text, including text on status fills. \`primary-foreground\` on \`primary\` is
-held to 3.0:1 only, because changing the brand colour is a separate decision.
+text, including text on status fills and on \`primary\`.
 Ratios are of the 8-bit colours a screen paints. Alert and navigation text are listed separately below. The same thresholds are asserted in CI by
 \`src/__tests__/theme-contrast.test.ts\`; this file is the recorded, re-checkable
 numbers behind that assertion, not a separate source of truth.
@@ -94,10 +93,7 @@ Regenerate after changing any theme's color tokens: \`node scripts/check-contras
 |---|---|---|---:|---:|---|
 `;
 
-const result = (r) => {
-	if (!r.pass) return "❌ fail";
-	return r.exempt && r.ratio < 4.5 ? "exempt (brand colour, owner decision)" : "✅ pass";
-};
+const result = (r) => (r.pass ? "✅ pass" : "❌ fail");
 
 const body = rows
 	.map(
@@ -198,8 +194,7 @@ const total =
 	avatarRows.length +
 	statusRows.length +
 	controlRows.length;
-const exempt = rows.filter((r) => r.exempt && r.pass && r.ratio < 4.5).length;
-const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold; ${exempt} of them are exempt from 4.5:1.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
+const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
 writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + controlSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);

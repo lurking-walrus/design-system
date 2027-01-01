@@ -25,7 +25,7 @@
 	--muted: oklch(0.95 0.012 245);
 	--muted-foreground: oklch(0.5 0.03 250);
 
-	--primary: oklch(0.58 0.17 245);
+	--primary: oklch(0.537 0.17 240);
 	--primary-foreground: oklch(0.99 0.01 240);
 
 	--secondary: oklch(0.94 0.016 245);
@@ -43,7 +43,7 @@
 
 	--border: oklch(0.9 0.012 245);
 	--input: oklch(0.657 0.012 245);
-	--ring: oklch(0.58 0.17 245);
+	--ring: oklch(0.537 0.17 240);
 
 	--radius: 0.375rem;
 	--radius-sm: calc(var(--radius) - 2px);
