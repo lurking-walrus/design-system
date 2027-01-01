@@ -12,6 +12,7 @@ import {
 	hoverClasses,
 	KNOWN_GAPS,
 	navClasses,
+	RING_APART,
 	scoreAlerts,
 	scoreAvatar,
 	scoreControls,
@@ -19,6 +20,7 @@ import {
 	scoreNav,
 	scorePrimaryText,
 	scoreRing,
+	scoreRingApart,
 	scoreStatus,
 	scoreStatusText,
 	scoreSwitch,
@@ -49,6 +51,7 @@ const navRows = [];
 const avatarRows = [];
 const statusRows = [];
 const controlRows = [];
+const apartRows = [];
 let failCount = 0;
 
 for (const file of themeFiles) {
@@ -94,6 +97,9 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			controlRows.push({ theme, mode, ...r });
 		}
+		const apart = scoreRingApart(tokens, gaps);
+		if (!apart.pass) failCount++;
+		apartRows.push({ theme, mode, ...apart });
 		for (const r of scoreNav(tokens, nav)) {
 			if (!r.pass) failCount++;
 			navRows.push({ theme, mode, ...r });
@@ -232,7 +238,23 @@ ${stateRows
 	)
 	.join("\n")}`;
 
-const known = stateRows.filter((r) => r.known && r.pass).length;
+const apartSection = `
+
+## Focus ring apart from the error colour
+
+The ΔE-OK (OKLab distance, not a contrast ratio) between \`ring\` and \`destructive\`, at
+least ${RING_APART}, so that a focused field never reads as an invalid one.
+
+| Theme | Mode | ΔE-OK | Min | Result |
+|---|---|---:|---:|---|
+${apartRows
+	.map(
+		(r) =>
+			`| ${r.theme} | ${r.mode} | ${r.ratio.toFixed(3)} | ${r.minRatio.toFixed(2)} | ${r.known && r.pass ? "known gap" : result(r)} |`,
+	)
+	.join("\n")}`;
+
+const known = [...stateRows, ...apartRows].filter((r) => r.known && r.pass).length;
 const total =
 	stateRows.length +
 	rows.length +
@@ -240,9 +262,10 @@ const total =
 	navRows.length +
 	avatarRows.length +
 	statusRows.length +
-	controlRows.length;
+	controlRows.length +
+	apartRows.length;
 const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold, apart from ${known} known gaps.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
-writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + controlSection + stateSection + footer);
+writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + controlSection + stateSection + apartSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
 if (failCount > 0) process.exitCode = 1;

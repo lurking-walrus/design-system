@@ -4,7 +4,9 @@
 //
 // Shared by scripts/theme-distance.mjs (`pnpm themes:distance`) and
 // src/__tests__/theme-distance.test.ts, which is what gates CI.
-import { oklchToLinearSrgb, parseOklch, tokensInBlock } from "./color-contrast.mjs";
+import { paintedColor, tokensInBlock } from "./color-contrast.mjs";
+
+export { paintedColor };
 
 export const MODES = [
 	["light", ":root"],
@@ -67,21 +69,6 @@ export const CLOSE_PAIRS = [
 		dark: { hue: 17.4, ab: 0.06 },
 	},
 ];
-
-const clamp01 = (v) => Math.min(1, Math.max(0, v));
-
-/** The colour as painted (clipped to sRGB), back in OKLab, with its chroma and hue. */
-export function paintedColor(value) {
-	const { r, g, b } = oklchToLinearSrgb(parseOklch(value));
-	const [lr, lg, lb] = [r, g, b].map(clamp01);
-	const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-	const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-	const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
-	const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
-	const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-	const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-	return { l: L, a: A, b: B, c: Math.hypot(A, B), h: (Math.atan2(B, A) * 180) / Math.PI };
-}
 
 const round = (value, places) => Number(value.toFixed(places));
 

@@ -78,6 +78,19 @@ export function contrastRatio(oklchA, oklchB) {
 
 // Browsers blend translucent colors on the gamma-encoded sRGB values, so the
 // compositing below happens there and luminance is linearized again after.
+/** The colour as painted (clipped to sRGB), back in OKLab, with its chroma and hue. */
+export function paintedColor(value) {
+	const { r, g, b } = oklchToLinearSrgb(parseOklch(value));
+	const [lr, lg, lb] = [r, g, b].map(clamp01);
+	const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+	const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+	const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+	const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+	const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+	const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+	return { l: L, a: A, b: B, c: Math.hypot(A, B), h: (Math.atan2(B, A) * 180) / Math.PI };
+}
+
 const encodeSrgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
 const decodeSrgb = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 
@@ -396,7 +409,7 @@ export function scoreControls(tokens, gaps = {}) {
  * Pairs that were under their threshold when they were first measured. They are kept: the
  * check fails if one gets worse, or if it now passes and is still listed. Never add a new
  * theme here, except when a new check finds a gap in a theme that already exists: change a
- * new theme instead. `paper` has none.
+ * new theme instead. "ring apart from destructive" records a ΔE-OK, not a contrast ratio.
  */
 export const KNOWN_GAPS = {
 	"cobalt light": {
@@ -486,6 +499,7 @@ export const KNOWN_GAPS = {
 		"warning on accent": 2.67,
 	},
 	"warm light": {
+		"ring apart from destructive": 0.11,
 		"primary-text on accent": 4.46,
 		"hovered primary on card": 4.46,
 		"filled input on muted": 2.76,
@@ -536,6 +550,9 @@ export const KNOWN_GAPS = {
 	"plum dark": {
 		"filled input on secondary": 2.8,
 		"destructive on accent": 4.15,
+	},
+	"paper dark": {
+		"ring apart from destructive": 0.14,
 	},
 	"coral light": {
 		"warning on accent": 2.78,
@@ -645,4 +662,20 @@ export function scoreHover(tokens, fills, gaps = {}) {
 			);
 		}),
 	);
+}
+
+/** The smallest ΔE-OK between `--ring` and `--destructive`: closer, and focus reads as an error. */
+export const RING_APART = 0.15;
+
+/** How far the focus ring is from the error colour. `ratio` is the ΔE-OK, not a contrast. */
+export function scoreRingApart(tokens, gaps = {}) {
+	const painted = (name) => {
+		const value = tokens.get(name);
+		if (value === undefined) throw new Error(`Ring check needs a missing token: --${name}`);
+		return paintedColor(value);
+	};
+	const p = painted("ring");
+	const q = painted("destructive");
+	const delta = Math.hypot(p.l - q.l, p.a - q.a, p.b - q.b);
+	return gapRow(gaps, "ring apart from destructive", "ring", "destructive", delta, RING_APART);
 }

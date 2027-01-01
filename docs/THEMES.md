@@ -33,7 +33,7 @@ falls short, it is listed under [known exceptions](#known-exceptions).
   `link` button, the border of a checked checkbox and of a checked switch, and the ring round
   a checked switch's thumb. It is
   `var(--primary)` unless a theme's fill is too light to read, as in `coral` and `lime` in
-  light; those set `ring` to the same value.
+  light. `ring` is usually the brand too; `coral` draws it in ink, because its brand as text is a red.
 - **Status colours mean the same everywhere**: `destructive` is red, `success` green,
   `warning` amber. Colour is never the only signal
   ([UI standard 2.6](./UI-STANDARD.md#2-colour-and-contrast)).
@@ -49,7 +49,8 @@ falls short, it is listed under [known exceptions](#known-exceptions).
 
   Themes that were under a floor when it was first measured are listed in `KNOWN_GAPS`
   in `scripts/lib/color-contrast.mjs`; they may not get worse, and no new theme is added.
-- **Focus** is a solid 2px `ring`, at least 3:1 on `background` and `card`.
+- **Focus** is a solid 2px `ring`, at least 3:1 on `background` and `card`, and at least 0.15
+  ΔE-OK from `destructive`, so that a focused field never reads as an invalid one.
 - **Dark mode is designed, not inverted**: a dark background, `card` and `popover` lighter
   than it, and `primary` lighter than in light mode, in the same hue family.
 - **States are built from the tokens** by the components, so they match in every theme:
@@ -73,6 +74,7 @@ There are no `info`, chart or sidebar tokens.
 |---|---|
 | `cobalt` light, `spartan` dark, `sprout`, `warm`, `modern-neutral` dark | `primary-text` is under 4.5:1 on some surfaces. |
 | `cobalt`, `jade`, `sprout`, `warm` (light) | The label of a hovered `primary` button is under 4.5:1. |
+| `warm` light, `paper` dark | `ring` is under 0.15 ΔE-OK from `destructive`. |
 | All | The `Label` of a disabled control is 70% opacity, not 50%. |
 | Older themes | Hovered `destructive` button text, and status colours as words, are under 4.5:1. See [known gaps](./UI-STANDARD.md#11-known-gaps-in-the-library-today). |
 | `sprout` | A second hue: `accent` is a sand colour. |
