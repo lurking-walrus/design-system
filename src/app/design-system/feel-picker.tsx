@@ -36,6 +36,7 @@ export const FEELS: Feel[] = [
 	{ id: "walrus", label: "Walrus" },
 	{ id: "plum", label: "Plum" },
 	{ id: "paper", label: "Paper" },
+	{ id: "lime", label: "Lime" },
 ];
 
 const DEFAULT_FEEL = "modern-neutral";

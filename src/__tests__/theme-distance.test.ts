@@ -12,7 +12,10 @@ import {
 	checkDistances,
 	comparePrimaries,
 	distanceTable,
+	freeHues,
+	freeHueTable,
 	themePrimaries,
+	withFreeHues,
 	withTable,
 } from "../../scripts/lib/theme-distance.mjs";
 
@@ -54,6 +57,9 @@ describe("the package's themes", () => {
 		expect(doc, "run `pnpm themes:distance --write`").toBe(
 			withTable(doc, distanceTable(primaries, CLOSE_PAIRS)),
 		);
+		expect(doc, "run `pnpm themes:distance --write`").toBe(
+			withFreeHues(doc, freeHueTable(primaries)),
+		);
 	});
 });
 
@@ -86,6 +92,16 @@ describe("a new theme", () => {
 	it("measures hue the short way round the circle", () => {
 		const result = comparePrimaries("oklch(0.55 0.1 350)", "oklch(0.55 0.1 10)");
 		expect(result.hue).toBeCloseTo(20, 0);
+	});
+});
+
+describe("free hues", () => {
+	it("leaves out everything within 30 degrees of a theme in that mode", () => {
+		const free = freeHues({ blue: theme("oklch(0.55 0.1 200)") });
+		expect(free.both).toHaveLength(2);
+		const [below, above] = free.both;
+		expect(below?.[1]).toBeLessThanOrEqual(171);
+		expect(above?.[0]).toBeGreaterThanOrEqual(229);
 	});
 });
 

@@ -351,6 +351,7 @@ one may vary and how to add one.
 | Walrus | `@kornorg/design-system/themes/walrus.css` | Tusk-ivory ground, sea-ink text, deep teal primary (glacial in dark), 10px radius — a cold-water look |
 | Plum | `@kornorg/design-system/themes/plum.css` | Violet-tinted neutral greys, violet-purple accent, 8px radius |
 | Paper | `@kornorg/design-system/themes/paper.css` | Warm paper neutrals, burgundy primary (rose in dark), 10px radius |
+| Lime | `@kornorg/design-system/themes/lime.css` | Warm-green-tinted neutral greys, lime accent (deep in light, bright in dark), 8px radius |
 
 `@kornorg/design-system/styles.css` re-exports Modern Neutral as the default. Some
 feels also have their own Claude Design project (see `.design-sync/NOTES.md` for which).

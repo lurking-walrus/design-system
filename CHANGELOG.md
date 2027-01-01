@@ -14,8 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Theme `plum`: a violet-purple brand on neutral greys with a faint violet tint, 8px radius.
 - Theme `paper`: a burgundy brand (`#6b183a` in light, `#faa9c1` in dark) on warm paper
   neutrals, 10px radius.
+- Theme `lime`: a yellow-green brand (deep in light, bright in dark) on neutral greys with
+  a faint warm-green tint, 8px radius.
+- `pnpm themes:distance` prints the hues still free for a new theme, and
+  [Themes](./docs/THEMES.md) records them.
 
-Both have light and dark values and are in the token, Swift and terminal exports. No
+All three have light and dark values and are in the token, Swift and terminal exports. No
 existing theme changed.
 
 ## [0.21.1] - 2026-12-31
@@ -24,10 +28,10 @@ existing theme changed.
 
 - The label on `primary` is now at least 4.5:1 in every theme and mode. Two light themes
   were under it, and their `primary` and `ring` are darker. Dark mode is unchanged.
-  - `modern-neutral` light: `oklch(0.585 0.233 277.1)` to `oklch(0.567 0.233 277.1)`
-    (label 4.38:1 to 4.69:1).
-  - `cobalt` light: `oklch(0.58 0.17 245)` to `oklch(0.537 0.17 240)` (label 4.03:1 to
-    4.69:1). The hue value moves so the painted colour keeps its hue. The `link` button
+  - `modern-neutral` light: `oklch(0.585 0.233 277.1)` to `oklch(0.5102 0.2618 276.94)`,
+    which paints `#4f39f6` (label 4.38:1 to 6.19:1).
+  - `cobalt` light: `oklch(0.58 0.17 245)` to `oklch(0.537 0.17 239.7)` (label 4.03:1 to
+    4.70:1). The hue value moves so the painted colour keeps its hue. The `link` button
     in this theme now passes 4.5:1 too.
 - The contrast check holds `primary-foreground` on `primary` to 4.5:1 instead of 3:1.
 

@@ -1,0 +1,91 @@
+/* Lime — a yellow-green brand on neutral greys with a faint warm-green tint, 8px radius. */
+@import "../base.css";
+@import "../fonts.css";
+
+:root {
+	--background: oklch(0.994 0.003 118);
+	--foreground: oklch(0.23 0.018 125);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.23 0.018 125);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.23 0.018 125);
+
+	--muted: oklch(0.963 0.008 118);
+	--muted-foreground: oklch(0.51 0.022 122);
+
+	--primary: oklch(0.505 0.115 118);
+	--primary-foreground: oklch(0.99 0.008 120);
+
+	--secondary: oklch(0.953 0.012 118);
+	--secondary-foreground: oklch(0.23 0.018 125);
+
+	--accent: oklch(0.943 0.022 118);
+	--accent-foreground: oklch(0.23 0.018 125);
+
+	--destructive: oklch(0.54 0.21 27);
+	--destructive-foreground: oklch(0.99 0.008 120);
+	--success: oklch(0.51 0.115 162);
+	--success-foreground: oklch(0.99 0.008 120);
+	--warning: oklch(0.655 0.137 68);
+	--warning-foreground: oklch(0.23 0.018 125);
+
+	--border: oklch(0.912 0.012 118);
+	--input: oklch(0.645 0.018 120);
+	--ring: oklch(0.505 0.115 118);
+	--overlay: oklch(0.23 0.018 125 / 0.5);
+
+	--radius: 0.5rem;
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	--shadow-xs: 0 1px 2px 0 oklch(0.23 0.018 125 / 0.05);
+	--shadow-sm: 0 1px 3px 0 oklch(0.23 0.018 125 / 0.1), 0 1px 2px -1px oklch(0.23 0.018 125 / 0.1);
+	--shadow-md:
+		0 4px 6px -1px oklch(0.23 0.018 125 / 0.1), 0 2px 4px -2px oklch(0.23 0.018 125 / 0.1);
+	--shadow-lg:
+		0 10px 15px -3px oklch(0.23 0.018 125 / 0.1), 0 4px 6px -4px oklch(0.23 0.018 125 / 0.1);
+
+	--font-geist-sans:
+		"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+.dark {
+	--background: oklch(0.2 0.014 125);
+	--foreground: oklch(0.975 0.006 118);
+	--card: oklch(0.255 0.017 125);
+	--card-foreground: oklch(0.975 0.006 118);
+	--popover: oklch(0.255 0.017 125);
+	--popover-foreground: oklch(0.975 0.006 118);
+
+	--muted: oklch(0.265 0.017 125);
+	--muted-foreground: oklch(0.72 0.022 120);
+
+	--primary: oklch(0.84 0.18 118);
+	--primary-foreground: oklch(0.2 0.014 125);
+
+	--secondary: oklch(0.29 0.02 125);
+	--secondary-foreground: oklch(0.975 0.006 118);
+
+	--accent: oklch(0.35 0.03 125);
+	--accent-foreground: oklch(0.975 0.006 118);
+
+	--destructive: oklch(0.71 0.17 23);
+	--destructive-foreground: oklch(0.2 0.014 125);
+	--success: oklch(0.72 0.16 162);
+	--success-foreground: oklch(0.2 0.014 125);
+	--warning: oklch(0.81 0.16 75);
+	--warning-foreground: oklch(0.2 0.014 125);
+
+	--border: oklch(1 0 0 / 0.1);
+	--input: oklch(1 0 0 / 0.375);
+	--ring: oklch(0.84 0.18 118);
+	--overlay: oklch(0 0 0 / 0.7);
+
+	--shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+	--shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.4), 0 1px 2px -1px oklch(0 0 0 / 0.4);
+	--shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.4), 0 2px 4px -2px oklch(0 0 0 / 0.4);
+	--shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.5), 0 4px 6px -4px oklch(0 0 0 / 0.5);
+}

@@ -66,7 +66,7 @@ There are no `info`, chart or sidebar tokens.
 | `sprout` | A second hue: `accent` is a sand colour. |
 | `walrus` | Cool `secondary` and `accent` on warm neutrals in light mode. |
 | `cobalt`, `walrus`, `warm` | The dark `primary` turns 10° to 20° in hue from the light one. |
-| `warm`, `spartan`, `sprout`, `jade`, `paper` | The brand hue is near a status hue (amber, green or red), so the words or icon must carry the status. |
+| `warm`, `spartan`, `sprout`, `jade`, `paper`, `lime` | The brand hue is near a status hue (amber, green or red), so the words or icon must carry the status. |
 
 ## How distinct a new theme must be
 
@@ -108,38 +108,64 @@ neutrals, radius or fonts, so compare the showcase too.
 | spartan | sprout | 14.0° / 0.041 | 17.4° / 0.060 | kept |
 | spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | kept |
 | jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | kept |
-| cobalt | modern-neutral | 28.5° / 0.124 | 43.5° / 0.123 | kept |
-| modern-neutral | plum | 30.9° / 0.120 | 31.0° / 0.091 | distinct |
-| cobalt | walrus | 32.3° / 0.093 | 38.5° / 0.096 | distinct |
+| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | kept |
+| modern-neutral | plum | 31.1° / 0.137 | 31.0° / 0.091 | distinct |
+| cobalt | walrus | 32.2° / 0.093 | 38.5° / 0.096 | distinct |
+| lime | sprout | 38.0° / 0.073 | 34.0° / 0.101 | distinct |
 | sprout | walrus | 60.3° / 0.098 | 43.0° / 0.094 | distinct |
 | paper | warm | 49.0° / 0.110 | 61.8° / 0.131 | distinct |
-| cobalt | jade | 64.6° / 0.138 | 51.5° / 0.119 | distinct |
+| lime | spartan | 52.0° / 0.091 | 51.4° / 0.143 | distinct |
+| cobalt | jade | 64.5° / 0.137 | 51.5° / 0.119 | distinct |
 | paper | plum | 52.4° / 0.159 | 52.2° / 0.126 | distinct |
-| cobalt | plum | 59.4° / 0.179 | 74.5° / 0.188 | distinct |
-| modern-neutral | walrus | 60.8° / 0.206 | 82.0° / 0.188 | distinct |
-| cobalt | spartan | 78.6° / 0.154 | 64.1° / 0.137 | distinct |
-| cobalt | sprout | 92.6° / 0.189 | 81.5° / 0.188 | distinct |
-| modern-neutral | paper | 83.3° / 0.249 | 83.2° / 0.192 | distinct |
+| lime | warm | 68.6° / 0.146 | 56.0° / 0.156 | distinct |
+| cobalt | plum | 59.5° / 0.179 | 74.5° / 0.188 | distinct |
+| modern-neutral | walrus | 60.6° / 0.233 | 82.0° / 0.188 | distinct |
+| jade | lime | 66.0° / 0.113 | 64.0° / 0.166 | distinct |
+| cobalt | spartan | 78.5° / 0.153 | 64.1° / 0.137 | distinct |
+| lime | walrus | 98.3° / 0.150 | 77.0° / 0.184 | distinct |
+| cobalt | sprout | 92.5° / 0.189 | 81.5° / 0.188 | distinct |
+| modern-neutral | paper | 83.5° / 0.275 | 83.2° / 0.192 | distinct |
 | sprout | warm | 106.6° / 0.201 | 90.0° / 0.200 | distinct |
 | plum | walrus | 91.7° / 0.218 | 113.0° / 0.216 | distinct |
-| jade | modern-neutral | 93.1° / 0.253 | 95.0° / 0.219 | distinct |
+| jade | modern-neutral | 92.9° / 0.280 | 95.0° / 0.219 | distinct |
 | plum | warm | 101.4° / 0.267 | 114.0° / 0.256 | distinct |
-| modern-neutral | spartan | 107.1° / 0.264 | 107.6° / 0.219 | distinct |
+| modern-neutral | spartan | 106.9° / 0.292 | 107.6° / 0.219 | distinct |
 | spartan | warm | 120.6° / 0.189 | 107.4° / 0.191 | distinct |
-| cobalt | paper | 111.8° / 0.224 | 126.8° / 0.224 | distinct |
+| cobalt | paper | 112.0° / 0.224 | 126.8° / 0.224 | distinct |
+| cobalt | lime | 130.5° / 0.241 | 115.5° / 0.280 | distinct |
+| lime | paper | 117.6° / 0.200 | 117.8° / 0.243 | distinct |
 | jade | warm | 134.6° / 0.213 | 120.0° / 0.226 | distinct |
-| modern-neutral | sprout | 121.1° / 0.303 | 125.0° / 0.279 | distinct |
+| modern-neutral | sprout | 120.9° / 0.331 | 125.0° / 0.279 | distinct |
 | jade | plum | 124.0° / 0.260 | 126.0° / 0.246 | distinct |
-| modern-neutral | warm | 132.3° / 0.345 | 145.0° / 0.307 | distinct |
+| modern-neutral | warm | 132.5° / 0.372 | 145.0° / 0.307 | distinct |
 | walrus | warm | 166.9° / 0.221 | 133.0° / 0.221 | distinct |
 | plum | spartan | 138.0° / 0.259 | 138.6° / 0.233 | distinct |
 | paper | walrus | 144.1° / 0.191 | 165.2° / 0.193 | distinct |
 | paper | sprout | 155.6° / 0.222 | 151.8° / 0.230 | distinct |
 | plum | sprout | 152.0° / 0.300 | 156.0° / 0.292 | distinct |
-| cobalt | warm | 160.8° / 0.288 | 171.5° / 0.294 | distinct |
+| lime | modern-neutral | 158.9° / 0.371 | 159.0° / 0.350 | distinct |
+| cobalt | warm | 161.0° / 0.288 | 171.5° / 0.294 | distinct |
 | paper | spartan | 169.6° / 0.192 | 169.2° / 0.187 | distinct |
+| lime | plum | 170.0° / 0.314 | 170.0° / 0.339 | distinct |
 | jade | paper | 176.4° / 0.207 | 178.2° / 0.214 | distinct |
 <!-- theme-distance:end -->
+
+## Room left on the wheel
+
+The OKLCH hues where a new hued `primary` would be 30° from every theme, as the check
+measures them. `pnpm themes:distance --write` updates the table.
+
+<!-- theme-free-hues:start -->
+| Mode | Free hues for a new hued theme |
+|---|---|
+| Light | 80° to 88° |
+| Dark | 31° to 32° |
+| Both | none |
+<!-- theme-free-hues:end -->
+
+A hue that is free in only one mode needs a theme whose light and dark hues differ. Outside
+these ranges a new theme must be neutral, or wait for the rule to change. Do not add to the
+kept pairs and do not recolour a theme to make room.
 
 ## How to add a theme
 

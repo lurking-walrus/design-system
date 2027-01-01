@@ -39,7 +39,7 @@ export const THRESHOLDS = {
 export const CLOSE_PAIRS = [
 	{
 		themes: ["cobalt", "modern-neutral"],
-		light: { hue: 28.5, ab: 0.124 },
+		light: { hue: 28.5, ab: 0.148 },
 		dark: { hue: 43.5, ab: 0.123 },
 	},
 	{
@@ -202,6 +202,61 @@ export function distanceTable(primaries, closePairs = CLOSE_PAIRS) {
 		"|---|---|---|---|---|",
 		...rows,
 	].join("\n");
+}
+
+/**
+ * The whole-degree OKLCH hues at which a hued primary would still be `hue` away from every
+ * hued theme, in one mode, as `[from, to]` ranges. Chroma decides the a/b distance, so a
+ * quiet colour inside a range can still fail.
+ */
+function freeHueList(primaries, mode, thresholds) {
+	const taken = Object.values(primaries)
+		.map((primary) => paintedColor(primary[mode]))
+		.filter((color) => color.c >= thresholds.neutralChroma);
+	return Array.from({ length: 360 }, (_, hue) => hue).filter((hue) =>
+		taken.every((color) => {
+			const turn = Math.abs(hue - color.h) % 360;
+			return round(Math.min(turn, 360 - turn), 1) >= thresholds.hue;
+		}),
+	);
+}
+
+function ranges(hues) {
+	const found = [];
+	for (const hue of hues) {
+		const last = found.at(-1);
+		if (last && last[1] === hue - 1) last[1] = hue;
+		else found.push([hue, hue]);
+	}
+	return found;
+}
+
+/** The free hues in light, in dark and in both, as `[from, to]` ranges. */
+export function freeHues(primaries, thresholds = THRESHOLDS) {
+	const [light, dark] = MODES.map(([mode]) => freeHueList(primaries, mode, thresholds));
+	const both = light.filter((hue) => dark.includes(hue));
+	return { light: ranges(light), dark: ranges(dark), both: ranges(both) };
+}
+
+/** The free hues as a Markdown table. */
+export function freeHueTable(primaries) {
+	const text = (found) => found.map(([from, to]) => `${from}° to ${to}°`).join(", ") || "none";
+	const free = freeHues(primaries);
+	return [
+		"| Mode | Free hues for a new hued theme |",
+		"|---|---|",
+		`| Light | ${text(free.light)} |`,
+		`| Dark | ${text(free.dark)} |`,
+		`| Both | ${text(free.both)} |`,
+	].join("\n");
+}
+
+const FREE = /(<!-- theme-free-hues:start -->\n)[\s\S]*?(\n<!-- theme-free-hues:end -->)/;
+
+/** `doc` with the free-hue table between its markers replaced. */
+export function withFreeHues(doc, table) {
+	if (!FREE.test(doc)) throw new Error("No theme-free-hues markers found");
+	return doc.replace(FREE, (_, start, end) => `${start}${table}${end}`);
 }
 
 const TABLE = /(<!-- theme-distance:start -->\n)[\s\S]*?(\n<!-- theme-distance:end -->)/;

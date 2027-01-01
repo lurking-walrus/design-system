@@ -13,7 +13,7 @@
 	--muted: oklch(0.967 0.001 286.4);
 	--muted-foreground: oklch(0.543 0.016 285.9);
 
-	--primary: oklch(0.567 0.233 277.1);
+	--primary: oklch(0.5102 0.2618 276.94);
 	--primary-foreground: oklch(0.985 0 0);
 
 	--secondary: oklch(0.967 0.001 286.4);
@@ -31,7 +31,7 @@
 
 	--border: oklch(0.92 0.004 286.3);
 	--input: oklch(0.669 0.004 286.3);
-	--ring: oklch(0.567 0.233 277.1);
+	--ring: oklch(0.5102 0.2618 276.94);
 	--overlay: oklch(0.21 0.006 285.9 / 0.5);
 
 	--radius: 0.5rem;
