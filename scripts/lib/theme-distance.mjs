@@ -43,17 +43,17 @@ export const CLOSE_PAIRS = [
 		dark: { hue: 43.5, ab: 0.123 },
 	},
 	{
-		themes: ["gestplate", "spartan"],
+		themes: ["jade", "spartan"],
 		light: { hue: 14, ab: 0.025 },
 		dark: { hue: 12.6, ab: 0.035 },
 	},
 	{
-		themes: ["gestplate", "sprout"],
+		themes: ["jade", "sprout"],
 		light: { hue: 28, ab: 0.051 },
 		dark: { hue: 30, ab: 0.069 },
 	},
 	{
-		themes: ["gestplate", "walrus"],
+		themes: ["jade", "walrus"],
 		light: { hue: 32.3, ab: 0.047 },
 		dark: { hue: 13, ab: 0.031 },
 	},

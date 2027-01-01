@@ -41,9 +41,9 @@ describe("the package's themes", () => {
 	it("allow existing pairs only: a new theme must meet the threshold", () => {
 		expect(CLOSE_PAIRS.map((pair) => pair.themes.join(" + "))).toEqual([
 			"cobalt + modern-neutral",
-			"gestplate + spartan",
-			"gestplate + sprout",
-			"gestplate + walrus",
+			"jade + spartan",
+			"jade + sprout",
+			"jade + walrus",
 			"spartan + sprout",
 			"spartan + walrus",
 		]);

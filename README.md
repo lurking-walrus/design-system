@@ -347,7 +347,7 @@ one may vary and how to add one.
 | Modern Neutral | `@kornorg/design-system/themes/modern-neutral.css` | Zinc neutrals, indigo accent, 8px radius |
 | Cobalt | `@kornorg/design-system/themes/cobalt.css` | Dark-first studio look, electric cobalt-blue accent, 6px radius |
 | Spartan | `@kornorg/design-system/themes/spartan.css` | Zinc neutrals with a green accent (#18453B), 8px radius |
-| GestPlate | `@kornorg/design-system/themes/gestplate.css` | Warm-stone neutrals, teal accent, amber warmth, 8px radius — for health/wellness |
+| Jade | `@kornorg/design-system/themes/jade.css` | Warm-stone neutrals, teal accent, amber warmth, 8px radius |
 | Sprout | `@kornorg/design-system/themes/sprout.css` | Warm cream ground, fresh spring-green primary, sunny sand accent, generous 16px radius — friendly and rounded |
 | Warm | `@kornorg/design-system/themes/warm.css` | Cream and clay neutrals, toasted-amber primary, golden warning, 10px radius — a hearth-lit look |
 | Walrus | `@kornorg/design-system/themes/walrus.css` | Tusk-ivory ground, sea-ink text, deep teal primary (glacial in dark), 10px radius — a cold-water look |

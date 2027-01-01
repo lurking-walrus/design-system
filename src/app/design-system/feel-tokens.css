@@ -188,8 +188,8 @@
 	--shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.5), 0 4px 6px -4px oklch(0 0 0 / 0.5);
 }
 
-/* GestPlate */
-[data-feel="gestplate"] {
+/* Jade */
+[data-feel="jade"] {
 	--background: oklch(0.985 0.004 84); /* warm off-white paper */
 	--foreground: oklch(0.235 0.006 75); /* warm near-black */
 	--card: oklch(1 0 0);
@@ -239,7 +239,7 @@
 	--font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
 
-[data-feel="gestplate"].dark {
+[data-feel="jade"].dark {
 	--background: oklch(0.19 0.006 170); /* calm teal-tinted dark */
 	--foreground: oklch(0.915 0.004 80);
 	--card: oklch(0.235 0.006 170);
