@@ -125,10 +125,18 @@ export const TOKEN_PAIRS = [
 	{ fg: "warning-foreground", bg: "warning", minRatio: 4.5 },
 ];
 
-/** Extract the `--token-name: oklch(...)` declarations from one `selector { ... }` block. */
+/**
+ * Extract the `--token-name: oklch(...)` declarations from one `selector { ... }` block.
+ * Commented-out CSS does not count, and a second block for the same selector is an
+ * error: the browser would apply it, and the checks would not see it.
+ */
 export function tokensInBlock(css, selector) {
-	const blockMatch = css.match(new RegExp(`${selector}\\s*{([^}]*)}`));
-	const block = blockMatch?.[1];
+	const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+	const blocks = [...code.matchAll(new RegExp(`${selector}\\s*{([^}]*)}`, "g"))];
+	if (blocks.length > 1) {
+		throw new Error(`More than one \`${selector} { ... }\` block`);
+	}
+	const block = blocks[0]?.[1];
 	if (block === undefined) {
 		throw new Error(`No \`${selector} { ... }\` block found`);
 	}

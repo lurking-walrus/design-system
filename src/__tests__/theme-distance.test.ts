@@ -1,0 +1,163 @@
+// @vitest-environment node
+//
+// One product, one theme (docs/THEMES.md): a new theme must be visibly unlike
+// every theme already here. The real themes are checked first, then the rules
+// on made-up colours.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { tokensInBlock } from "../../scripts/lib/color-contrast.mjs";
+import {
+	CLOSE_PAIRS,
+	checkDistances,
+	comparePrimaries,
+	distanceTable,
+	themePrimaries,
+	withTable,
+} from "../../scripts/lib/theme-distance.mjs";
+
+const THEMES_DIR = join(__dirname, "../styles/themes");
+const primaries = themePrimaries(
+	Object.fromEntries(
+		readdirSync(THEMES_DIR)
+			.filter((file) => file.endsWith(".css"))
+			.map((file) => [file.slice(0, -4), readFileSync(join(THEMES_DIR, file), "utf-8")]),
+	),
+);
+
+/** A theme whose primary is the same in light and dark unless `dark` is given. */
+const theme = (light: string, dark = light) => ({ light, dark });
+const blue = theme("oklch(0.55 0.15 250)");
+
+describe("the package's themes", () => {
+	it("are distinct, or a recorded close pair that has not got closer", () => {
+		expect(checkDistances(primaries)).toEqual([]);
+	});
+
+	it("would fail without the recorded close pairs", () => {
+		expect(checkDistances(primaries, []).length).toBeGreaterThan(0);
+	});
+
+	it("allow existing pairs only: a new theme must meet the threshold", () => {
+		expect(CLOSE_PAIRS.map((pair) => pair.themes.join(" + "))).toEqual([
+			"cobalt + modern-neutral",
+			"gestplate + spartan",
+			"gestplate + sprout",
+			"gestplate + walrus",
+			"spartan + sprout",
+			"spartan + walrus",
+		]);
+	});
+
+	it("have their current table in docs/THEMES.md", () => {
+		const doc = readFileSync(join(__dirname, "../../docs/THEMES.md"), "utf-8");
+		expect(doc, "run `pnpm themes:distance --write`").toBe(
+			withTable(doc, distanceTable(primaries, CLOSE_PAIRS)),
+		);
+	});
+});
+
+describe("a new theme", () => {
+	const check = (added: { light: string; dark: string }) => checkDistances({ blue, added }, []);
+
+	it("fails when its primary is close to an existing one", () => {
+		expect(check(theme("oklch(0.55 0.15 262)"))).toHaveLength(2);
+	});
+
+	it("fails when only the lightness differs", () => {
+		expect(check(theme("oklch(0.75 0.13 250)"))).not.toEqual([]);
+	});
+
+	it("passes when its primary is far from every existing one", () => {
+		expect(check(theme("oklch(0.55 0.15 330)"))).toEqual([]);
+	});
+
+	it("fails when it is close in one mode only", () => {
+		const problems = check(theme("oklch(0.55 0.15 330)", "oklch(0.7 0.15 255)"));
+		expect(problems).toEqual([expect.stringContaining("(dark)")]);
+	});
+
+	it("fails when both are too quiet for their hues to look different", () => {
+		const first = "oklch(0.5 0.05 200)";
+		const second = "oklch(0.5 0.05 235)";
+		expect(comparePrimaries(first, second)).toMatchObject({ distinct: false });
+	});
+
+	it("measures hue the short way round the circle", () => {
+		const result = comparePrimaries("oklch(0.55 0.1 350)", "oklch(0.55 0.1 10)");
+		expect(result.hue).toBeCloseTo(20, 0);
+	});
+});
+
+describe("neutral primaries", () => {
+	const ink = theme("oklch(0.25 0.01 280)", "oklch(0.92 0.005 280)");
+
+	it("are distinct from a hued one", () => {
+		expect(checkDistances({ blue, ink }, [])).toEqual([]);
+	});
+
+	const quiet = theme("oklch(0.5 0.073 170)");
+
+	it("fail as a near-neutral copy of a quiet hued one", () => {
+		const copy = theme("oklch(0.5 0.039 170)");
+		expect(checkDistances({ quiet, copy }, [])).toHaveLength(2);
+	});
+
+	it("fail as a greyed copy of a saturated one that still shows its hue", () => {
+		const copy = theme("oklch(0.55 0.03 250)");
+		expect(checkDistances({ blue, copy }, [])).toHaveLength(2);
+	});
+
+	it("cannot get past the check by crossing the neutral chroma limit", () => {
+		expect(comparePrimaries("oklch(0.5 0.039 170)", "oklch(0.5 0.041 170)")).toMatchObject({
+			distinct: false,
+		});
+	});
+
+	it("allow no second neutral of similar lightness, whatever its tint", () => {
+		const other = theme("oklch(0.3 0.02 60)", "oklch(0.9 0.01 60)");
+		expect(checkDistances({ ink, other }, [])).toHaveLength(2);
+	});
+
+	it("allow a second neutral that is clearly lighter or darker", () => {
+		const other = theme("oklch(0.6 0.01 60)", "oklch(0.6 0.01 60)");
+		expect(checkDistances({ ink, other }, [])).toEqual([]);
+	});
+});
+
+describe("the close-pair allowlist", () => {
+	const pairOf = (hue: number) => ({ blue, near: theme(`oklch(0.55 0.15 ${hue})`) });
+	const { hue = 0, ab = 0 } = comparePrimaries(blue.light, pairOf(270).near.light);
+	const record = [{ themes: ["near", "blue"], light: { hue, ab }, dark: { hue, ab } }];
+
+	it("keeps a pair as close as recorded, or further apart", () => {
+		expect(checkDistances(pairOf(270), record)).toEqual([]);
+		expect(checkDistances(pairOf(275), record)).toEqual([]);
+	});
+
+	it("fails when the pair gets closer", () => {
+		expect(checkDistances(pairOf(265), record)).toContainEqual(expect.stringContaining("fell"));
+	});
+
+	it("fails on an entry that is no longer needed", () => {
+		expect(checkDistances(pairOf(330), record)).toEqual([expect.stringContaining("remove it")]);
+	});
+
+	it("fails on an entry for a theme that is not there", () => {
+		expect(checkDistances({ blue }, record)).toEqual([expect.stringContaining("not a pair")]);
+	});
+});
+
+describe("reading a theme's tokens", () => {
+	const real = ":root { --primary: oklch(0.5 0.1 200); }";
+
+	it("ignores commented-out declarations and blocks", () => {
+		const css = `/* :root { --primary: oklch(0.5 0.1 10); } */
+:root { --primary: oklch(0.5 0.1 200); /* --primary: oklch(0.5 0.1 90); */ }`;
+		expect(tokensInBlock(css, ":root").get("primary")).toBe("oklch(0.5 0.1 200)");
+	});
+
+	it("refuses a second block for the same selector", () => {
+		expect(() => tokensInBlock(`${real}\n${real}`, ":root")).toThrow("More than one");
+	});
+});

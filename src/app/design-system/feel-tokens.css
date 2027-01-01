@@ -2,9 +2,9 @@
  *
  * The showcase's default stylesheet (globals.css) always loads Modern Neutral
  * as an unscoped `:root`/`.dark` — that stays the fallback for every other
- * page in the app. This file adds the other six feels' `:root`/`.dark` token
+ * page in the app. This file adds the other feels' `:root`/`.dark` token
  * values again, scoped under `[data-feel="<name>"]` (set on <html> by
- * FeelPicker) so a visitor can swap between all seven without a rebuild.
+ * FeelPicker) so a visitor can swap between them without a rebuild.
  * Modern Neutral itself needs no entry here: with no matching scoped rule,
  * `data-feel="modern-neutral"` simply falls through to the unscoped default.
  *
