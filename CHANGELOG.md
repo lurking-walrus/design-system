@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.2] - 2026-12-31
+
+### Fixed
+
+- Theme `coral`: the focus ring is now the theme's ink (dark on light, light in dark mode)
+  instead of the brand red, which read as an error beside an invalid form. **Apps on
+  `coral` will see a dark focus ring in light mode and a near-white one in dark mode.**
+- The contrast check holds `ring` at least 0.15 ΔE-OK from `destructive`. `warm` (light) and
+  `paper` (dark) miss it and are recorded; their colours are unchanged.
+
 ## [0.22.1] - 2026-12-31
 
 ### Fixed

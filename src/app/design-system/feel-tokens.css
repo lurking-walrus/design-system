@@ -850,7 +850,7 @@
 
 	--border: oklch(0.9 0.018 110);
 	--input: oklch(0.62 0.025 160);
-	--ring: oklch(0.5 0.15 32);
+	--ring: var(--foreground);
 	--overlay: oklch(0.3022 0.0407 169.57 / 0.5);
 
 	--radius: 0.625rem;
@@ -903,7 +903,7 @@
 
 	--border: oklch(1 0 0 / 0.1);
 	--input: oklch(1 0 0 / 0.385);
-	--ring: oklch(0.7175 0.1488 32.87);
+	--ring: var(--foreground);
 	--overlay: oklch(0 0 0 / 0.7);
 
 	--shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);

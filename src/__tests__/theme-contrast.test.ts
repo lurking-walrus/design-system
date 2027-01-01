@@ -25,6 +25,7 @@ import {
 	scoreNav,
 	scorePrimaryText,
 	scoreRing,
+	scoreRingApart,
 	scoreStatus,
 	scoreStatusText,
 	scoreSwitch,
@@ -48,6 +49,19 @@ const gapsFor = (key: string): Record<string, number> =>
 	(KNOWN_GAPS as Record<string, Record<string, number>>)[key] ?? {};
 
 describe("theme token contrast (WCAG 2.1 AA)", () => {
+	it("fails a red focus ring beside a red `destructive`, and passes an ink one", () => {
+		const destructive = "oklch(0.46 0.18 15)";
+		const apart = (ring: string) =>
+			scoreRingApart(
+				new Map([
+					["ring", ring],
+					["destructive", destructive],
+				]),
+			).pass;
+		expect(apart("oklch(0.5 0.15 32)")).toBe(false);
+		expect(apart("oklch(0.3022 0.0407 169.57)")).toBe(true);
+	});
+
 	it("found theme files to check", () => {
 		expect(themeFiles.length).toBeGreaterThan(0);
 	});
@@ -61,7 +75,7 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 		]);
 	});
 
-	// coral, lime, magenta and plum are listed only for checks added after them.
+	// coral, lime, magenta, paper and plum are listed only for checks added after them.
 	it("lists known gaps for themes that predate a check: a new theme must pass", () => {
 		expect([...new Set(Object.keys(KNOWN_GAPS).map((key) => key.split(" ")[0]))].sort()).toEqual([
 			"cobalt",
@@ -70,6 +84,7 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 			"lime",
 			"magenta",
 			"modern-neutral",
+			"paper",
 			"plum",
 			"spartan",
 			"sprout",
@@ -106,6 +121,11 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 					...scoreHover(tokens, hover, gaps),
 				])("$name meets $minRatio:1, or is no worse than recorded", ({ ratio, pass }) => {
 					expect(pass, `contrast ${ratio.toFixed(2)}:1`).toBe(true);
+				});
+
+				it("focus ring is not the error colour (ΔE-OK from `destructive`)", () => {
+					const { ratio, pass } = scoreRingApart(tokens, gaps);
+					expect(pass, `ΔE-OK ${ratio.toFixed(3)}`).toBe(true);
 				});
 
 				it("checked Switch thumb meets 3:1 against its ring", () => {

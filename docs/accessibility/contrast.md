@@ -1230,8 +1230,8 @@ its threshold before it was measured; it may not get worse.
 | coral | light | `primary-text` on `accent` | 5.30:1 | 4.5:1 | ✅ pass |
 | coral | light | `destructive` on `accent` | 6.47:1 | 4.5:1 | ✅ pass |
 | coral | light | `warning` on `accent` | 2.78:1 | 4.5:1 | known gap |
-| coral | light | `ring` on `background` | 6.12:1 | 3.0:1 | ✅ pass |
-| coral | light | `ring` on `card` | 6.39:1 | 3.0:1 | ✅ pass |
+| coral | light | `ring` on `background` | 12.61:1 | 3.0:1 | ✅ pass |
+| coral | light | `ring` on `card` | 13.17:1 | 3.0:1 | ✅ pass |
 | coral | light | `primary-foreground` on `primary/90 over background` | 5.48:1 | 4.5:1 | ✅ pass |
 | coral | light | `primary-foreground` on `primary/90 over card` | 5.49:1 | 4.5:1 | ✅ pass |
 | coral | light | `destructive-foreground` on `destructive/90 over background` | 6.63:1 | 4.5:1 | ✅ pass |
@@ -1243,8 +1243,8 @@ its threshold before it was measured; it may not get worse.
 | coral | dark | `primary-text` on `accent` | 4.59:1 | 4.5:1 | ✅ pass |
 | coral | dark | `destructive` on `accent` | 2.51:1 | 4.5:1 | known gap |
 | coral | dark | `warning` on `accent` | 7.02:1 | 4.5:1 | ✅ pass |
-| coral | dark | `ring` on `background` | 6.75:1 | 3.0:1 | ✅ pass |
-| coral | dark | `ring` on `card` | 5.84:1 | 3.0:1 | ✅ pass |
+| coral | dark | `ring` on `background` | 15.73:1 | 3.0:1 | ✅ pass |
+| coral | dark | `ring` on `card` | 13.59:1 | 3.0:1 | ✅ pass |
 | coral | dark | `primary-foreground` on `primary/90 over background` | 5.66:1 | 4.5:1 | ✅ pass |
 | coral | dark | `primary-foreground` on `primary/90 over card` | 5.77:1 | 4.5:1 | ✅ pass |
 | coral | dark | `destructive-foreground` on `destructive/90 over background` | 5.55:1 | 4.5:1 | ✅ pass |
@@ -1511,4 +1511,36 @@ its threshold before it was measured; it may not get worse.
 | warm | dark | `destructive-foreground` on `destructive/90 over card` | 5.26:1 | 4.5:1 | ✅ pass |
 | warm | dark | `background` on `primary-text` | 6.92:1 | 3.0:1 | ✅ pass |
 
-All 1440 pairs meet their threshold, apart from 59 known gaps.
+## Focus ring apart from the error colour
+
+The ΔE-OK (OKLab distance, not a contrast ratio) between `ring` and `destructive`, at
+least 0.15, so that a focused field never reads as an invalid one.
+
+| Theme | Mode | ΔE-OK | Min | Result |
+|---|---|---:|---:|---|
+| cobalt | light | 0.348 | 0.15 | ✅ pass |
+| cobalt | dark | 0.337 | 0.15 | ✅ pass |
+| coral | light | 0.269 | 0.15 | ✅ pass |
+| coral | dark | 0.430 | 0.15 | ✅ pass |
+| jade | light | 0.330 | 0.15 | ✅ pass |
+| jade | dark | 0.305 | 0.15 | ✅ pass |
+| lime | light | 0.244 | 0.15 | ✅ pass |
+| lime | dark | 0.385 | 0.15 | ✅ pass |
+| magenta | light | 0.185 | 0.15 | ✅ pass |
+| magenta | dark | 0.165 | 0.15 | ✅ pass |
+| modern-neutral | light | 0.420 | 0.15 | ✅ pass |
+| modern-neutral | dark | 0.292 | 0.15 | ✅ pass |
+| paper | light | 0.215 | 0.15 | ✅ pass |
+| paper | dark | 0.141 | 0.15 | known gap |
+| plum | light | 0.262 | 0.15 | ✅ pass |
+| plum | dark | 0.202 | 0.15 | ✅ pass |
+| spartan | light | 0.337 | 0.15 | ✅ pass |
+| spartan | dark | 0.301 | 0.15 | ✅ pass |
+| sprout | light | 0.266 | 0.15 | ✅ pass |
+| sprout | dark | 0.284 | 0.15 | ✅ pass |
+| walrus | light | 0.299 | 0.15 | ✅ pass |
+| walrus | dark | 0.308 | 0.15 | ✅ pass |
+| warm | light | 0.108 | 0.15 | known gap |
+| warm | dark | 0.185 | 0.15 | ✅ pass |
+
+All 1464 pairs meet their threshold, apart from 61 known gaps.
