@@ -64,6 +64,7 @@ WCAG numbers refer to [WCAG 2.2](https://www.w3.org/TR/WCAG22/). The target is l
 | 2.6 | Colour is never the only signal: state, error, selection and series also have text, an icon or a shape. | S | E2 | 1.4.1 |
 | 2.7 | Every page meets this section in light and dark. In dark mode every panel, image, icon and border fits the dark theme. | S, M | F3 | House |
 | 2.8 | Words are never written in `text-success`, `text-warning` or `text-destructive` on a page or card. Put status colour on the icon and border beside them. | R, M | — | House |
+| 2.9 | Brand colour as words or a thin stroke uses `primary-text`; `primary` is for fills. | R | B2 | House |
 
 ## 3. Typography and consistency
 
@@ -205,8 +206,10 @@ tokens across all themes, light and dark.
 
 | Gap | Rule | What to do in the app |
 |---|---|---|
-| Hovered `destructive` button text is 4.0:1 to 4.5:1 in seven theme modes: light in every theme but `warm`, and `sprout` dark (lowest `sprout` light, 3.95:1). | 2.2 | Check your theme and mode. |
-| `text-primary` (the `link` button) is under 4.5:1 in one theme mode (`spartan` dark). `text-success`, `text-warning` and `text-destructive` are under 4.5:1 in several. | 2.2 | Do not use status colours for words. Check links. |
+| Hovered `destructive` button text is under 4.5:1 in `cobalt`, `jade`, `modern-neutral`, `spartan`, `sprout` and `walrus` light, and `sprout` dark (lowest `sprout` light, 3.95:1). | 2.2 | Check your theme and mode. |
+| Hovered `primary` button text is under 4.5:1 in `cobalt` light (3.97:1), `sprout` light (4.19:1), and on a card in `jade` and `warm` light (4.46:1). | 2.2 | Check your theme and mode. |
+| `text-primary-text` (the `link` button) is under 4.5:1 on some surfaces: `spartan` dark everywhere, `cobalt` light on `muted` and `accent`, and `sprout`, `warm` and `modern-neutral` dark on `accent`. `text-success`, `text-warning` and `text-destructive` are under 4.5:1 in several. | 2.2 | Do not use status colours for words. Check links. |
+| The checked `Switch` thumb on a bright fill (`coral` and `lime` light) is under 3:1. | 2.3 | Position carries the state; add a visible label. |
 | `Alert`'s icon on its tint is about 2.85:1 for warning in all themes, and for success in one. Its translucent border is about 1.9:1. | 2.3 | The words carry the meaning. |
 | `ConfirmDialog` has no place for an error. | 5.11 | Put it in `description`, as in the [adoption guide](./ADOPTION.md#4-states-every-page-needs). |
 | `Checkbox` is 16px and `Switch` 20px high. `Button`, `Input`, `Select` and tabs are under 44px by default. | 4.9, 4.10 | Check spacing; enlarge primary targets. |

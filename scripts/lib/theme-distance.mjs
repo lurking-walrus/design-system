@@ -29,7 +29,7 @@ export const MODES = [
 export const THRESHOLDS = {
 	hue: 30,
 	hueWithNeutrals: 20,
-	neutralsDelta: 0.025,
+	neutralsDelta: 0.035,
 	ab: 0.04,
 	neutralChroma: 0.04,
 	neutralTint: 0.02,

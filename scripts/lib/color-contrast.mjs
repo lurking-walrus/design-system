@@ -139,9 +139,17 @@ export function tokensInBlock(css, selector) {
 		throw new Error(`No \`${selector} { ... }\` block found`);
 	}
 	const tokens = new Map();
-	for (const match of block.matchAll(/--([a-zA-Z0-9-]+)\s*:\s*(oklch\([^;]+\));/g)) {
+	for (const match of block.matchAll(/--([a-zA-Z0-9-]+)\s*:\s*(oklch\([^;]+\)|var\(--[a-z0-9-]+\));/g)) {
 		const [, name, value] = match;
 		tokens.set(name, value.trim());
+	}
+	// An alias, such as `--primary-text: var(--primary)`, is the token it names.
+	for (const [name, value] of tokens) {
+		const alias = value.match(/^var\(--([a-z0-9-]+)\)$/)?.[1];
+		if (!alias) continue;
+		const target = tokens.get(alias);
+		if (target?.startsWith("oklch(")) tokens.set(name, target);
+		else tokens.delete(name);
 	}
 	return tokens;
 }
@@ -371,4 +379,127 @@ export function scoreControls(tokens) {
 			score("unfilled", place, paintedOver(toSrgb(color(place)))),
 		),
 	];
+}
+
+/**
+ * Pairs that were under their threshold when they were first measured. They are kept: the
+ * check fails if one gets worse, or if it now passes and is still listed. Never add a new
+ * theme here: change the theme instead.
+ */
+export const KNOWN_GAPS = {
+	"cobalt light": {
+		"primary-text on muted": 4.2,
+		"primary-text on accent": 4.08,
+		"hovered primary on background": 4.01,
+		"hovered primary on card": 3.97,
+		"hovered destructive on background": 4.17,
+		"hovered destructive on card": 4.16,
+	},
+	"jade light": {
+		"hovered primary on card": 4.46,
+		"hovered destructive on background": 4.35,
+		"hovered destructive on card": 4.34,
+	},
+	"modern-neutral light": {
+		"hovered destructive on background": 4.34,
+		"hovered destructive on card": 4.34,
+	},
+	"modern-neutral dark": { "primary-text on accent": 3.34 },
+	"spartan light": {
+		"hovered destructive on background": 4.34,
+		"hovered destructive on card": 4.34,
+	},
+	"spartan dark": {
+		"primary-text on background": 3.72,
+		"primary-text on card": 3.16,
+		"primary-text on muted": 3.16,
+		"primary-text on accent": 2.19,
+	},
+	"sprout light": {
+		"primary-text on accent": 3.93,
+		"hovered primary on background": 4.2,
+		"hovered primary on card": 4.19,
+		"hovered destructive on background": 3.95,
+		"hovered destructive on card": 3.95,
+	},
+	"sprout dark": {
+		"primary-text on accent": 3.62,
+		"hovered destructive on background": 4.46,
+	},
+	"walrus light": {
+		"hovered destructive on background": 4.43,
+		"hovered destructive on card": 4.4,
+	},
+	"warm light": { "primary-text on accent": 4.46, "hovered primary on card": 4.46 },
+	"warm dark": { "primary-text on accent": 4.09 },
+};
+
+const required = (tokens, name) => {
+	const value = tokens.get(name);
+	if (value === undefined) throw new Error(`Contrast check needs a missing token: --${name}`);
+	return toSrgb(parseOklch(value));
+};
+
+/**
+ * One row of the checks that can have known gaps. `gaps` is that theme and mode's entry in
+ * KNOWN_GAPS: a recorded pair passes while it is no worse than recorded and still under.
+ */
+function gapRow(gaps, name, fg, bg, ratio, minRatio) {
+	const recorded = gaps[name];
+	const painted = Number(ratio.toFixed(2));
+	const pass =
+		recorded === undefined ? ratio >= minRatio : ratio < minRatio && painted >= recorded;
+	return { name, fg, bg, ratio, minRatio, known: recorded !== undefined, pass };
+}
+
+/** `--primary-text`, links and thin strokes, on every surface they sit on. */
+export function scorePrimaryText(tokens, gaps = {}) {
+	return ["background", "card", "muted", "accent"].map((bg) => {
+		const ratio = luminanceRatio(
+			srgbLuminance(required(tokens, "primary-text")),
+			srgbLuminance(required(tokens, bg)),
+		);
+		return gapRow(gaps, `primary-text on ${bg}`, "primary-text", bg, ratio, 4.5);
+	});
+}
+
+/** The focus ring against the surfaces it is drawn on: 3:1. */
+export function scoreRing(tokens, gaps = {}) {
+	return ["background", "card"].map((bg) => {
+		const ratio = luminanceRatio(
+			srgbLuminance(required(tokens, "ring")),
+			srgbLuminance(required(tokens, bg)),
+		);
+		return gapRow(gaps, `ring on ${bg}`, "ring", bg, ratio, 3);
+	});
+}
+
+/** Read the hovered fills' opacity out of button.tsx's source, like alertClasses. */
+export function hoverClasses(source) {
+	return ["primary", "destructive"].map((fill) => {
+		const opacity = source.match(new RegExp(`hover:bg-${fill}/(\\d+)`))?.[1];
+		if (opacity === undefined) throw new Error(`Button has no hover:bg-${fill}/NN class`);
+		return { fill, alpha: Number(opacity) / 100 };
+	});
+}
+
+/** The label of a hovered `primary` or `destructive` button, over the page and a card. */
+export function scoreHover(tokens, fills, gaps = {}) {
+	return fills.flatMap(({ fill, alpha }) =>
+		["background", "card"].map((under) => {
+			const bg = composite(required(tokens, fill), alpha, required(tokens, under));
+			const ratio = luminanceRatio(
+				srgbLuminance(required(tokens, `${fill}-foreground`)),
+				srgbLuminance(bg),
+			);
+			return gapRow(
+				gaps,
+				`hovered ${fill} on ${under}`,
+				`${fill}-foreground`,
+				`${fill}/${Math.round(alpha * 100)} over ${under}`,
+				ratio,
+				4.5,
+			);
+		}),
+	);
 }

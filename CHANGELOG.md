@@ -11,25 +11,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Token `--primary-text` (utility `text-primary-text`): the brand as text or a thin stroke.
+  It is `var(--primary)` in every earlier theme, so they look the same. The `link` button
+  and the border of a checked `Checkbox` and `Switch` use it. It is in the token, Swift and
+  terminal exports. A theme file of your own without it falls back to `--primary`.
 - Theme `plum`: a violet-purple brand on neutral greys with a faint violet tint, 8px radius.
 - Theme `paper`: a burgundy brand (`#6b183a` in light, `#faa9c1` in dark) on warm paper
   neutrals, 10px radius.
-- Theme `lime`: a yellow-green brand (deep in light, bright in dark) on neutral greys with
-  a faint warm-green tint, 8px radius.
+- Theme `lime`: a bright yellow-green brand with deep green `primary-text` and focus ring in
+  light, on neutral greys with a faint warm-green tint, 8px radius.
+- Theme `coral`: warm paper neutrals, deep green-black ink and a coral brand with an ink
+  label in light, 10px radius.
+- Theme `magenta`: dark-first, magenta on cool near-black, cool light grey in light, 8px
+  radius.
 - `pnpm themes:distance` prints the hues still free for a new theme, and
   [Themes](./docs/THEMES.md) records them.
-- Theme `coral`: warm paper neutrals, deep green-black ink, a coral brand (`#f27d65` in dark,
-  a deeper coral in light) and a crimson `destructive`, 10px radius.
+- The contrast check measures `primary-text`, the focus ring and hovered button labels.
+  Pairs that earlier themes miss are recorded and may not get worse.
 
 ### Changed
 
 - The theme distance rule: two hued primaries may be 20° of hue apart, instead of 30°, when
-  the themes' `background` or `foreground` differ by at least 0.025 in OKLab. Three pairs
+  the themes' `background` or `foreground` differ by at least 0.035 in OKLab. Three pairs
   pass under it and left the list of kept pairs: `cobalt` and `modern-neutral`, `jade` and
   `sprout`, `spartan` and `walrus`.
 
-The new themes have light and dark values and are in the token, Swift and terminal exports. No
-existing theme changed.
+No earlier theme's colours changed.
 
 ## [0.21.1] - 2026-12-31
 

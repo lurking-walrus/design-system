@@ -10,7 +10,7 @@
 
 /* Force-generate semantic color utilities (+ hover/focus-visible variants) so
    consumers and the Claude Design agent can use the full vocabulary. */
-@source inline("{,hover:,focus-visible:}{bg,text,border,ring}-{background,foreground,card,card-foreground,popover,popover-foreground,primary,primary-foreground,secondary,secondary-foreground,muted,muted-foreground,accent,accent-foreground,destructive,destructive-foreground,success,success-foreground,warning,warning-foreground,border,input,ring}");
+@source inline("{,hover:,focus-visible:}{bg,text,border,ring}-{background,foreground,card,card-foreground,popover,popover-foreground,primary,primary-foreground,primary-text,secondary,secondary-foreground,muted,muted-foreground,accent,accent-foreground,destructive,destructive-foreground,success,success-foreground,warning,warning-foreground,border,input,ring}");
 @source inline("rounded-{sm,md,lg,xl,full}");
 @source inline("shadow-{xs,sm,md,lg}");
 @source inline("bg-overlay");

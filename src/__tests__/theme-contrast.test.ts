@@ -15,11 +15,16 @@ import { describe, expect, it } from "vitest";
 import {
 	alertClasses,
 	avatarClasses,
+	hoverClasses,
+	KNOWN_GAPS,
 	navClasses,
 	scoreAlerts,
 	scoreAvatar,
 	scoreControls,
+	scoreHover,
 	scoreNav,
+	scorePrimaryText,
+	scoreRing,
 	scoreStatus,
 	scoreThemeMode,
 	tokensInBlock,
@@ -32,6 +37,9 @@ const themeFiles = readdirSync(THEMES_DIR).filter((file) => file.endsWith(".css"
 const alert = alertClasses(readFileSync(join(__dirname, "../components/ui/alert.tsx"), "utf-8"));
 const avatar = avatarClasses(readFileSync(join(__dirname, "../components/ui/avatar.tsx"), "utf-8"));
 const nav = navClasses(readFileSync(join(__dirname, "../components/ui/sidebar.tsx"), "utf-8"));
+const hover = hoverClasses(readFileSync(join(__dirname, "../components/ui/button.tsx"), "utf-8"));
+const gapsFor = (key: string): Record<string, number> =>
+	(KNOWN_GAPS as Record<string, Record<string, number>>)[key] ?? {};
 
 describe("theme token contrast (WCAG 2.1 AA)", () => {
 	it("found theme files to check", () => {
@@ -44,6 +52,18 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 			"destructive",
 			"success",
 			"warning",
+		]);
+	});
+
+	it("lists known gaps for older themes only: a new theme must pass", () => {
+		expect([...new Set(Object.keys(KNOWN_GAPS).map((key) => key.split(" ")[0]))]).toEqual([
+			"cobalt",
+			"jade",
+			"modern-neutral",
+			"spartan",
+			"sprout",
+			"walrus",
+			"warm",
 		]);
 	});
 
@@ -65,6 +85,15 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 
 				it.each(results)("`$fg` on `$bg` meets $minRatio:1", ({ ratio, minRatio, pass }) => {
 					expect(pass, `contrast ${ratio.toFixed(2)}:1, needs ${minRatio}:1`).toBe(true);
+				});
+
+				const gaps = gapsFor(`${theme} ${mode}`);
+				it.each([
+					...scorePrimaryText(tokens, gaps),
+					...scoreRing(tokens, gaps),
+					...scoreHover(tokens, hover, gaps),
+				])("$name meets $minRatio:1, or is no worse than recorded", ({ ratio, pass }) => {
+					expect(pass, `contrast ${ratio.toFixed(2)}:1`).toBe(true);
 				});
 
 				it.each(scoreAlerts(tokens, alert))(

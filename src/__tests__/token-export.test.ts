@@ -140,6 +140,7 @@ describe.each(themes)("%s exports", (theme) => {
 				"destructive",
 				"muted",
 				"primary",
+				"primaryText",
 			]);
 			for (const { hex: value, ansi256 } of Object.values<{ hex: string; ansi256: number }>(
 				terminal[mode],

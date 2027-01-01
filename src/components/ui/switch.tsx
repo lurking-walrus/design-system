@@ -11,9 +11,10 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
 				"peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors",
 				"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
 				"disabled:cursor-not-allowed disabled:opacity-50",
-				"data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+				"data-[state=checked]:border-primary-text data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
 				// The 2px border, not an outline: an outline would cover the focus ring.
 				"aria-[invalid=true]:border-destructive",
+				"aria-[invalid=true]:data-[state=checked]:border-destructive",
 				className,
 			)}
 			{...props}

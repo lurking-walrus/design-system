@@ -109,6 +109,14 @@ describe("hues 20 to 30 degrees apart", () => {
 		expect(check(225, paperish)).toEqual([]);
 	});
 
+	it("fail when one neutral is only nudged to unlock the relaxation", () => {
+		const second = with_(221.5, white);
+		for (const mode of [second.neutrals.light, second.neutrals.dark]) {
+			mode.foreground = "oklch(0.236 0.006 286)";
+		}
+		expect(checkDistances({ first: with_(200, white), second }, [])).toHaveLength(2);
+	});
+
 	it("fail when the neutrals are the same", () => {
 		expect(check(225, white)).toHaveLength(2);
 	});

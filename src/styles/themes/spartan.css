@@ -18,6 +18,7 @@
 
 	--primary: oklch(0.428 0.073 170); /* spartan-600 #1a5c49 */
 	--primary-foreground: oklch(0.985 0 0);
+	--primary-text: var(--primary);
 
 	--secondary: oklch(0.967 0.001 286.4);
 	--secondary-foreground: oklch(0.21 0.006 285.9);
@@ -69,6 +70,7 @@
 
 	--primary: oklch(0.543 0.088 169.4); /* spartan-500 #2f8067, brighter on dark */
 	--primary-foreground: oklch(0.985 0 0);
+	--primary-text: var(--primary);
 
 	--secondary: oklch(0.27 0.006 286);
 	--secondary-foreground: oklch(0.985 0 0);

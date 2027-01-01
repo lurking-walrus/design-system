@@ -19,6 +19,7 @@
 
 	--primary: oklch(0.505 0.088 184); /* teal-700 #0f766e */
 	--primary-foreground: oklch(0.99 0.005 180);
+	--primary-text: var(--primary);
 
 	--secondary: oklch(0.96 0.005 84);
 	--secondary-foreground: oklch(0.235 0.006 75);
@@ -70,6 +71,7 @@
 
 	--primary: oklch(0.72 0.115 182); /* teal-400, brighter on dark */
 	--primary-foreground: oklch(0.22 0.03 180);
+	--primary-text: var(--primary);
 
 	--secondary: oklch(0.25 0.006 168);
 	--secondary-foreground: oklch(0.915 0.004 80);
