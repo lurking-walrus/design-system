@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-31
+
+### Added
+
+- [Themes](./docs/THEMES.md): what every theme shares, what a theme may vary, one theme
+  per product, and how to add one.
+- A theme distinctness check, run with the tests: a new theme's `primary` must be at least
+  30° of hue and 0.04 in the OKLab a/b plane from every other theme's, in light and dark.
+  The six pairs that were already closer are kept and may not get closer.
+  `pnpm themes:distance` prints the table.
+- The docs (the adoption guide, the UI standard and the rest of `docs/`, without the
+  archive) now ship in the npm package.
+
+No theme's colours changed.
+
 ## [0.19.0] - 2026-12-31
 
 ### Added

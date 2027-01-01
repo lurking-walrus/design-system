@@ -338,7 +338,9 @@ and use only the token layer from here (i.e. skip `class="dark"` manually).
 
 ### Feels (themes)
 
-The same components ship in multiple "feels" — pick one by importing its stylesheet:
+The same components ship in multiple "feels" — pick one by importing its stylesheet.
+Each product has its own; [Themes](./docs/THEMES.md) says what every theme shares, what
+one may vary and how to add one.
 
 | Feel | Import | Look |
 |------|--------|------|
@@ -362,6 +364,7 @@ pnpm check:fix      # Biome lint + format
 pnpm test           # Vitest unit tests
 pnpm e2e            # Playwright (local)
 pnpm check:contrast # Regenerate docs/accessibility/contrast.md after a token change
+pnpm themes:distance # How far apart the themes' primary colours are
 ```
 
 - **Components** live in `src/components/ui/` (one file each), re-exported from

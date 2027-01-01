@@ -3,6 +3,7 @@
 The rules every product's interface must meet. Written for version 0.17.0 of
 `@kornorg/design-system`. To move an app onto the library, see the
 [adoption guide](./ADOPTION.md).
+Each product has its own theme; what every theme shares is in [Themes](./THEMES.md).
 
 ## How to use this document
 

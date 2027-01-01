@@ -46,7 +46,7 @@ Delete these from the app first:
   `@layer` added for this package.
 
 Keep your own `:root` variables only where you mean to override the theme. Put them
-after the theme import.
+after the theme import. Brand colours are not for overriding here: see [Themes](./THEMES.md).
 
 What you get:
 
@@ -82,6 +82,9 @@ The [README table](../README.md#feels-themes) lists every theme and its look. Am
 them: `modern-neutral` (the default), `cobalt`, `spartan`, `sprout`, `warm` and
 `walrus`. Replace `<name>` in the imports above with the theme's file name. Each theme
 has light and dark values. Dark mode is the `dark` class on `<html>`.
+
+Each product has its own theme. Don't reuse another product's, and don't override brand
+tokens in the app: [add a theme](./THEMES.md#how-to-add-a-theme) to the package.
 
 `ThemeToggle` is the ready-made control. `useTheme()` is for your own. The default
 choice is `system`.

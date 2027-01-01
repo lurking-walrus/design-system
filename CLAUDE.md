@@ -42,6 +42,8 @@ One component library, several token sets. Each feel:
 - has a stylesheet `src/styles/themes/<feel>.css` → built to `dist/themes/<feel>.css` (self-contained: utilities + tokens + fonts) and exported as `@kornorg/design-system/themes/<feel>.css`;
 - has its own **Claude Design project** and a `.design-sync/<feel>.json` config (own `projectId`, `globalName`, `cssEntry`, conventions header). `config.json` is Modern Neutral (the default); `cobalt.json` is the `cobalt` theme's project. (Theme names describe a look and are reusable; a project/site picks one.)
 
+Each product has its own feel; `docs/THEMES.md` holds the rules, and `theme-distance.test.ts` fails a new feel whose `primary` is too close to another's.
+
 To add a feel: copy a theme file, change the token values, `pnpm build` (it's picked up automatically), then create a Claude Design project + a `.design-sync/<feel>.json` and sync. See `.design-sync/NOTES.md`.
 
 ### Conventions when adding a component
