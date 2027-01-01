@@ -84,7 +84,8 @@
 
 	--border: oklch(1 0 0 / 0.1);
 	--input: oklch(1 0 0 / 0.4);
-	--ring: oklch(0.8197 0.0994 0.22);
+	/* Paler than `primary`: the same value reads as an error. */
+	--ring: oklch(0.83 0.09 0.22);
 	--overlay: oklch(0 0 0 / 0.7);
 
 	--shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);

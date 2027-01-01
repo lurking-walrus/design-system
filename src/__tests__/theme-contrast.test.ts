@@ -75,7 +75,7 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 		]);
 	});
 
-	// coral, lime, magenta, paper and plum are listed only for checks added after them.
+	// coral, lime, magenta and plum are listed only for checks added after them.
 	it("lists known gaps for themes that predate a check: a new theme must pass", () => {
 		expect([...new Set(Object.keys(KNOWN_GAPS).map((key) => key.split(" ")[0]))].sort()).toEqual([
 			"cobalt",
@@ -84,7 +84,6 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 			"lime",
 			"magenta",
 			"modern-neutral",
-			"paper",
 			"plum",
 			"spartan",
 			"sprout",

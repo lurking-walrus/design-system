@@ -1,6 +1,6 @@
 {
   "name": "@kornorg/design-system",
-  "version": "0.22.2",
+  "version": "0.22.3",
   "description": "Modern Neutral — a React + Tailwind CSS design system (components, tokens, Geist fonts).",
   "license": "MIT",
   "homepage": "https://lurking-walrus.github.io/design-system/",
