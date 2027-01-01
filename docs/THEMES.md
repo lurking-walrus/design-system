@@ -66,35 +66,42 @@ There are no `info`, chart or sidebar tokens.
 | `sprout` | A second hue: `accent` is a sand colour. |
 | `walrus` | Cool `secondary` and `accent` on warm neutrals in light mode. |
 | `cobalt`, `walrus`, `warm` | The dark `primary` turns 10° to 20° in hue from the light one. |
-| `warm`, `spartan`, `sprout`, `jade`, `paper`, `lime` | The brand hue is near a status hue (amber, green or red), so the words or icon must carry the status. |
+| `warm`, `spartan`, `sprout`, `jade`, `paper`, `lime`, `coral` | The brand hue is near a status hue (amber, green or red), so the words or icon must carry the status. |
 
 ## How distinct a new theme must be
 
 `theme-distance.test.ts` runs with `pnpm test` and compares every pair of themes' `primary`
-colours, as painted in sRGB, in light and in dark. In **both** modes a new theme must be at
-least:
+colours, as painted in sRGB, in light and in dark. In **both** modes a new theme must be, from
+every other theme:
 
-- **30°** of OKLCH hue from every other theme, and
+- **30°** of OKLCH hue apart, or **20°** when the two themes' neutrals differ in that mode, and
 - **0.04** apart in the OKLab a/b plane. This is ΔE-OK without lightness, so a lighter or
   darker step of one colour does not count as a new colour.
+
+**Neutrals differ** in a mode when `--background` or `--foreground`, as painted, is at least
+**0.025** apart in OKLab (ΔE-OK with lightness), whichever of the two is further apart.
 
 A primary with chroma under 0.04 is **neutral**. Against a hued theme it must still be 0.04
 apart in the a/b plane and, if its chroma is 0.02 or more, 30° of hue apart too: a greyed
 copy of a theme is not a new colour. Two neutral themes must be at least 0.25 apart in OKLab
-lightness.
+lightness. Different neutrals do not relax either rule.
 
-**Why these numbers.** 30° falls in a gap in the current themes: the closest pairs measure
-up to 28.3° in their closer mode, and the next pair 32.6°. Hue alone is too generous for
-quiet colours, so the a/b distance asks that the difference be visible: 0.04 is what 30°
+**Why these numbers.** 30° was taken from a gap in the themes when the check was added: the
+closest pairs measured up to 28.3° in their closer mode, and the next pair 32.6°. The a/b distance asks that a difference in hue be visible: 0.04 is what 30°
 measures at a chroma of about 0.077, close to the quietest brand colour here (`spartan`,
-0.073).
+0.073). Between 20° and 30°, the ground and the ink have to tell the two products apart.
+The 0.025 comes from the themes: pairs that share a look measure 0 (the two zinc themes),
+0.018 (zinc and `plum`'s faint violet) or 0.021 (`warm` and `paper`, in light), while a zinc
+theme against a warm one measures 0.028 or more in one mode or both.
 
-Six pairs were closer than this when the check was added. They are marked "kept" below and
-listed in `CLOSE_PAIRS` in `scripts/lib/theme-distance.mjs`. The check fails if one of their
-measures that is under its threshold gets smaller. Do not add a new theme to that list.
+Pairs that the check passes only because their neutrals differ say so in the table below,
+with the neutral difference in light and dark. Three pairs are still closer than the rules:
+they are marked "kept" and listed in `CLOSE_PAIRS` in `scripts/lib/theme-distance.mjs`. The
+check fails if one of their measures that is under its threshold gets smaller. Do not add a
+new theme to that list.
 
-Only `primary` is measured. A passing theme can still look like another through its
-neutrals, radius or fonts, so compare the showcase too.
+Only `primary`, `background` and `foreground` are measured. A passing theme can still look
+like another through its radius, fonts or other surfaces, so compare the showcase too.
 
 ## Current distances
 
@@ -106,9 +113,11 @@ neutrals, radius or fonts, so compare the showcase too.
 | jade | spartan | 14.0° / 0.025 | 12.6° / 0.035 | kept |
 | jade | walrus | 32.3° / 0.047 | 13.0° / 0.031 | kept |
 | spartan | sprout | 14.0° / 0.041 | 17.4° / 0.060 | kept |
-| spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | kept |
-| jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | kept |
-| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | kept |
+| coral | warm | 20.1° / 0.061 | 29.1° / 0.074 | distinct by neutrals (ΔE 0.069 / 0.037) |
+| spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | distinct by neutrals (ΔE 0.032 / 0.047) |
+| jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | distinct by neutrals (ΔE 0.088 / 0.055) |
+| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | distinct by neutrals (ΔE 0.039 / 0.045) |
+| coral | paper | 28.9° / 0.087 | 32.6° / 0.084 | distinct by neutrals (ΔE 0.080 / 0.031) |
 | modern-neutral | plum | 31.1° / 0.137 | 31.0° / 0.091 | distinct |
 | cobalt | walrus | 32.2° / 0.093 | 38.5° / 0.096 | distinct |
 | lime | sprout | 38.0° / 0.073 | 34.0° / 0.101 | distinct |
@@ -123,8 +132,10 @@ neutrals, radius or fonts, so compare the showcase too.
 | jade | lime | 66.0° / 0.113 | 64.0° / 0.166 | distinct |
 | cobalt | spartan | 78.5° / 0.153 | 64.1° / 0.137 | distinct |
 | lime | walrus | 98.3° / 0.150 | 77.0° / 0.184 | distinct |
+| coral | plum | 81.3° / 0.242 | 84.9° / 0.209 | distinct |
 | cobalt | sprout | 92.5° / 0.189 | 81.5° / 0.188 | distinct |
 | modern-neutral | paper | 83.5° / 0.275 | 83.2° / 0.192 | distinct |
+| coral | lime | 88.7° / 0.203 | 85.1° / 0.224 | distinct |
 | sprout | warm | 106.6° / 0.201 | 90.0° / 0.200 | distinct |
 | plum | walrus | 91.7° / 0.218 | 113.0° / 0.216 | distinct |
 | jade | modern-neutral | 92.9° / 0.280 | 95.0° / 0.219 | distinct |
@@ -132,19 +143,25 @@ neutrals, radius or fonts, so compare the showcase too.
 | modern-neutral | spartan | 106.9° / 0.292 | 107.6° / 0.219 | distinct |
 | spartan | warm | 120.6° / 0.189 | 107.4° / 0.191 | distinct |
 | cobalt | paper | 112.0° / 0.224 | 126.8° / 0.224 | distinct |
+| coral | modern-neutral | 112.4° / 0.362 | 115.9° / 0.276 | distinct |
 | cobalt | lime | 130.5° / 0.241 | 115.5° / 0.280 | distinct |
 | lime | paper | 117.6° / 0.200 | 117.8° / 0.243 | distinct |
+| coral | sprout | 126.7° / 0.250 | 119.1° / 0.247 | distinct |
 | jade | warm | 134.6° / 0.213 | 120.0° / 0.226 | distinct |
 | modern-neutral | sprout | 120.9° / 0.331 | 125.0° / 0.279 | distinct |
 | jade | plum | 124.0° / 0.260 | 126.0° / 0.246 | distinct |
 | modern-neutral | warm | 132.5° / 0.372 | 145.0° / 0.307 | distinct |
 | walrus | warm | 166.9° / 0.221 | 133.0° / 0.221 | distinct |
+| coral | spartan | 140.7° / 0.231 | 136.5° / 0.221 | distinct |
 | plum | spartan | 138.0° / 0.259 | 138.6° / 0.233 | distinct |
+| cobalt | coral | 140.8° / 0.302 | 159.4° / 0.294 | distinct |
 | paper | walrus | 144.1° / 0.191 | 165.2° / 0.193 | distinct |
+| coral | jade | 154.7° / 0.252 | 149.1° / 0.254 | distinct |
 | paper | sprout | 155.6° / 0.222 | 151.8° / 0.230 | distinct |
 | plum | sprout | 152.0° / 0.300 | 156.0° / 0.292 | distinct |
 | lime | modern-neutral | 158.9° / 0.371 | 159.0° / 0.350 | distinct |
 | cobalt | warm | 161.0° / 0.288 | 171.5° / 0.294 | distinct |
+| coral | walrus | 173.0° / 0.250 | 162.1° / 0.241 | distinct |
 | paper | spartan | 169.6° / 0.192 | 169.2° / 0.187 | distinct |
 | lime | plum | 170.0° / 0.314 | 170.0° / 0.339 | distinct |
 | jade | paper | 176.4° / 0.207 | 178.2° / 0.214 | distinct |
@@ -152,20 +169,21 @@ neutrals, radius or fonts, so compare the showcase too.
 
 ## Room left on the wheel
 
-The OKLCH hues where a new hued `primary` would be 30° from every theme, as the check
-measures them. `pnpm themes:distance --write` updates the table.
+The OKLCH hues where a new hued `primary` would be far enough from every theme. How far
+depends on the new theme's own neutrals, so the table gives three cases.
+`pnpm themes:distance --write` updates it.
 
 <!-- theme-free-hues:start -->
-| Mode | Free hues for a new hued theme |
-|---|---|
-| Light | 80° to 88° |
-| Dark | 31° to 32° |
-| Both | none |
+| New theme's neutrals | Free in light | Free in dark | Free in both |
+|---|---|---|---|
+| Zinc, as `modern-neutral` | 70° to 98°, 338° to 340° | 82° to 88°, 338° to 340° | 82° to 88°, 338° to 340° |
+| Warm paper, as `paper` | 80° to 88°, 328° to 330° | 254° to 257°, 328° to 330° | 328° to 330° |
+| Unlike every theme (best case) | 70° to 98°, 328° to 340° | 82° to 98°, 254° to 257°, 328° to 340° | 82° to 98°, 328° to 340° |
 <!-- theme-free-hues:end -->
 
-A hue that is free in only one mode needs a theme whose light and dark hues differ. Outside
-these ranges a new theme must be neutral, or wait for the rule to change. Do not add to the
-kept pairs and do not recolour a theme to make room.
+A range under "Free in light" or "Free in dark" only needs a theme whose light and dark hues
+differ. Outside these ranges a new theme must be neutral, or wait for the rule to change. Do
+not add to the kept pairs and do not recolour a theme to make room.
 
 ## How to add a theme
 

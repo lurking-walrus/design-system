@@ -352,6 +352,7 @@ one may vary and how to add one.
 | Plum | `@kornorg/design-system/themes/plum.css` | Violet-tinted neutral greys, violet-purple accent, 8px radius |
 | Paper | `@kornorg/design-system/themes/paper.css` | Warm paper neutrals, burgundy primary (rose in dark), 10px radius |
 | Lime | `@kornorg/design-system/themes/lime.css` | Warm-green-tinted neutral greys, lime accent (deep in light, bright in dark), 8px radius |
+| Coral | `@kornorg/design-system/themes/coral.css` | Warm paper ground, green-black ink, coral primary, crimson `destructive`, 10px radius |
 
 `@kornorg/design-system/styles.css` re-exports Modern Neutral as the default. Some
 feels also have their own Claude Design project (see `.design-sync/NOTES.md` for which).

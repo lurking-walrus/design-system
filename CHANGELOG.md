@@ -18,8 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a faint warm-green tint, 8px radius.
 - `pnpm themes:distance` prints the hues still free for a new theme, and
   [Themes](./docs/THEMES.md) records them.
+- Theme `coral`: warm paper neutrals, deep green-black ink, a coral brand (`#f27d65` in dark,
+  a deeper coral in light) and a crimson `destructive`, 10px radius.
 
-All three have light and dark values and are in the token, Swift and terminal exports. No
+### Changed
+
+- The theme distance rule: two hued primaries may be 20° of hue apart, instead of 30°, when
+  the themes' `background` or `foreground` differ by at least 0.025 in OKLab. Three pairs
+  pass under it and left the list of kept pairs: `cobalt` and `modern-neutral`, `jade` and
+  `sprout`, `spartan` and `walrus`.
+
+The new themes have light and dark values and are in the token, Swift and terminal exports. No
 existing theme changed.
 
 ## [0.21.1] - 2026-12-31

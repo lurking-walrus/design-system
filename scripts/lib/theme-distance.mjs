@@ -16,6 +16,10 @@ export const MODES = [
  * - `ab`: distance in the OKLab a/b plane (ΔE-OK without the lightness term, so
  *   a lighter or darker step of one colour never counts as another colour).
  *   It catches two quiet colours whose hues differ but look alike.
+ * - `hueWithNeutrals`: two hued primaries may be this close in hue, instead of `hue`,
+ *   when the themes' neutrals differ in that mode.
+ * - `neutralsDelta`: neutrals differ when `--background` or `--foreground` is at least
+ *   this far apart in OKLab (ΔE-OK, lightness included).
  * - `neutralChroma`: a primary under this counts as neutral. Against a hued
  *   primary it must still be `ab` away.
  * - `neutralTint`: a neutral at or over this chroma still shows its hue, so it
@@ -24,6 +28,8 @@ export const MODES = [
  */
 export const THRESHOLDS = {
 	hue: 30,
+	hueWithNeutrals: 20,
+	neutralsDelta: 0.025,
 	ab: 0.04,
 	neutralChroma: 0.04,
 	neutralTint: 0.02,
@@ -38,19 +44,9 @@ export const THRESHOLDS = {
  */
 export const CLOSE_PAIRS = [
 	{
-		themes: ["cobalt", "modern-neutral"],
-		light: { hue: 28.5, ab: 0.148 },
-		dark: { hue: 43.5, ab: 0.123 },
-	},
-	{
 		themes: ["jade", "spartan"],
 		light: { hue: 14, ab: 0.025 },
 		dark: { hue: 12.6, ab: 0.035 },
-	},
-	{
-		themes: ["jade", "sprout"],
-		light: { hue: 28, ab: 0.051 },
-		dark: { hue: 30, ab: 0.069 },
 	},
 	{
 		themes: ["jade", "walrus"],
@@ -61,11 +57,6 @@ export const CLOSE_PAIRS = [
 		themes: ["spartan", "sprout"],
 		light: { hue: 14, ab: 0.041 },
 		dark: { hue: 17.4, ab: 0.06 },
-	},
-	{
-		themes: ["spartan", "walrus"],
-		light: { hue: 46.3, ab: 0.061 },
-		dark: { hue: 25.6, ab: 0.041 },
 	},
 ];
 
@@ -86,39 +77,65 @@ export function paintedColor(value) {
 
 const round = (value, places) => Number(value.toFixed(places));
 
-/** Compare two oklch() primaries. `distinct` is the verdict for one mode. */
-export function comparePrimaries(first, second, thresholds = THRESHOLDS) {
+export const NEUTRAL_TOKENS = ["background", "foreground"];
+
+/** The larger of the two themes' `--background` and `--foreground` differences, ΔE-OK. */
+export function neutralDistance(first, second) {
+	return round(
+		Math.max(
+			...NEUTRAL_TOKENS.map((token) => {
+				const [p, q] = [first[token], second[token]].map(paintedColor);
+				return Math.hypot(p.l - q.l, p.a - q.a, p.b - q.b);
+			}),
+		),
+		3,
+	);
+}
+
+/**
+ * Compare two oklch() primaries. `distinct` is the verdict for one mode. `neutrals` is the
+ * themes' neutralDistance in that mode; without it the neutrals count as the same.
+ */
+export function comparePrimaries(first, second, thresholds = THRESHOLDS, neutrals = 0) {
 	const [p, q] = [first, second].map(paintedColor);
-	const neutrals = [p, q].filter((color) => color.c < thresholds.neutralChroma).length;
-	if (neutrals === 2) {
+	const greys = [p, q].filter((color) => color.c < thresholds.neutralChroma).length;
+	if (greys === 2) {
 		const lightness = round(Math.abs(p.l - q.l), 3);
 		return { kind: "neutral", lightness, distinct: lightness >= thresholds.neutralLightness };
 	}
 	const turn = Math.abs(p.h - q.h) % 360;
 	const hue = round(Math.min(turn, 360 - turn), 1);
 	const ab = round(Math.hypot(p.a - q.a, p.b - q.b), 3);
-	if (neutrals === 1) {
+	if (greys === 1) {
 		if (Math.min(p.c, q.c) < thresholds.neutralTint) {
 			return { kind: "neutral-hued", ab, distinct: ab >= thresholds.ab };
 		}
 		return { kind: "neutral-hued", hue, ab, distinct: hue >= thresholds.hue && ab >= thresholds.ab };
 	}
-	return { kind: "hued", hue, ab, distinct: hue >= thresholds.hue && ab >= thresholds.ab };
+	const minHue =
+		neutrals >= thresholds.neutralsDelta ? thresholds.hueWithNeutrals : thresholds.hue;
+	return { kind: "hued", hue, ab, neutrals, distinct: hue >= minHue && ab >= thresholds.ab };
 }
 
-/** `{ name: css source }` → `{ name: { light, dark } }` primaries. */
+/** `{ name: css source }` → `{ name: { light, dark, neutrals } }`, the colours compared. */
 export function themePrimaries(sources) {
 	return Object.fromEntries(
-		Object.entries(sources).map(([name, css]) => [
-			name,
-			Object.fromEntries(
-				MODES.map(([mode, selector]) => {
-					const primary = tokensInBlock(css, selector).get("primary");
-					if (!primary) throw new Error(`Theme "${name}" has no ${mode} --primary`);
-					return [mode, primary];
-				}),
-			),
-		]),
+		Object.entries(sources).map(([name, css]) => {
+			const theme = { neutrals: {} };
+			for (const [mode, selector] of MODES) {
+				const tokens = tokensInBlock(css, selector);
+				const value = (token) => {
+					const found = tokens.get(token);
+					if (!found) throw new Error(`Theme "${name}" has no ${mode} --${token}`);
+					return found;
+				};
+				theme[mode] = value("primary");
+				theme.neutrals[mode] = Object.fromEntries(
+					NEUTRAL_TOKENS.map((token) => [token, value(token)]),
+				);
+			}
+			return [name, theme];
+		}),
 	);
 }
 
@@ -129,10 +146,14 @@ export function themePairs(primaries, thresholds = THRESHOLDS) {
 		names.slice(i + 1).map((b) => ({
 			themes: [a, b],
 			...Object.fromEntries(
-				MODES.map(([mode]) => [
-					mode,
-					comparePrimaries(primaries[a][mode], primaries[b][mode], thresholds),
-				]),
+				MODES.map(([mode]) => {
+					const [first, second] = [primaries[a], primaries[b]].map((t) => t.neutrals?.[mode]);
+					const neutrals = first && second ? neutralDistance(first, second) : 0;
+					return [
+						mode,
+						comparePrimaries(primaries[a][mode], primaries[b][mode], thresholds, neutrals),
+					];
+				}),
 			),
 		})),
 	);
@@ -194,7 +215,14 @@ export function distanceTable(primaries, closePairs = CLOSE_PAIRS) {
 		.sort((p, q) => closeness(p) - closeness(q))
 		.map((pair) => {
 			const distinct = MODES.every(([mode]) => pair[mode].distinct);
-			const status = distinct ? "distinct" : kept.has(key(pair.themes)) ? "kept" : "**too close**";
+			const byNeutrals = MODES.some(([mode]) => pair[mode].hue < THRESHOLDS.hue);
+			const status = distinct
+				? byNeutrals
+					? `distinct by neutrals (ΔE ${MODES.map(([mode]) => pair[mode].neutrals.toFixed(3)).join(" / ")})`
+					: "distinct"
+				: kept.has(key(pair.themes))
+					? "kept"
+					: "**too close**";
 			return `| ${pair.themes.join(" | ")} | ${describe(pair.light)} | ${describe(pair.dark)} | ${status} |`;
 		});
 	return [
@@ -205,18 +233,26 @@ export function distanceTable(primaries, closePairs = CLOSE_PAIRS) {
 }
 
 /**
- * The whole-degree OKLCH hues at which a hued primary would still be `hue` away from every
- * hued theme, in one mode, as `[from, to]` ranges. Chroma decides the a/b distance, so a
- * quiet colour inside a range can still fail.
+ * The whole-degree OKLCH hues at which a hued primary would be far enough from every hued
+ * theme in one mode, as `[from, to]` ranges. The hue needed depends on the new theme's
+ * neutrals (`null`: unlike every theme's). Chroma decides the a/b distance, so a quiet
+ * colour inside a range can still fail.
  */
-function freeHueList(primaries, mode, thresholds) {
+function freeHueList(primaries, mode, neutrals, thresholds) {
 	const taken = Object.values(primaries)
-		.map((primary) => paintedColor(primary[mode]))
-		.filter((color) => color.c >= thresholds.neutralChroma);
+		.map((theme) => ({ theme, color: paintedColor(theme[mode]) }))
+		.filter(({ color }) => color.c >= thresholds.neutralChroma)
+		.map(({ theme, color }) => {
+			const theirs = theme.neutrals?.[mode];
+			const differ =
+				neutrals === null ||
+				(theirs && neutralDistance(neutrals[mode], theirs) >= thresholds.neutralsDelta);
+			return { h: color.h, min: differ ? thresholds.hueWithNeutrals : thresholds.hue };
+		});
 	return Array.from({ length: 360 }, (_, hue) => hue).filter((hue) =>
-		taken.every((color) => {
-			const turn = Math.abs(hue - color.h) % 360;
-			return round(Math.min(turn, 360 - turn), 1) >= thresholds.hue;
+		taken.every(({ h, min }) => {
+			const turn = Math.abs(hue - h) % 360;
+			return round(Math.min(turn, 360 - turn), 1) >= min;
 		}),
 	);
 }
@@ -231,23 +267,39 @@ function ranges(hues) {
 	return found;
 }
 
-/** The free hues in light, in dark and in both, as `[from, to]` ranges. */
-export function freeHues(primaries, thresholds = THRESHOLDS) {
-	const [light, dark] = MODES.map(([mode]) => freeHueList(primaries, mode, thresholds));
+/**
+ * The free hues in light, in dark and in both, as `[from, to]` ranges.
+ * @param {Record<string, any>} primaries
+ * @param {Record<string, any> | null} [neutrals]
+ */
+export function freeHues(primaries, neutrals = null, thresholds = THRESHOLDS) {
+	const [light, dark] = MODES.map(([mode]) =>
+		freeHueList(primaries, mode, neutrals, thresholds),
+	);
 	const both = light.filter((hue) => dark.includes(hue));
 	return { light: ranges(light), dark: ranges(dark), both: ranges(both) };
 }
 
+/** The neutrals the table is worked out for: a zinc theme's, a warm-paper theme's, none. */
+const NEUTRAL_EXAMPLES = [
+	["Zinc, as `modern-neutral`", "modern-neutral"],
+	["Warm paper, as `paper`", "paper"],
+	["Unlike every theme (best case)", null],
+];
+
 /** The free hues as a Markdown table. */
 export function freeHueTable(primaries) {
 	const text = (found) => found.map(([from, to]) => `${from}° to ${to}°`).join(", ") || "none";
-	const free = freeHues(primaries);
+	const rows = NEUTRAL_EXAMPLES.filter(([, name]) => name === null || primaries[name]).map(
+		([label, name]) => {
+			const free = freeHues(primaries, name === null ? null : primaries[name].neutrals);
+			return `| ${label} | ${text(free.light)} | ${text(free.dark)} | ${text(free.both)} |`;
+		},
+	);
 	return [
-		"| Mode | Free hues for a new hued theme |",
-		"|---|---|",
-		`| Light | ${text(free.light)} |`,
-		`| Dark | ${text(free.dark)} |`,
-		`| Both | ${text(free.both)} |`,
+		"| New theme's neutrals | Free in light | Free in dark | Free in both |",
+		"|---|---|---|---|",
+		...rows,
 	].join("\n");
 }
 

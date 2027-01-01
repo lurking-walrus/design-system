@@ -43,12 +43,9 @@ describe("the package's themes", () => {
 
 	it("allow existing pairs only: a new theme must meet the threshold", () => {
 		expect(CLOSE_PAIRS.map((pair) => pair.themes.join(" + "))).toEqual([
-			"cobalt + modern-neutral",
 			"jade + spartan",
-			"jade + sprout",
 			"jade + walrus",
 			"spartan + sprout",
-			"spartan + walrus",
 		]);
 	});
 
@@ -95,9 +92,54 @@ describe("a new theme", () => {
 	});
 });
 
+describe("hues 20 to 30 degrees apart", () => {
+	const with_ = (hue: number, background: string) => ({
+		...theme(`oklch(0.55 0.1 ${hue})`),
+		neutrals: {
+			light: { background, foreground: "oklch(0.21 0.006 286)" },
+			dark: { background, foreground: "oklch(0.21 0.006 286)" },
+		},
+	});
+	const white = "oklch(1 0 0)";
+	const paperish = "oklch(0.96 0.02 85)";
+	const check = (hue: number, background: string) =>
+		checkDistances({ first: with_(200, white), second: with_(hue, background) }, []);
+
+	it("pass when the neutrals differ", () => {
+		expect(check(225, paperish)).toEqual([]);
+	});
+
+	it("fail when the neutrals are the same", () => {
+		expect(check(225, white)).toHaveLength(2);
+	});
+
+	it("fail under 20 degrees even with different neutrals", () => {
+		expect(check(219, paperish)).toHaveLength(2);
+	});
+
+	it("need the neutrals to differ in the mode where the hues are close", () => {
+		const second = with_(225, paperish);
+		second.neutrals.dark = with_(225, white).neutrals.dark;
+		const problems = checkDistances({ first: with_(200, white), second }, []);
+		expect(problems).toEqual([expect.stringContaining("(dark)")]);
+	});
+
+	it("do not relax the rule for a near-grey copy", () => {
+		const copy = { ...with_(200, paperish), ...theme("oklch(0.55 0.03 200)") };
+		expect(checkDistances({ first: with_(200, white), copy }, [])).toHaveLength(2);
+	});
+});
+
 describe("free hues", () => {
 	it("leaves out everything within 30 degrees of a theme in that mode", () => {
-		const free = freeHues({ blue: theme("oklch(0.55 0.1 200)") });
+		const blue = {
+			...theme("oklch(0.55 0.1 200)"),
+			neutrals: {
+				light: { background: "oklch(1 0 0)", foreground: "oklch(0.2 0 0)" },
+				dark: { background: "oklch(0.2 0 0)", foreground: "oklch(1 0 0)" },
+			},
+		};
+		const free = freeHues({ blue }, blue.neutrals);
 		expect(free.both).toHaveLength(2);
 		const [below, above] = free.both;
 		expect(below?.[1]).toBeLessThanOrEqual(171);
