@@ -82,8 +82,9 @@ No earlier theme's colours changed.
 
 ### Changed
 
-- **Breaking:** theme `gestplate` is renamed `jade`, because themes carry neutral names.
-  Its colours and other values are unchanged. There is no alias under the old name.
+- **Breaking:** the theme now called `jade` is renamed from its earlier, product-specific
+  name, because themes carry neutral names. Its colours and other values are unchanged.
+  There is no alias under the old name.
 
 ### Migration
 
@@ -154,9 +155,9 @@ No theme's colours changed.
 - Text on `success` and `destructive` fills is at least 4.5:1 at rest in every theme (it
   was as low as 3.04:1).
   - White text kept, fill darkened, light mode: `destructive` in `cobalt` and `sprout`;
-    `success` in `modern-neutral`, `spartan`, `gestplate` and `sprout`.
+    `success` in `modern-neutral`, `spartan`, `jade` and `sprout`.
   - Foreground changed to near-black, dark mode: `destructive` in `modern-neutral`,
-    `cobalt`, `spartan`, `gestplate` and `sprout`.
+    `cobalt`, `spartan`, `jade` and `sprout`.
   - Foreground changed to pure white: `success` in `walrus` light.
 - The contrast check scores colours as 8-bit screens paint them, and scores a control's
   border over the fill the control paints.
@@ -409,7 +410,7 @@ border colour outside any layer, which overrides them.
 ### Fixed
 
 - `Table`'s horizontally scrollable wrapper had no way to reach it by keyboard, failing WCAG 2.1.1 — added `tabIndex`, `role="region"`, and an `aria-label`.
-- Nudged `muted-foreground` and dark-mode `destructive` a few hundredths of L across the `cobalt`, `gestplate`, `modern-neutral`, and `spartan` themes to close token pairs that fell just short of WCAG AA contrast.
+- Nudged `muted-foreground` and dark-mode `destructive` a few hundredths of L across the `cobalt`, `jade`, `modern-neutral`, and `spartan` themes to close token pairs that fell just short of WCAG AA contrast.
 
 ## [0.6.1] - 2026-08-27
 
@@ -441,7 +442,7 @@ border colour outside any layer, which overrides them.
 
 ### Added
 
-- `gestplate` theme — warm-stone neutrals, teal accent, amber warmth, 8px
+- `jade` theme (under an earlier name until 0.21.0) — warm-stone neutrals, teal accent, amber warmth, 8px
   radius.
 
 ## [0.3.0] - 2026-07-07
