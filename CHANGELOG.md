@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-31
+
+### Added
+
+- Token `--primary-text` (utility `text-primary-text`): the brand as text or a thin stroke.
+  It is `var(--primary)` in every earlier theme, so they look the same. The `link` button
+  and the border of a checked `Checkbox` and `Switch` use it. It is in the token, Swift and
+  terminal exports. A theme file of your own without it falls back to `--primary`.
+- Theme `plum`: a violet-purple brand on neutral greys with a faint violet tint, 8px radius.
+- Theme `paper`: a burgundy brand (`#6b183a` in light, `#faa9c1` in dark) on warm paper
+  neutrals, 10px radius.
+- Theme `lime`: a bright yellow-green brand with deep green `primary-text` and focus ring in
+  light, on neutral greys with a faint warm-green tint, 8px radius.
+- Theme `coral`: warm paper neutrals, deep green-black ink and a coral brand with an ink
+  label in light, 10px radius.
+- Theme `magenta`: dark-first, magenta on cool near-black, cool light grey in light, 8px
+  radius.
+- `pnpm themes:distance` prints the hues still free for a new theme, and
+  [Themes](./docs/THEMES.md) records them.
+- The contrast check measures `primary-text`, the focus ring, hovered button labels and the
+  checked switch thumb against its ring, and `input` on `muted` (earlier themes that miss it are
+  recorded).
+  Pairs that earlier themes miss are recorded and may not get worse.
+
+### Changed
+
+- The theme distance rule: two hued primaries may be 20° of hue apart, instead of 30°, when
+  the themes' `background` differs by at least 0.035 in OKLab, or their `foreground` differs
+  in tint by at least 0.04. Two pairs
+  pass under it and left the list of kept pairs: `jade` and `sprout`, `spartan` and `walrus`.
+- The checked `Switch` has a 2px border in `primary-text` and a ring of the same colour round
+  its thumb, and an invalid checked `Switch` has a gap inside its red border and a smaller
+  thumb.
+  - A valid checked switch shifts some faint edge pixels in every theme (135 to 184 per
+    switch at 1x, each at most 11 of 255).
+  - An invalid checked switch changes visibly in every theme, on purpose: the gap and the
+    smaller thumb move about 308 to 388 pixels at 1x.
+  - Adopters' pixel-comparison baselines for switches need updating.
+
+No earlier theme's colours changed.
+
 ## [0.21.1] - 2026-12-31
 
 ### Fixed

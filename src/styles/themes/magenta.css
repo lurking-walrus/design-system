@@ -1,0 +1,94 @@
+/* Magenta — a dark-first look: a magenta brand on cool near-black neutrals, with a cool
+ * very light grey in light, 8px radius. */
+@import "../base.css";
+@import "../fonts.css";
+
+:root {
+	--background: oklch(0.962 0.01 250);
+	--foreground: oklch(0.25 0.055 265);
+	--card: oklch(0.987 0.005 250);
+	--card-foreground: oklch(0.25 0.055 265);
+	--popover: oklch(0.987 0.005 250);
+	--popover-foreground: oklch(0.25 0.055 265);
+
+	--muted: oklch(0.935 0.015 252);
+	--muted-foreground: oklch(0.48 0.045 262);
+
+	--primary: oklch(0.53 0.22 335);
+	--primary-foreground: oklch(0.985 0.005 250);
+	--primary-text: var(--primary);
+
+	--secondary: oklch(0.925 0.018 252);
+	--secondary-foreground: oklch(0.25 0.055 265);
+
+	--accent: oklch(0.915 0.024 255);
+	--accent-foreground: oklch(0.25 0.055 265);
+
+	--destructive: oklch(0.52 0.2 27);
+	--destructive-foreground: oklch(0.985 0.005 250);
+	--success: oklch(0.48 0.11 160);
+	--success-foreground: oklch(0.985 0.005 250);
+	--warning: oklch(0.62 0.13 70);
+	--warning-foreground: oklch(0.17 0.03 265);
+
+	--border: oklch(0.88 0.022 255);
+	--input: oklch(0.6 0.035 260);
+	--ring: oklch(0.53 0.22 335);
+	--overlay: oklch(0.25 0.055 265 / 0.5);
+
+	--radius: 0.5rem;
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	--shadow-xs: 0 1px 2px 0 oklch(0.25 0.055 265 / 0.05);
+	--shadow-sm: 0 1px 3px 0 oklch(0.25 0.055 265 / 0.1), 0 1px 2px -1px oklch(0.25 0.055 265 / 0.1);
+	--shadow-md:
+		0 4px 6px -1px oklch(0.25 0.055 265 / 0.1), 0 2px 4px -2px oklch(0.25 0.055 265 / 0.1);
+	--shadow-lg:
+		0 10px 15px -3px oklch(0.25 0.055 265 / 0.1), 0 4px 6px -4px oklch(0.25 0.055 265 / 0.1);
+
+	--font-geist-sans:
+		"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+.dark {
+	--background: oklch(0.155 0.032 268);
+	--foreground: oklch(0.93 0.028 250);
+	--card: oklch(0.215 0.04 268);
+	--card-foreground: oklch(0.93 0.028 250);
+	--popover: oklch(0.215 0.04 268);
+	--popover-foreground: oklch(0.93 0.028 250);
+
+	--muted: oklch(0.235 0.04 268);
+	--muted-foreground: oklch(0.72 0.04 255);
+
+	--primary: oklch(0.72 0.22 335);
+	--primary-foreground: oklch(0.155 0.032 268);
+	--primary-text: var(--primary);
+
+	--secondary: oklch(0.26 0.045 268);
+	--secondary-foreground: oklch(0.93 0.028 250);
+
+	--accent: oklch(0.31 0.055 268);
+	--accent-foreground: oklch(0.93 0.028 250);
+
+	--destructive: oklch(0.71 0.17 23);
+	--destructive-foreground: oklch(0.155 0.032 268);
+	--success: oklch(0.74 0.15 162);
+	--success-foreground: oklch(0.155 0.032 268);
+	--warning: oklch(0.825 0.15 82);
+	--warning-foreground: oklch(0.155 0.032 268);
+
+	--border: oklch(1 0 0 / 0.11);
+	--input: oklch(1 0 0 / 0.38);
+	--ring: oklch(0.72 0.22 335);
+	--overlay: oklch(0 0 0 / 0.7);
+
+	--shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+	--shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.4), 0 1px 2px -1px oklch(0 0 0 / 0.4);
+	--shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.4), 0 2px 4px -2px oklch(0 0 0 / 0.4);
+	--shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.5), 0 4px 6px -4px oklch(0 0 0 / 0.5);
+}

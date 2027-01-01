@@ -18,6 +18,7 @@
 
 	--primary: oklch(0.537 0.17 239.7);
 	--primary-foreground: oklch(0.99 0.01 240);
+	--primary-text: var(--primary);
 
 	--secondary: oklch(0.94 0.016 245);
 	--secondary-foreground: oklch(0.25 0.04 255);
@@ -68,6 +69,7 @@
 
 	--primary: oklch(0.72 0.155 232);
 	--primary-foreground: oklch(0.16 0.03 258);
+	--primary-text: var(--primary);
 
 	--secondary: oklch(0.28 0.032 258);
 	--secondary-foreground: oklch(0.96 0.01 240);

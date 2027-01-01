@@ -62,7 +62,7 @@ const PALETTE_RE = asClass(PALETTE_CLASS);
 const SPACING_RE = asClass("(?:[pm][trblxyse]?|gap(?:-[xy])?|space-[xy])-\\[[^\\]\\s]+\\]");
 const STATUS_RE = asClass("text-(?:success|warning|destructive)(?:/\\d{1,3})?");
 const TOKEN_COLOUR =
-	"(?:bg|text|border|ring|fill|stroke|outline)-(?:background|foreground|card|popover|primary|secondary|muted|accent|destructive|success|warning|border|input|ring|overlay)(?:-foreground)?(?:/\\d{1,3})?";
+	"(?:bg|text|border|ring|fill|stroke|outline)-(?:background|foreground|card|popover|primary|secondary|muted|accent|destructive|success|warning|border|input|ring|overlay)(?:-foreground|-text)?(?:/\\d{1,3})?";
 const COLOUR_CLASS_RE = asClass(`${TOKEN_COLOUR}|${PALETTE_CLASS}`);
 
 const HEX_RE = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g;

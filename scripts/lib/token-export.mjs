@@ -15,6 +15,7 @@ const TERMINAL_ROLES = {
 	destructive: "destructive",
 	muted: "muted-foreground",
 	primary: "primary",
+	primaryText: "primary-text",
 };
 const TERMINAL_README =
 	"Colours for command-line tools, for light and for dark terminals. Never carry meaning by colour alone: add a word or a symbol. Print no colour when NO_COLOR is set and not empty, or when the output is not a terminal. Use hex when COLORTERM is truecolor or 24bit, otherwise ansi256. muted is for secondary text.";

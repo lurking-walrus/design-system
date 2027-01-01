@@ -40,6 +40,32 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | cobalt | dark | `destructive-foreground` on `destructive` | 6.01:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `success-foreground` on `success` | 9.18:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `warning-foreground` on `warning` | 11.29:1 | 4.5:1 | ✅ pass |
+| coral | light | `foreground` on `background` | 12.61:1 | 4.5:1 | ✅ pass |
+| coral | light | `card-foreground` on `card` | 13.17:1 | 4.5:1 | ✅ pass |
+| coral | light | `popover-foreground` on `popover` | 13.17:1 | 4.5:1 | ✅ pass |
+| coral | light | `muted-foreground` on `muted` | 5.09:1 | 4.5:1 | ✅ pass |
+| coral | light | `muted-foreground` on `background` | 5.59:1 | 4.5:1 | ✅ pass |
+| coral | light | `foreground` on `card` | 13.17:1 | 4.5:1 | ✅ pass |
+| coral | light | `muted-foreground` on `card` | 5.83:1 | 4.5:1 | ✅ pass |
+| coral | light | `primary-foreground` on `primary` | 4.98:1 | 4.5:1 | ✅ pass |
+| coral | light | `secondary-foreground` on `secondary` | 11.13:1 | 4.5:1 | ✅ pass |
+| coral | light | `accent-foreground` on `accent` | 10.92:1 | 4.5:1 | ✅ pass |
+| coral | light | `destructive-foreground` on `destructive` | 7.66:1 | 4.5:1 | ✅ pass |
+| coral | light | `success-foreground` on `success` | 5.54:1 | 4.5:1 | ✅ pass |
+| coral | light | `warning-foreground` on `warning` | 5.44:1 | 4.5:1 | ✅ pass |
+| coral | dark | `foreground` on `background` | 15.73:1 | 4.5:1 | ✅ pass |
+| coral | dark | `card-foreground` on `card` | 13.59:1 | 4.5:1 | ✅ pass |
+| coral | dark | `popover-foreground` on `popover` | 13.59:1 | 4.5:1 | ✅ pass |
+| coral | dark | `muted-foreground` on `muted` | 6.29:1 | 4.5:1 | ✅ pass |
+| coral | dark | `muted-foreground` on `background` | 7.47:1 | 4.5:1 | ✅ pass |
+| coral | dark | `foreground` on `card` | 13.59:1 | 4.5:1 | ✅ pass |
+| coral | dark | `muted-foreground` on `card` | 6.45:1 | 4.5:1 | ✅ pass |
+| coral | dark | `primary-foreground` on `primary` | 6.75:1 | 4.5:1 | ✅ pass |
+| coral | dark | `secondary-foreground` on `secondary` | 12.14:1 | 4.5:1 | ✅ pass |
+| coral | dark | `accent-foreground` on `accent` | 10.68:1 | 4.5:1 | ✅ pass |
+| coral | dark | `destructive-foreground` on `destructive` | 4.73:1 | 4.5:1 | ✅ pass |
+| coral | dark | `success-foreground` on `success` | 8.22:1 | 4.5:1 | ✅ pass |
+| coral | dark | `warning-foreground` on `warning` | 10.34:1 | 4.5:1 | ✅ pass |
 | jade | light | `foreground` on `background` | 15.93:1 | 4.5:1 | ✅ pass |
 | jade | light | `card-foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
 | jade | light | `popover-foreground` on `popover` | 16.63:1 | 4.5:1 | ✅ pass |
@@ -66,6 +92,58 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | jade | dark | `destructive-foreground` on `destructive` | 5.80:1 | 4.5:1 | ✅ pass |
 | jade | dark | `success-foreground` on `success` | 7.41:1 | 4.5:1 | ✅ pass |
 | jade | dark | `warning-foreground` on `warning` | 10.69:1 | 4.5:1 | ✅ pass |
+| lime | light | `foreground` on `background` | 16.59:1 | 4.5:1 | ✅ pass |
+| lime | light | `card-foreground` on `card` | 16.89:1 | 4.5:1 | ✅ pass |
+| lime | light | `popover-foreground` on `popover` | 16.89:1 | 4.5:1 | ✅ pass |
+| lime | light | `muted-foreground` on `muted` | 5.16:1 | 4.5:1 | ✅ pass |
+| lime | light | `muted-foreground` on `background` | 5.62:1 | 4.5:1 | ✅ pass |
+| lime | light | `foreground` on `card` | 16.89:1 | 4.5:1 | ✅ pass |
+| lime | light | `muted-foreground` on `card` | 5.72:1 | 4.5:1 | ✅ pass |
+| lime | light | `primary-foreground` on `primary` | 10.65:1 | 4.5:1 | ✅ pass |
+| lime | light | `secondary-foreground` on `secondary` | 14.79:1 | 4.5:1 | ✅ pass |
+| lime | light | `accent-foreground` on `accent` | 14.30:1 | 4.5:1 | ✅ pass |
+| lime | light | `destructive-foreground` on `destructive` | 5.48:1 | 4.5:1 | ✅ pass |
+| lime | light | `success-foreground` on `success` | 5.25:1 | 4.5:1 | ✅ pass |
+| lime | light | `warning-foreground` on `warning` | 5.17:1 | 4.5:1 | ✅ pass |
+| lime | dark | `foreground` on `background` | 16.80:1 | 4.5:1 | ✅ pass |
+| lime | dark | `card-foreground` on `card` | 14.64:1 | 4.5:1 | ✅ pass |
+| lime | dark | `popover-foreground` on `popover` | 14.64:1 | 4.5:1 | ✅ pass |
+| lime | dark | `muted-foreground` on `muted` | 6.17:1 | 4.5:1 | ✅ pass |
+| lime | dark | `muted-foreground` on `background` | 7.33:1 | 4.5:1 | ✅ pass |
+| lime | dark | `foreground` on `card` | 14.64:1 | 4.5:1 | ✅ pass |
+| lime | dark | `muted-foreground` on `card` | 6.39:1 | 4.5:1 | ✅ pass |
+| lime | dark | `primary-foreground` on `primary` | 11.40:1 | 4.5:1 | ✅ pass |
+| lime | dark | `secondary-foreground` on `secondary` | 13.07:1 | 4.5:1 | ✅ pass |
+| lime | dark | `accent-foreground` on `accent` | 10.46:1 | 4.5:1 | ✅ pass |
+| lime | dark | `destructive-foreground` on `destructive` | 4.75:1 | 4.5:1 | ✅ pass |
+| lime | dark | `success-foreground` on `success` | 7.87:1 | 4.5:1 | ✅ pass |
+| lime | dark | `warning-foreground` on `warning` | 6.90:1 | 4.5:1 | ✅ pass |
+| magenta | light | `foreground` on `background` | 14.46:1 | 4.5:1 | ✅ pass |
+| magenta | light | `card-foreground` on `card` | 15.54:1 | 4.5:1 | ✅ pass |
+| magenta | light | `popover-foreground` on `popover` | 15.54:1 | 4.5:1 | ✅ pass |
+| magenta | light | `muted-foreground` on `muted` | 5.40:1 | 4.5:1 | ✅ pass |
+| magenta | light | `muted-foreground` on `background` | 5.87:1 | 4.5:1 | ✅ pass |
+| magenta | light | `foreground` on `card` | 15.54:1 | 4.5:1 | ✅ pass |
+| magenta | light | `muted-foreground` on `card` | 6.30:1 | 4.5:1 | ✅ pass |
+| magenta | light | `primary-foreground` on `primary` | 5.73:1 | 4.5:1 | ✅ pass |
+| magenta | light | `secondary-foreground` on `secondary` | 12.92:1 | 4.5:1 | ✅ pass |
+| magenta | light | `accent-foreground` on `accent` | 12.56:1 | 4.5:1 | ✅ pass |
+| magenta | light | `destructive-foreground` on `destructive` | 5.83:1 | 4.5:1 | ✅ pass |
+| magenta | light | `success-foreground` on `success` | 5.89:1 | 4.5:1 | ✅ pass |
+| magenta | light | `warning-foreground` on `warning` | 5.12:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `foreground` on `background` | 15.98:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `card-foreground` on `card` | 14.39:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `popover-foreground` on `popover` | 14.39:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `muted-foreground` on `muted` | 6.74:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `muted-foreground` on `background` | 7.89:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `foreground` on `card` | 14.39:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `muted-foreground` on `card` | 7.10:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `primary-foreground` on `primary` | 7.10:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `secondary-foreground` on `secondary` | 12.71:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `accent-foreground` on `accent` | 10.80:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `destructive-foreground` on `destructive` | 7.06:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `success-foreground` on `success` | 9.03:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `warning-foreground` on `warning` | 11.29:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `foreground` on `background` | 17.72:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `card-foreground` on `card` | 17.72:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `popover-foreground` on `popover` | 17.72:1 | 4.5:1 | ✅ pass |
@@ -92,6 +170,58 @@ Regenerate after changing any theme's color tokens: `node scripts/check-contrast
 | modern-neutral | dark | `destructive-foreground` on `destructive` | 5.58:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `success-foreground` on `success` | 7.16:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `warning-foreground` on `warning` | 10.29:1 | 4.5:1 | ✅ pass |
+| paper | light | `foreground` on `background` | 15.75:1 | 4.5:1 | ✅ pass |
+| paper | light | `card-foreground` on `card` | 16.31:1 | 4.5:1 | ✅ pass |
+| paper | light | `popover-foreground` on `popover` | 16.31:1 | 4.5:1 | ✅ pass |
+| paper | light | `muted-foreground` on `muted` | 5.01:1 | 4.5:1 | ✅ pass |
+| paper | light | `muted-foreground` on `background` | 5.51:1 | 4.5:1 | ✅ pass |
+| paper | light | `foreground` on `card` | 16.31:1 | 4.5:1 | ✅ pass |
+| paper | light | `muted-foreground` on `card` | 5.70:1 | 4.5:1 | ✅ pass |
+| paper | light | `primary-foreground` on `primary` | 11.09:1 | 4.5:1 | ✅ pass |
+| paper | light | `secondary-foreground` on `secondary` | 13.87:1 | 4.5:1 | ✅ pass |
+| paper | light | `accent-foreground` on `accent` | 13.26:1 | 4.5:1 | ✅ pass |
+| paper | light | `destructive-foreground` on `destructive` | 5.37:1 | 4.5:1 | ✅ pass |
+| paper | light | `success-foreground` on `success` | 5.49:1 | 4.5:1 | ✅ pass |
+| paper | light | `warning-foreground` on `warning` | 4.89:1 | 4.5:1 | ✅ pass |
+| paper | dark | `foreground` on `background` | 15.92:1 | 4.5:1 | ✅ pass |
+| paper | dark | `card-foreground` on `card` | 13.92:1 | 4.5:1 | ✅ pass |
+| paper | dark | `popover-foreground` on `popover` | 13.92:1 | 4.5:1 | ✅ pass |
+| paper | dark | `muted-foreground` on `muted` | 6.26:1 | 4.5:1 | ✅ pass |
+| paper | dark | `muted-foreground` on `background` | 7.41:1 | 4.5:1 | ✅ pass |
+| paper | dark | `foreground` on `card` | 13.92:1 | 4.5:1 | ✅ pass |
+| paper | dark | `muted-foreground` on `card` | 6.48:1 | 4.5:1 | ✅ pass |
+| paper | dark | `primary-foreground` on `primary` | 9.92:1 | 4.5:1 | ✅ pass |
+| paper | dark | `secondary-foreground` on `secondary` | 12.52:1 | 4.5:1 | ✅ pass |
+| paper | dark | `accent-foreground` on `accent` | 9.99:1 | 4.5:1 | ✅ pass |
+| paper | dark | `destructive-foreground` on `destructive` | 6.30:1 | 4.5:1 | ✅ pass |
+| paper | dark | `success-foreground` on `success` | 8.00:1 | 4.5:1 | ✅ pass |
+| paper | dark | `warning-foreground` on `warning` | 10.43:1 | 4.5:1 | ✅ pass |
+| plum | light | `foreground` on `background` | 17.16:1 | 4.5:1 | ✅ pass |
+| plum | light | `card-foreground` on `card` | 17.41:1 | 4.5:1 | ✅ pass |
+| plum | light | `popover-foreground` on `popover` | 17.41:1 | 4.5:1 | ✅ pass |
+| plum | light | `muted-foreground` on `muted` | 4.99:1 | 4.5:1 | ✅ pass |
+| plum | light | `muted-foreground` on `background` | 5.47:1 | 4.5:1 | ✅ pass |
+| plum | light | `foreground` on `card` | 17.41:1 | 4.5:1 | ✅ pass |
+| plum | light | `muted-foreground` on `card` | 5.55:1 | 4.5:1 | ✅ pass |
+| plum | light | `primary-foreground` on `primary` | 5.85:1 | 4.5:1 | ✅ pass |
+| plum | light | `secondary-foreground` on `secondary` | 15.30:1 | 4.5:1 | ✅ pass |
+| plum | light | `accent-foreground` on `accent` | 14.74:1 | 4.5:1 | ✅ pass |
+| plum | light | `destructive-foreground` on `destructive` | 5.39:1 | 4.5:1 | ✅ pass |
+| plum | light | `success-foreground` on `success` | 4.96:1 | 4.5:1 | ✅ pass |
+| plum | light | `warning-foreground` on `warning` | 5.45:1 | 4.5:1 | ✅ pass |
+| plum | dark | `foreground` on `background` | 16.55:1 | 4.5:1 | ✅ pass |
+| plum | dark | `card-foreground` on `card` | 14.24:1 | 4.5:1 | ✅ pass |
+| plum | dark | `popover-foreground` on `popover` | 14.24:1 | 4.5:1 | ✅ pass |
+| plum | dark | `muted-foreground` on `muted` | 6.12:1 | 4.5:1 | ✅ pass |
+| plum | dark | `muted-foreground` on `background` | 7.12:1 | 4.5:1 | ✅ pass |
+| plum | dark | `foreground` on `card` | 14.24:1 | 4.5:1 | ✅ pass |
+| plum | dark | `muted-foreground` on `card` | 6.12:1 | 4.5:1 | ✅ pass |
+| plum | dark | `primary-foreground` on `primary` | 6.99:1 | 4.5:1 | ✅ pass |
+| plum | dark | `secondary-foreground` on `secondary` | 13.26:1 | 4.5:1 | ✅ pass |
+| plum | dark | `accent-foreground` on `accent` | 10.70:1 | 4.5:1 | ✅ pass |
+| plum | dark | `destructive-foreground` on `destructive` | 6.42:1 | 4.5:1 | ✅ pass |
+| plum | dark | `success-foreground` on `success` | 7.76:1 | 4.5:1 | ✅ pass |
+| plum | dark | `warning-foreground` on `warning` | 10.34:1 | 4.5:1 | ✅ pass |
 | spartan | light | `foreground` on `background` | 17.72:1 | 4.5:1 | ✅ pass |
 | spartan | light | `card-foreground` on `card` | 17.72:1 | 4.5:1 | ✅ pass |
 | spartan | light | `popover-foreground` on `popover` | 17.72:1 | 4.5:1 | ✅ pass |
@@ -221,6 +351,22 @@ opacity on the text is blended over that surface.
 | cobalt | dark | success | description | `foreground/90` on `success/5` | 13.03:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | warning | title | `foreground` on `warning/5` | 15.93:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | warning | description | `foreground/90` on `warning/5` | 13.03:1 | 4.5:1 | ✅ pass |
+| coral | light | default | title | `card-foreground` on `card` | 13.17:1 | 4.5:1 | ✅ pass |
+| coral | light | default | description | `card-foreground/90` on `card` | 9.71:1 | 4.5:1 | ✅ pass |
+| coral | light | destructive | title | `foreground` on `destructive/5` | 11.54:1 | 4.5:1 | ✅ pass |
+| coral | light | destructive | description | `foreground/90` on `destructive/5` | 8.76:1 | 4.5:1 | ✅ pass |
+| coral | light | success | title | `foreground` on `success/5` | 11.76:1 | 4.5:1 | ✅ pass |
+| coral | light | success | description | `foreground/90` on `success/5` | 8.81:1 | 4.5:1 | ✅ pass |
+| coral | light | warning | title | `foreground` on `warning/5` | 12.00:1 | 4.5:1 | ✅ pass |
+| coral | light | warning | description | `foreground/90` on `warning/5` | 9.00:1 | 4.5:1 | ✅ pass |
+| coral | dark | default | title | `card-foreground` on `card` | 13.59:1 | 4.5:1 | ✅ pass |
+| coral | dark | default | description | `card-foreground/90` on `card` | 11.25:1 | 4.5:1 | ✅ pass |
+| coral | dark | destructive | title | `foreground` on `destructive/5` | 15.38:1 | 4.5:1 | ✅ pass |
+| coral | dark | destructive | description | `foreground/90` on `destructive/5` | 12.63:1 | 4.5:1 | ✅ pass |
+| coral | dark | success | title | `foreground` on `success/5` | 14.46:1 | 4.5:1 | ✅ pass |
+| coral | dark | success | description | `foreground/90` on `success/5` | 11.86:1 | 4.5:1 | ✅ pass |
+| coral | dark | warning | title | `foreground` on `warning/5` | 14.46:1 | 4.5:1 | ✅ pass |
+| coral | dark | warning | description | `foreground/90` on `warning/5` | 11.87:1 | 4.5:1 | ✅ pass |
 | jade | light | default | title | `card-foreground` on `card` | 16.63:1 | 4.5:1 | ✅ pass |
 | jade | light | default | description | `card-foreground/90` on `card` | 12.27:1 | 4.5:1 | ✅ pass |
 | jade | light | destructive | title | `foreground` on `destructive/5` | 14.55:1 | 4.5:1 | ✅ pass |
@@ -237,6 +383,38 @@ opacity on the text is blended over that surface.
 | jade | dark | success | description | `foreground/90` on `success/5` | 11.10:1 | 4.5:1 | ✅ pass |
 | jade | dark | warning | title | `foreground` on `warning/5` | 13.23:1 | 4.5:1 | ✅ pass |
 | jade | dark | warning | description | `foreground/90` on `warning/5` | 10.89:1 | 4.5:1 | ✅ pass |
+| lime | light | default | title | `card-foreground` on `card` | 16.89:1 | 4.5:1 | ✅ pass |
+| lime | light | default | description | `card-foreground/90` on `card` | 12.49:1 | 4.5:1 | ✅ pass |
+| lime | light | destructive | title | `foreground` on `destructive/5` | 15.33:1 | 4.5:1 | ✅ pass |
+| lime | light | destructive | description | `foreground/90` on `destructive/5` | 11.63:1 | 4.5:1 | ✅ pass |
+| lime | light | success | title | `foreground` on `success/5` | 15.42:1 | 4.5:1 | ✅ pass |
+| lime | light | success | description | `foreground/90` on `success/5` | 11.61:1 | 4.5:1 | ✅ pass |
+| lime | light | warning | title | `foreground` on `warning/5` | 15.79:1 | 4.5:1 | ✅ pass |
+| lime | light | warning | description | `foreground/90` on `warning/5` | 11.85:1 | 4.5:1 | ✅ pass |
+| lime | dark | default | title | `card-foreground` on `card` | 14.64:1 | 4.5:1 | ✅ pass |
+| lime | dark | default | description | `card-foreground/90` on `card` | 12.10:1 | 4.5:1 | ✅ pass |
+| lime | dark | destructive | title | `foreground` on `destructive/5` | 16.30:1 | 4.5:1 | ✅ pass |
+| lime | dark | destructive | description | `foreground/90` on `destructive/5` | 13.37:1 | 4.5:1 | ✅ pass |
+| lime | dark | success | title | `foreground` on `success/5` | 15.64:1 | 4.5:1 | ✅ pass |
+| lime | dark | success | description | `foreground/90` on `success/5` | 12.87:1 | 4.5:1 | ✅ pass |
+| lime | dark | warning | title | `foreground` on `warning/5` | 15.80:1 | 4.5:1 | ✅ pass |
+| lime | dark | warning | description | `foreground/90` on `warning/5` | 12.95:1 | 4.5:1 | ✅ pass |
+| magenta | light | default | title | `card-foreground` on `card` | 15.54:1 | 4.5:1 | ✅ pass |
+| magenta | light | default | description | `card-foreground/90` on `card` | 11.60:1 | 4.5:1 | ✅ pass |
+| magenta | light | destructive | title | `foreground` on `destructive/5` | 13.33:1 | 4.5:1 | ✅ pass |
+| magenta | light | destructive | description | `foreground/90` on `destructive/5` | 10.20:1 | 4.5:1 | ✅ pass |
+| magenta | light | success | title | `foreground` on `success/5` | 13.44:1 | 4.5:1 | ✅ pass |
+| magenta | light | success | description | `foreground/90` on `success/5` | 10.32:1 | 4.5:1 | ✅ pass |
+| magenta | light | warning | title | `foreground` on `warning/5` | 13.73:1 | 4.5:1 | ✅ pass |
+| magenta | light | warning | description | `foreground/90` on `warning/5` | 10.43:1 | 4.5:1 | ✅ pass |
+| magenta | dark | default | title | `card-foreground` on `card` | 14.39:1 | 4.5:1 | ✅ pass |
+| magenta | dark | default | description | `card-foreground/90` on `card` | 11.80:1 | 4.5:1 | ✅ pass |
+| magenta | dark | destructive | title | `foreground` on `destructive/5` | 15.29:1 | 4.5:1 | ✅ pass |
+| magenta | dark | destructive | description | `foreground/90` on `destructive/5` | 12.44:1 | 4.5:1 | ✅ pass |
+| magenta | dark | success | title | `foreground` on `success/5` | 15.13:1 | 4.5:1 | ✅ pass |
+| magenta | dark | success | description | `foreground/90` on `success/5` | 12.37:1 | 4.5:1 | ✅ pass |
+| magenta | dark | warning | title | `foreground` on `warning/5` | 14.97:1 | 4.5:1 | ✅ pass |
+| magenta | dark | warning | description | `foreground/90` on `warning/5` | 12.27:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | default | title | `card-foreground` on `card` | 17.72:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | default | description | `card-foreground/90` on `card` | 13.35:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | destructive | title | `foreground` on `destructive/5` | 16.21:1 | 4.5:1 | ✅ pass |
@@ -253,6 +431,38 @@ opacity on the text is blended over that surface.
 | modern-neutral | dark | success | description | `foreground/90` on `success/5` | 13.04:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | warning | title | `foreground` on `warning/5` | 15.52:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | warning | description | `foreground/90` on `warning/5` | 12.76:1 | 4.5:1 | ✅ pass |
+| paper | light | default | title | `card-foreground` on `card` | 16.31:1 | 4.5:1 | ✅ pass |
+| paper | light | default | description | `card-foreground/90` on `card` | 12.16:1 | 4.5:1 | ✅ pass |
+| paper | light | destructive | title | `foreground` on `destructive/5` | 14.55:1 | 4.5:1 | ✅ pass |
+| paper | light | destructive | description | `foreground/90` on `destructive/5` | 11.02:1 | 4.5:1 | ✅ pass |
+| paper | light | success | title | `foreground` on `success/5` | 14.71:1 | 4.5:1 | ✅ pass |
+| paper | light | success | description | `foreground/90` on `success/5` | 11.14:1 | 4.5:1 | ✅ pass |
+| paper | light | warning | title | `foreground` on `warning/5` | 14.99:1 | 4.5:1 | ✅ pass |
+| paper | light | warning | description | `foreground/90` on `warning/5` | 11.35:1 | 4.5:1 | ✅ pass |
+| paper | dark | default | title | `card-foreground` on `card` | 13.92:1 | 4.5:1 | ✅ pass |
+| paper | dark | default | description | `card-foreground/90` on `card` | 11.49:1 | 4.5:1 | ✅ pass |
+| paper | dark | destructive | title | `foreground` on `destructive/5` | 15.02:1 | 4.5:1 | ✅ pass |
+| paper | dark | destructive | description | `foreground/90` on `destructive/5` | 12.37:1 | 4.5:1 | ✅ pass |
+| paper | dark | success | title | `foreground` on `success/5` | 14.77:1 | 4.5:1 | ✅ pass |
+| paper | dark | success | description | `foreground/90` on `success/5` | 12.16:1 | 4.5:1 | ✅ pass |
+| paper | dark | warning | title | `foreground` on `warning/5` | 14.60:1 | 4.5:1 | ✅ pass |
+| paper | dark | warning | description | `foreground/90` on `warning/5` | 12.02:1 | 4.5:1 | ✅ pass |
+| plum | light | default | title | `card-foreground` on `card` | 17.41:1 | 4.5:1 | ✅ pass |
+| plum | light | default | description | `card-foreground/90` on `card` | 13.05:1 | 4.5:1 | ✅ pass |
+| plum | light | destructive | title | `foreground` on `destructive/5` | 15.87:1 | 4.5:1 | ✅ pass |
+| plum | light | destructive | description | `foreground/90` on `destructive/5` | 12.06:1 | 4.5:1 | ✅ pass |
+| plum | light | success | title | `foreground` on `success/5` | 16.06:1 | 4.5:1 | ✅ pass |
+| plum | light | success | description | `foreground/90` on `success/5` | 12.24:1 | 4.5:1 | ✅ pass |
+| plum | light | warning | title | `foreground` on `warning/5` | 16.33:1 | 4.5:1 | ✅ pass |
+| plum | light | warning | description | `foreground/90` on `warning/5` | 12.41:1 | 4.5:1 | ✅ pass |
+| plum | dark | default | title | `card-foreground` on `card` | 14.24:1 | 4.5:1 | ✅ pass |
+| plum | dark | default | description | `card-foreground/90` on `card` | 11.78:1 | 4.5:1 | ✅ pass |
+| plum | dark | destructive | title | `foreground` on `destructive/5` | 15.60:1 | 4.5:1 | ✅ pass |
+| plum | dark | destructive | description | `foreground/90` on `destructive/5` | 12.81:1 | 4.5:1 | ✅ pass |
+| plum | dark | success | title | `foreground` on `success/5` | 15.45:1 | 4.5:1 | ✅ pass |
+| plum | dark | success | description | `foreground/90` on `success/5` | 12.74:1 | 4.5:1 | ✅ pass |
+| plum | dark | warning | title | `foreground` on `warning/5` | 15.18:1 | 4.5:1 | ✅ pass |
+| plum | dark | warning | description | `foreground/90` on `warning/5` | 12.45:1 | 4.5:1 | ✅ pass |
 | spartan | light | default | title | `card-foreground` on `card` | 17.72:1 | 4.5:1 | ✅ pass |
 | spartan | light | default | description | `card-foreground/90` on `card` | 13.35:1 | 4.5:1 | ✅ pass |
 | spartan | light | destructive | title | `foreground` on `destructive/5` | 16.21:1 | 4.5:1 | ✅ pass |
@@ -337,6 +547,18 @@ in a `Sidebar` and in the header of an `AppShell`.
 | cobalt | dark | header | active | `accent-foreground` on `accent` | 10.96:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | header | inactive | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | header | hover | `accent-foreground` on `accent/50` | 14.15:1 | 4.5:1 | ✅ pass |
+| coral | light | sidebar | active | `accent-foreground` on `accent` | 10.92:1 | 4.5:1 | ✅ pass |
+| coral | light | sidebar | inactive | `muted-foreground` on `card` | 5.83:1 | 4.5:1 | ✅ pass |
+| coral | light | sidebar | hover | `accent-foreground` on `accent/50` | 12.05:1 | 4.5:1 | ✅ pass |
+| coral | light | header | active | `accent-foreground` on `accent` | 10.92:1 | 4.5:1 | ✅ pass |
+| coral | light | header | inactive | `muted-foreground` on `background` | 5.59:1 | 4.5:1 | ✅ pass |
+| coral | light | header | hover | `accent-foreground` on `accent/50` | 11.74:1 | 4.5:1 | ✅ pass |
+| coral | dark | sidebar | active | `accent-foreground` on `accent` | 10.68:1 | 4.5:1 | ✅ pass |
+| coral | dark | sidebar | inactive | `muted-foreground` on `card` | 6.45:1 | 4.5:1 | ✅ pass |
+| coral | dark | sidebar | hover | `accent-foreground` on `accent/50` | 12.04:1 | 4.5:1 | ✅ pass |
+| coral | dark | header | active | `accent-foreground` on `accent` | 10.68:1 | 4.5:1 | ✅ pass |
+| coral | dark | header | inactive | `muted-foreground` on `background` | 7.47:1 | 4.5:1 | ✅ pass |
+| coral | dark | header | hover | `accent-foreground` on `accent/50` | 13.16:1 | 4.5:1 | ✅ pass |
 | jade | light | sidebar | active | `accent-foreground` on `accent` | 13.97:1 | 4.5:1 | ✅ pass |
 | jade | light | sidebar | inactive | `muted-foreground` on `card` | 5.13:1 | 4.5:1 | ✅ pass |
 | jade | light | sidebar | hover | `accent-foreground` on `accent/50` | 15.26:1 | 4.5:1 | ✅ pass |
@@ -349,6 +571,30 @@ in a `Sidebar` and in the header of an `AppShell`.
 | jade | dark | header | active | `accent-foreground` on `accent` | 9.79:1 | 4.5:1 | ✅ pass |
 | jade | dark | header | inactive | `muted-foreground` on `background` | 7.16:1 | 4.5:1 | ✅ pass |
 | jade | dark | header | hover | `accent-foreground` on `accent/50` | 12.12:1 | 4.5:1 | ✅ pass |
+| lime | light | sidebar | active | `accent-foreground` on `accent` | 14.30:1 | 4.5:1 | ✅ pass |
+| lime | light | sidebar | inactive | `muted-foreground` on `card` | 5.72:1 | 4.5:1 | ✅ pass |
+| lime | light | sidebar | hover | `accent-foreground` on `accent/50` | 15.60:1 | 4.5:1 | ✅ pass |
+| lime | light | header | active | `accent-foreground` on `accent` | 14.30:1 | 4.5:1 | ✅ pass |
+| lime | light | header | inactive | `muted-foreground` on `background` | 5.62:1 | 4.5:1 | ✅ pass |
+| lime | light | header | hover | `accent-foreground` on `accent/50` | 15.46:1 | 4.5:1 | ✅ pass |
+| lime | dark | sidebar | active | `accent-foreground` on `accent` | 10.46:1 | 4.5:1 | ✅ pass |
+| lime | dark | sidebar | inactive | `muted-foreground` on `card` | 6.39:1 | 4.5:1 | ✅ pass |
+| lime | dark | sidebar | hover | `accent-foreground` on `accent/50` | 12.42:1 | 4.5:1 | ✅ pass |
+| lime | dark | header | active | `accent-foreground` on `accent` | 10.46:1 | 4.5:1 | ✅ pass |
+| lime | dark | header | inactive | `muted-foreground` on `background` | 7.33:1 | 4.5:1 | ✅ pass |
+| lime | dark | header | hover | `accent-foreground` on `accent/50` | 13.63:1 | 4.5:1 | ✅ pass |
+| magenta | light | sidebar | active | `accent-foreground` on `accent` | 12.56:1 | 4.5:1 | ✅ pass |
+| magenta | light | sidebar | inactive | `muted-foreground` on `card` | 6.30:1 | 4.5:1 | ✅ pass |
+| magenta | light | sidebar | hover | `accent-foreground` on `accent/50` | 14.06:1 | 4.5:1 | ✅ pass |
+| magenta | light | header | active | `accent-foreground` on `accent` | 12.56:1 | 4.5:1 | ✅ pass |
+| magenta | light | header | inactive | `muted-foreground` on `background` | 5.87:1 | 4.5:1 | ✅ pass |
+| magenta | light | header | hover | `accent-foreground` on `accent/50` | 13.52:1 | 4.5:1 | ✅ pass |
+| magenta | dark | sidebar | active | `accent-foreground` on `accent` | 10.80:1 | 4.5:1 | ✅ pass |
+| magenta | dark | sidebar | inactive | `muted-foreground` on `card` | 7.10:1 | 4.5:1 | ✅ pass |
+| magenta | dark | sidebar | hover | `accent-foreground` on `accent/50` | 12.58:1 | 4.5:1 | ✅ pass |
+| magenta | dark | header | active | `accent-foreground` on `accent` | 10.80:1 | 4.5:1 | ✅ pass |
+| magenta | dark | header | inactive | `muted-foreground` on `background` | 7.89:1 | 4.5:1 | ✅ pass |
+| magenta | dark | header | hover | `accent-foreground` on `accent/50` | 13.62:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | sidebar | active | `accent-foreground` on `accent` | 16.12:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | sidebar | inactive | `muted-foreground` on `card` | 5.04:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | sidebar | hover | `accent-foreground` on `accent/50` | 16.97:1 | 4.5:1 | ✅ pass |
@@ -361,6 +607,30 @@ in a `Sidebar` and in the header of an `AppShell`.
 | modern-neutral | dark | header | active | `accent-foreground` on `accent` | 10.01:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | header | inactive | `muted-foreground` on `background` | 6.91:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | header | hover | `accent-foreground` on `accent/50` | 13.31:1 | 4.5:1 | ✅ pass |
+| paper | light | sidebar | active | `accent-foreground` on `accent` | 13.26:1 | 4.5:1 | ✅ pass |
+| paper | light | sidebar | inactive | `muted-foreground` on `card` | 5.70:1 | 4.5:1 | ✅ pass |
+| paper | light | sidebar | hover | `accent-foreground` on `accent/50` | 14.74:1 | 4.5:1 | ✅ pass |
+| paper | light | header | active | `accent-foreground` on `accent` | 13.26:1 | 4.5:1 | ✅ pass |
+| paper | light | header | inactive | `muted-foreground` on `background` | 5.51:1 | 4.5:1 | ✅ pass |
+| paper | light | header | hover | `accent-foreground` on `accent/50` | 14.47:1 | 4.5:1 | ✅ pass |
+| paper | dark | sidebar | active | `accent-foreground` on `accent` | 9.99:1 | 4.5:1 | ✅ pass |
+| paper | dark | sidebar | inactive | `muted-foreground` on `card` | 6.48:1 | 4.5:1 | ✅ pass |
+| paper | dark | sidebar | hover | `accent-foreground` on `accent/50` | 11.81:1 | 4.5:1 | ✅ pass |
+| paper | dark | header | active | `accent-foreground` on `accent` | 9.99:1 | 4.5:1 | ✅ pass |
+| paper | dark | header | inactive | `muted-foreground` on `background` | 7.41:1 | 4.5:1 | ✅ pass |
+| paper | dark | header | hover | `accent-foreground` on `accent/50` | 12.87:1 | 4.5:1 | ✅ pass |
+| plum | light | sidebar | active | `accent-foreground` on `accent` | 14.74:1 | 4.5:1 | ✅ pass |
+| plum | light | sidebar | inactive | `muted-foreground` on `card` | 5.55:1 | 4.5:1 | ✅ pass |
+| plum | light | sidebar | hover | `accent-foreground` on `accent/50` | 15.99:1 | 4.5:1 | ✅ pass |
+| plum | light | header | active | `accent-foreground` on `accent` | 14.74:1 | 4.5:1 | ✅ pass |
+| plum | light | header | inactive | `muted-foreground` on `background` | 5.47:1 | 4.5:1 | ✅ pass |
+| plum | light | header | hover | `accent-foreground` on `accent/50` | 15.89:1 | 4.5:1 | ✅ pass |
+| plum | dark | sidebar | active | `accent-foreground` on `accent` | 10.70:1 | 4.5:1 | ✅ pass |
+| plum | dark | sidebar | inactive | `muted-foreground` on `card` | 6.12:1 | 4.5:1 | ✅ pass |
+| plum | dark | sidebar | hover | `accent-foreground` on `accent/50` | 12.39:1 | 4.5:1 | ✅ pass |
+| plum | dark | header | active | `accent-foreground` on `accent` | 10.70:1 | 4.5:1 | ✅ pass |
+| plum | dark | header | inactive | `muted-foreground` on `background` | 7.12:1 | 4.5:1 | ✅ pass |
+| plum | dark | header | hover | `accent-foreground` on `accent/50` | 13.54:1 | 4.5:1 | ✅ pass |
 | spartan | light | sidebar | active | `accent-foreground` on `accent` | 16.12:1 | 4.5:1 | ✅ pass |
 | spartan | light | sidebar | inactive | `muted-foreground` on `card` | 5.04:1 | 4.5:1 | ✅ pass |
 | spartan | light | sidebar | hover | `accent-foreground` on `accent/50` | 16.97:1 | 4.5:1 | ✅ pass |
@@ -421,14 +691,34 @@ non-text boundary, held to 3:1.
 | cobalt | light | `muted-foreground` on `background` | 5.71:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `muted-foreground` on `card` | 6.63:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `muted-foreground` on `background` | 7.16:1 | 3.0:1 | ✅ pass |
+| coral | light | `muted-foreground` on `card` | 5.83:1 | 3.0:1 | ✅ pass |
+| coral | light | `muted-foreground` on `background` | 5.59:1 | 3.0:1 | ✅ pass |
+| coral | dark | `muted-foreground` on `card` | 6.45:1 | 3.0:1 | ✅ pass |
+| coral | dark | `muted-foreground` on `background` | 7.47:1 | 3.0:1 | ✅ pass |
 | jade | light | `muted-foreground` on `card` | 5.13:1 | 3.0:1 | ✅ pass |
 | jade | light | `muted-foreground` on `background` | 4.91:1 | 3.0:1 | ✅ pass |
 | jade | dark | `muted-foreground` on `card` | 6.48:1 | 3.0:1 | ✅ pass |
 | jade | dark | `muted-foreground` on `background` | 7.16:1 | 3.0:1 | ✅ pass |
+| lime | light | `muted-foreground` on `card` | 5.72:1 | 3.0:1 | ✅ pass |
+| lime | light | `muted-foreground` on `background` | 5.62:1 | 3.0:1 | ✅ pass |
+| lime | dark | `muted-foreground` on `card` | 6.39:1 | 3.0:1 | ✅ pass |
+| lime | dark | `muted-foreground` on `background` | 7.33:1 | 3.0:1 | ✅ pass |
+| magenta | light | `muted-foreground` on `card` | 6.30:1 | 3.0:1 | ✅ pass |
+| magenta | light | `muted-foreground` on `background` | 5.87:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `muted-foreground` on `card` | 7.10:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `muted-foreground` on `background` | 7.89:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `muted-foreground` on `card` | 5.04:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `muted-foreground` on `background` | 5.04:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | `muted-foreground` on `card` | 5.89:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | `muted-foreground` on `background` | 6.91:1 | 3.0:1 | ✅ pass |
+| paper | light | `muted-foreground` on `card` | 5.70:1 | 3.0:1 | ✅ pass |
+| paper | light | `muted-foreground` on `background` | 5.51:1 | 3.0:1 | ✅ pass |
+| paper | dark | `muted-foreground` on `card` | 6.48:1 | 3.0:1 | ✅ pass |
+| paper | dark | `muted-foreground` on `background` | 7.41:1 | 3.0:1 | ✅ pass |
+| plum | light | `muted-foreground` on `card` | 5.55:1 | 3.0:1 | ✅ pass |
+| plum | light | `muted-foreground` on `background` | 5.47:1 | 3.0:1 | ✅ pass |
+| plum | dark | `muted-foreground` on `card` | 6.12:1 | 3.0:1 | ✅ pass |
+| plum | dark | `muted-foreground` on `background` | 7.12:1 | 3.0:1 | ✅ pass |
 | spartan | light | `muted-foreground` on `card` | 5.04:1 | 3.0:1 | ✅ pass |
 | spartan | light | `muted-foreground` on `background` | 5.04:1 | 3.0:1 | ✅ pass |
 | spartan | dark | `muted-foreground` on `card` | 5.89:1 | 3.0:1 | ✅ pass |
@@ -471,6 +761,24 @@ held to 3:1. This measures the solid colour, not a translucent border or tint.
 | cobalt | dark | `destructive` on `background` | 5.89:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `destructive` on `card` | 5.46:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `destructive` on `popover` | 5.46:1 | 3.0:1 | ✅ pass |
+| coral | light | `warning` on `background` | 3.21:1 | 3.0:1 | ✅ pass |
+| coral | light | `warning` on `card` | 3.35:1 | 3.0:1 | ✅ pass |
+| coral | light | `warning` on `popover` | 3.35:1 | 3.0:1 | ✅ pass |
+| coral | light | `success` on `background` | 5.40:1 | 3.0:1 | ✅ pass |
+| coral | light | `success` on `card` | 5.64:1 | 3.0:1 | ✅ pass |
+| coral | light | `success` on `popover` | 5.64:1 | 3.0:1 | ✅ pass |
+| coral | light | `destructive` on `background` | 7.48:1 | 3.0:1 | ✅ pass |
+| coral | light | `destructive` on `card` | 7.80:1 | 3.0:1 | ✅ pass |
+| coral | light | `destructive` on `popover` | 7.80:1 | 3.0:1 | ✅ pass |
+| coral | dark | `warning` on `background` | 10.34:1 | 3.0:1 | ✅ pass |
+| coral | dark | `warning` on `card` | 8.94:1 | 3.0:1 | ✅ pass |
+| coral | dark | `warning` on `popover` | 8.94:1 | 3.0:1 | ✅ pass |
+| coral | dark | `success` on `background` | 8.22:1 | 3.0:1 | ✅ pass |
+| coral | dark | `success` on `card` | 7.10:1 | 3.0:1 | ✅ pass |
+| coral | dark | `success` on `popover` | 7.10:1 | 3.0:1 | ✅ pass |
+| coral | dark | `destructive` on `background` | 3.69:1 | 3.0:1 | ✅ pass |
+| coral | dark | `destructive` on `card` | 3.19:1 | 3.0:1 | ✅ pass |
+| coral | dark | `destructive` on `popover` | 3.19:1 | 3.0:1 | ✅ pass |
 | jade | light | `warning` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
 | jade | light | `warning` on `card` | 3.15:1 | 3.0:1 | ✅ pass |
 | jade | light | `warning` on `popover` | 3.15:1 | 3.0:1 | ✅ pass |
@@ -489,6 +797,42 @@ held to 3:1. This measures the solid colour, not a translucent border or tint.
 | jade | dark | `destructive` on `background` | 5.80:1 | 3.0:1 | ✅ pass |
 | jade | dark | `destructive` on `card` | 5.25:1 | 3.0:1 | ✅ pass |
 | jade | dark | `destructive` on `popover` | 5.25:1 | 3.0:1 | ✅ pass |
+| lime | light | `warning` on `background` | 3.21:1 | 3.0:1 | ✅ pass |
+| lime | light | `warning` on `card` | 3.27:1 | 3.0:1 | ✅ pass |
+| lime | light | `warning` on `popover` | 3.27:1 | 3.0:1 | ✅ pass |
+| lime | light | `success` on `background` | 5.28:1 | 3.0:1 | ✅ pass |
+| lime | light | `success` on `card` | 5.38:1 | 3.0:1 | ✅ pass |
+| lime | light | `success` on `popover` | 5.38:1 | 3.0:1 | ✅ pass |
+| lime | light | `destructive` on `background` | 5.52:1 | 3.0:1 | ✅ pass |
+| lime | light | `destructive` on `card` | 5.62:1 | 3.0:1 | ✅ pass |
+| lime | light | `destructive` on `popover` | 5.62:1 | 3.0:1 | ✅ pass |
+| lime | dark | `warning` on `background` | 6.90:1 | 3.0:1 | ✅ pass |
+| lime | dark | `warning` on `card` | 6.02:1 | 3.0:1 | ✅ pass |
+| lime | dark | `warning` on `popover` | 6.02:1 | 3.0:1 | ✅ pass |
+| lime | dark | `success` on `background` | 7.87:1 | 3.0:1 | ✅ pass |
+| lime | dark | `success` on `card` | 6.86:1 | 3.0:1 | ✅ pass |
+| lime | dark | `success` on `popover` | 6.86:1 | 3.0:1 | ✅ pass |
+| lime | dark | `destructive` on `background` | 3.71:1 | 3.0:1 | ✅ pass |
+| lime | dark | `destructive` on `card` | 3.24:1 | 3.0:1 | ✅ pass |
+| lime | dark | `destructive` on `popover` | 3.24:1 | 3.0:1 | ✅ pass |
+| magenta | light | `warning` on `background` | 3.35:1 | 3.0:1 | ✅ pass |
+| magenta | light | `warning` on `card` | 3.60:1 | 3.0:1 | ✅ pass |
+| magenta | light | `warning` on `popover` | 3.60:1 | 3.0:1 | ✅ pass |
+| magenta | light | `success` on `background` | 5.52:1 | 3.0:1 | ✅ pass |
+| magenta | light | `success` on `card` | 5.93:1 | 3.0:1 | ✅ pass |
+| magenta | light | `success` on `popover` | 5.93:1 | 3.0:1 | ✅ pass |
+| magenta | light | `destructive` on `background` | 5.47:1 | 3.0:1 | ✅ pass |
+| magenta | light | `destructive` on `card` | 5.87:1 | 3.0:1 | ✅ pass |
+| magenta | light | `destructive` on `popover` | 5.87:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `warning` on `background` | 11.29:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `warning` on `card` | 10.16:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `warning` on `popover` | 10.16:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `success` on `background` | 9.03:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `success` on `card` | 8.13:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `success` on `popover` | 8.13:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `destructive` on `background` | 7.06:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `destructive` on `card` | 6.35:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `destructive` on `popover` | 6.35:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `warning` on `background` | 3.02:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `warning` on `card` | 3.02:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `warning` on `popover` | 3.02:1 | 3.0:1 | ✅ pass |
@@ -507,6 +851,42 @@ held to 3:1. This measures the solid colour, not a translucent border or tint.
 | modern-neutral | dark | `destructive` on `background` | 5.58:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | `destructive` on `card` | 4.75:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | `destructive` on `popover` | 4.75:1 | 3.0:1 | ✅ pass |
+| paper | light | `warning` on `background` | 3.22:1 | 3.0:1 | ✅ pass |
+| paper | light | `warning` on `card` | 3.33:1 | 3.0:1 | ✅ pass |
+| paper | light | `warning` on `popover` | 3.33:1 | 3.0:1 | ✅ pass |
+| paper | light | `success` on `background` | 5.44:1 | 3.0:1 | ✅ pass |
+| paper | light | `success` on `card` | 5.63:1 | 3.0:1 | ✅ pass |
+| paper | light | `success` on `popover` | 5.63:1 | 3.0:1 | ✅ pass |
+| paper | light | `destructive` on `background` | 5.32:1 | 3.0:1 | ✅ pass |
+| paper | light | `destructive` on `card` | 5.51:1 | 3.0:1 | ✅ pass |
+| paper | light | `destructive` on `popover` | 5.51:1 | 3.0:1 | ✅ pass |
+| paper | dark | `warning` on `background` | 10.43:1 | 3.0:1 | ✅ pass |
+| paper | dark | `warning` on `card` | 9.12:1 | 3.0:1 | ✅ pass |
+| paper | dark | `warning` on `popover` | 9.12:1 | 3.0:1 | ✅ pass |
+| paper | dark | `success` on `background` | 8.00:1 | 3.0:1 | ✅ pass |
+| paper | dark | `success` on `card` | 7.00:1 | 3.0:1 | ✅ pass |
+| paper | dark | `success` on `popover` | 7.00:1 | 3.0:1 | ✅ pass |
+| paper | dark | `destructive` on `background` | 6.30:1 | 3.0:1 | ✅ pass |
+| paper | dark | `destructive` on `card` | 5.51:1 | 3.0:1 | ✅ pass |
+| paper | dark | `destructive` on `popover` | 5.51:1 | 3.0:1 | ✅ pass |
+| plum | light | `warning` on `background` | 3.15:1 | 3.0:1 | ✅ pass |
+| plum | light | `warning` on `card` | 3.19:1 | 3.0:1 | ✅ pass |
+| plum | light | `warning` on `popover` | 3.19:1 | 3.0:1 | ✅ pass |
+| plum | light | `success` on `background` | 5.10:1 | 3.0:1 | ✅ pass |
+| plum | light | `success` on `card` | 5.17:1 | 3.0:1 | ✅ pass |
+| plum | light | `success` on `popover` | 5.17:1 | 3.0:1 | ✅ pass |
+| plum | light | `destructive` on `background` | 5.54:1 | 3.0:1 | ✅ pass |
+| plum | light | `destructive` on `card` | 5.62:1 | 3.0:1 | ✅ pass |
+| plum | light | `destructive` on `popover` | 5.62:1 | 3.0:1 | ✅ pass |
+| plum | dark | `warning` on `background` | 10.34:1 | 3.0:1 | ✅ pass |
+| plum | dark | `warning` on `card` | 8.89:1 | 3.0:1 | ✅ pass |
+| plum | dark | `warning` on `popover` | 8.89:1 | 3.0:1 | ✅ pass |
+| plum | dark | `success` on `background` | 7.76:1 | 3.0:1 | ✅ pass |
+| plum | dark | `success` on `card` | 6.67:1 | 3.0:1 | ✅ pass |
+| plum | dark | `success` on `popover` | 6.67:1 | 3.0:1 | ✅ pass |
+| plum | dark | `destructive` on `background` | 6.42:1 | 3.0:1 | ✅ pass |
+| plum | dark | `destructive` on `card` | 5.52:1 | 3.0:1 | ✅ pass |
+| plum | dark | `destructive` on `popover` | 5.52:1 | 3.0:1 | ✅ pass |
 | spartan | light | `warning` on `background` | 3.02:1 | 3.0:1 | ✅ pass |
 | spartan | light | `warning` on `card` | 3.02:1 | 3.0:1 | ✅ pass |
 | spartan | light | `warning` on `popover` | 3.02:1 | 3.0:1 | ✅ pass |
@@ -596,70 +976,442 @@ one (`Checkbox`, `Switch` track) is blended over the surface.
 | cobalt | light | filled | `input` on `popover` | 3.12:1 | 3.0:1 | ✅ pass |
 | cobalt | light | unfilled | `input` on `card` | 3.12:1 | 3.0:1 | ✅ pass |
 | cobalt | light | unfilled | `input` on `popover` | 3.12:1 | 3.0:1 | ✅ pass |
+| cobalt | light | filled | `input` on `muted` | 2.74:1 | 3.0:1 | ✅ pass |
+| cobalt | light | unfilled | `input` on `muted` | 2.74:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | filled | `input` on `background` | 3.24:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | filled | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | unfilled | `input` on `card` | 3.28:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | unfilled | `input` on `popover` | 3.28:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | filled | `input` on `muted` | 2.65:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | unfilled | `input` on `muted` | 3.22:1 | 3.0:1 | ✅ pass |
+| coral | light | filled | `input` on `background` | 3.41:1 | 3.0:1 | ✅ pass |
+| coral | light | filled | `input` on `card` | 3.56:1 | 3.0:1 | ✅ pass |
+| coral | light | filled | `input` on `popover` | 3.56:1 | 3.0:1 | ✅ pass |
+| coral | light | unfilled | `input` on `card` | 3.56:1 | 3.0:1 | ✅ pass |
+| coral | light | unfilled | `input` on `popover` | 3.56:1 | 3.0:1 | ✅ pass |
+| coral | light | filled | `input` on `muted` | 3.11:1 | 3.0:1 | ✅ pass |
+| coral | light | unfilled | `input` on `muted` | 3.11:1 | 3.0:1 | ✅ pass |
+| coral | dark | filled | `input` on `background` | 3.61:1 | 3.0:1 | ✅ pass |
+| coral | dark | filled | `input` on `card` | 3.12:1 | 3.0:1 | ✅ pass |
+| coral | dark | filled | `input` on `popover` | 3.12:1 | 3.0:1 | ✅ pass |
+| coral | dark | unfilled | `input` on `card` | 3.52:1 | 3.0:1 | ✅ pass |
+| coral | dark | unfilled | `input` on `popover` | 3.52:1 | 3.0:1 | ✅ pass |
+| coral | dark | filled | `input` on `muted` | 3.04:1 | 3.0:1 | ✅ pass |
+| coral | dark | unfilled | `input` on `muted` | 3.48:1 | 3.0:1 | ✅ pass |
 | jade | light | filled | `input` on `background` | 3.01:1 | 3.0:1 | ✅ pass |
 | jade | light | filled | `input` on `card` | 3.14:1 | 3.0:1 | ✅ pass |
 | jade | light | filled | `input` on `popover` | 3.14:1 | 3.0:1 | ✅ pass |
 | jade | light | unfilled | `input` on `card` | 3.14:1 | 3.0:1 | ✅ pass |
 | jade | light | unfilled | `input` on `popover` | 3.14:1 | 3.0:1 | ✅ pass |
+| jade | light | filled | `input` on `muted` | 2.79:1 | 3.0:1 | ✅ pass |
+| jade | light | unfilled | `input` on `muted` | 2.79:1 | 3.0:1 | ✅ pass |
 | jade | dark | filled | `input` on `background` | 3.33:1 | 3.0:1 | ✅ pass |
 | jade | dark | filled | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
 | jade | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
 | jade | dark | unfilled | `input` on `card` | 3.33:1 | 3.0:1 | ✅ pass |
 | jade | dark | unfilled | `input` on `popover` | 3.33:1 | 3.0:1 | ✅ pass |
+| jade | dark | filled | `input` on `muted` | 2.88:1 | 3.0:1 | ✅ pass |
+| jade | dark | unfilled | `input` on `muted` | 3.28:1 | 3.0:1 | ✅ pass |
+| lime | light | filled | `input` on `background` | 3.37:1 | 3.0:1 | ✅ pass |
+| lime | light | filled | `input` on `card` | 3.43:1 | 3.0:1 | ✅ pass |
+| lime | light | filled | `input` on `popover` | 3.43:1 | 3.0:1 | ✅ pass |
+| lime | light | unfilled | `input` on `card` | 3.43:1 | 3.0:1 | ✅ pass |
+| lime | light | unfilled | `input` on `popover` | 3.43:1 | 3.0:1 | ✅ pass |
+| lime | light | filled | `input` on `muted` | 3.09:1 | 3.0:1 | ✅ pass |
+| lime | light | unfilled | `input` on `muted` | 3.09:1 | 3.0:1 | ✅ pass |
+| lime | dark | filled | `input` on `background` | 3.57:1 | 3.0:1 | ✅ pass |
+| lime | dark | filled | `input` on `card` | 3.11:1 | 3.0:1 | ✅ pass |
+| lime | dark | filled | `input` on `popover` | 3.11:1 | 3.0:1 | ✅ pass |
+| lime | dark | unfilled | `input` on `card` | 3.48:1 | 3.0:1 | ✅ pass |
+| lime | dark | unfilled | `input` on `popover` | 3.48:1 | 3.0:1 | ✅ pass |
+| lime | dark | filled | `input` on `muted` | 3.01:1 | 3.0:1 | ✅ pass |
+| lime | dark | unfilled | `input` on `muted` | 3.46:1 | 3.0:1 | ✅ pass |
+| magenta | light | filled | `input` on `background` | 3.54:1 | 3.0:1 | ✅ pass |
+| magenta | light | filled | `input` on `card` | 3.80:1 | 3.0:1 | ✅ pass |
+| magenta | light | filled | `input` on `popover` | 3.80:1 | 3.0:1 | ✅ pass |
+| magenta | light | unfilled | `input` on `card` | 3.80:1 | 3.0:1 | ✅ pass |
+| magenta | light | unfilled | `input` on `popover` | 3.80:1 | 3.0:1 | ✅ pass |
+| magenta | light | filled | `input` on `muted` | 3.26:1 | 3.0:1 | ✅ pass |
+| magenta | light | unfilled | `input` on `muted` | 3.26:1 | 3.0:1 | ✅ pass |
+| magenta | dark | filled | `input` on `background` | 3.52:1 | 3.0:1 | ✅ pass |
+| magenta | dark | filled | `input` on `card` | 3.17:1 | 3.0:1 | ✅ pass |
+| magenta | dark | filled | `input` on `popover` | 3.17:1 | 3.0:1 | ✅ pass |
+| magenta | dark | unfilled | `input` on `card` | 3.56:1 | 3.0:1 | ✅ pass |
+| magenta | dark | unfilled | `input` on `popover` | 3.56:1 | 3.0:1 | ✅ pass |
+| magenta | dark | filled | `input` on `muted` | 3.01:1 | 3.0:1 | ✅ pass |
+| magenta | dark | unfilled | `input` on `muted` | 3.54:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | filled | `input` on `background` | 3.03:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | filled | `input` on `card` | 3.03:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | filled | `input` on `popover` | 3.03:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | unfilled | `input` on `card` | 3.03:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | unfilled | `input` on `popover` | 3.03:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | filled | `input` on `muted` | 2.75:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | unfilled | `input` on `muted` | 2.75:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | filled | `input` on `background` | 3.53:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | filled | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | unfilled | `input` on `card` | 3.38:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | unfilled | `input` on `popover` | 3.38:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | filled | `input` on `muted` | 3.01:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | unfilled | `input` on `muted` | 3.38:1 | 3.0:1 | ✅ pass |
+| paper | light | filled | `input` on `background` | 3.33:1 | 3.0:1 | ✅ pass |
+| paper | light | filled | `input` on `card` | 3.45:1 | 3.0:1 | ✅ pass |
+| paper | light | filled | `input` on `popover` | 3.45:1 | 3.0:1 | ✅ pass |
+| paper | light | unfilled | `input` on `card` | 3.45:1 | 3.0:1 | ✅ pass |
+| paper | light | unfilled | `input` on `popover` | 3.45:1 | 3.0:1 | ✅ pass |
+| paper | light | filled | `input` on `muted` | 3.03:1 | 3.0:1 | ✅ pass |
+| paper | light | unfilled | `input` on `muted` | 3.03:1 | 3.0:1 | ✅ pass |
+| paper | dark | filled | `input` on `background` | 3.58:1 | 3.0:1 | ✅ pass |
+| paper | dark | filled | `input` on `card` | 3.13:1 | 3.0:1 | ✅ pass |
+| paper | dark | filled | `input` on `popover` | 3.13:1 | 3.0:1 | ✅ pass |
+| paper | dark | unfilled | `input` on `card` | 3.49:1 | 3.0:1 | ✅ pass |
+| paper | dark | unfilled | `input` on `popover` | 3.49:1 | 3.0:1 | ✅ pass |
+| paper | dark | filled | `input` on `muted` | 3.02:1 | 3.0:1 | ✅ pass |
+| paper | dark | unfilled | `input` on `muted` | 3.45:1 | 3.0:1 | ✅ pass |
+| plum | light | filled | `input` on `background` | 3.33:1 | 3.0:1 | ✅ pass |
+| plum | light | filled | `input` on `card` | 3.38:1 | 3.0:1 | ✅ pass |
+| plum | light | filled | `input` on `popover` | 3.38:1 | 3.0:1 | ✅ pass |
+| plum | light | unfilled | `input` on `card` | 3.38:1 | 3.0:1 | ✅ pass |
+| plum | light | unfilled | `input` on `popover` | 3.38:1 | 3.0:1 | ✅ pass |
+| plum | light | filled | `input` on `muted` | 3.04:1 | 3.0:1 | ✅ pass |
+| plum | light | unfilled | `input` on `muted` | 3.04:1 | 3.0:1 | ✅ pass |
+| plum | dark | filled | `input` on `background` | 3.50:1 | 3.0:1 | ✅ pass |
+| plum | dark | filled | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
+| plum | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
+| plum | dark | unfilled | `input` on `card` | 3.43:1 | 3.0:1 | ✅ pass |
+| plum | dark | unfilled | `input` on `popover` | 3.43:1 | 3.0:1 | ✅ pass |
+| plum | dark | filled | `input` on `muted` | 3.01:1 | 3.0:1 | ✅ pass |
+| plum | dark | unfilled | `input` on `muted` | 3.43:1 | 3.0:1 | ✅ pass |
 | spartan | light | filled | `input` on `background` | 3.03:1 | 3.0:1 | ✅ pass |
 | spartan | light | filled | `input` on `card` | 3.03:1 | 3.0:1 | ✅ pass |
 | spartan | light | filled | `input` on `popover` | 3.03:1 | 3.0:1 | ✅ pass |
 | spartan | light | unfilled | `input` on `card` | 3.03:1 | 3.0:1 | ✅ pass |
 | spartan | light | unfilled | `input` on `popover` | 3.03:1 | 3.0:1 | ✅ pass |
+| spartan | light | filled | `input` on `muted` | 2.75:1 | 3.0:1 | ✅ pass |
+| spartan | light | unfilled | `input` on `muted` | 2.75:1 | 3.0:1 | ✅ pass |
 | spartan | dark | filled | `input` on `background` | 3.53:1 | 3.0:1 | ✅ pass |
 | spartan | dark | filled | `input` on `card` | 3.01:1 | 3.0:1 | ✅ pass |
 | spartan | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
 | spartan | dark | unfilled | `input` on `card` | 3.38:1 | 3.0:1 | ✅ pass |
 | spartan | dark | unfilled | `input` on `popover` | 3.38:1 | 3.0:1 | ✅ pass |
+| spartan | dark | filled | `input` on `muted` | 3.01:1 | 3.0:1 | ✅ pass |
+| spartan | dark | unfilled | `input` on `muted` | 3.38:1 | 3.0:1 | ✅ pass |
 | sprout | light | filled | `input` on `background` | 3.03:1 | 3.0:1 | ✅ pass |
 | sprout | light | filled | `input` on `card` | 3.16:1 | 3.0:1 | ✅ pass |
 | sprout | light | filled | `input` on `popover` | 3.16:1 | 3.0:1 | ✅ pass |
 | sprout | light | unfilled | `input` on `card` | 3.16:1 | 3.0:1 | ✅ pass |
 | sprout | light | unfilled | `input` on `popover` | 3.16:1 | 3.0:1 | ✅ pass |
+| sprout | light | filled | `input` on `muted` | 2.78:1 | 3.0:1 | ✅ pass |
+| sprout | light | unfilled | `input` on `muted` | 2.78:1 | 3.0:1 | ✅ pass |
 | sprout | dark | filled | `input` on `background` | 3.58:1 | 3.0:1 | ✅ pass |
 | sprout | dark | filled | `input` on `card` | 3.04:1 | 3.0:1 | ✅ pass |
 | sprout | dark | filled | `input` on `popover` | 3.04:1 | 3.0:1 | ✅ pass |
 | sprout | dark | unfilled | `input` on `card` | 3.39:1 | 3.0:1 | ✅ pass |
 | sprout | dark | unfilled | `input` on `popover` | 3.39:1 | 3.0:1 | ✅ pass |
+| sprout | dark | filled | `input` on `muted` | 2.84:1 | 3.0:1 | ✅ pass |
+| sprout | dark | unfilled | `input` on `muted` | 3.30:1 | 3.0:1 | ✅ pass |
 | walrus | light | filled | `input` on `background` | 3.02:1 | 3.0:1 | ✅ pass |
 | walrus | light | filled | `input` on `card` | 3.12:1 | 3.0:1 | ✅ pass |
 | walrus | light | filled | `input` on `popover` | 3.12:1 | 3.0:1 | ✅ pass |
 | walrus | light | unfilled | `input` on `card` | 3.12:1 | 3.0:1 | ✅ pass |
 | walrus | light | unfilled | `input` on `popover` | 3.12:1 | 3.0:1 | ✅ pass |
+| walrus | light | filled | `input` on `muted` | 2.76:1 | 3.0:1 | ✅ pass |
+| walrus | light | unfilled | `input` on `muted` | 2.76:1 | 3.0:1 | ✅ pass |
 | walrus | dark | filled | `input` on `background` | 3.31:1 | 3.0:1 | ✅ pass |
 | walrus | dark | filled | `input` on `card` | 3.05:1 | 3.0:1 | ✅ pass |
 | walrus | dark | filled | `input` on `popover` | 3.05:1 | 3.0:1 | ✅ pass |
 | walrus | dark | unfilled | `input` on `card` | 3.31:1 | 3.0:1 | ✅ pass |
 | walrus | dark | unfilled | `input` on `popover` | 3.31:1 | 3.0:1 | ✅ pass |
+| walrus | dark | filled | `input` on `muted` | 2.67:1 | 3.0:1 | ✅ pass |
+| walrus | dark | unfilled | `input` on `muted` | 3.24:1 | 3.0:1 | ✅ pass |
 | warm | light | filled | `input` on `background` | 3.02:1 | 3.0:1 | ✅ pass |
 | warm | light | filled | `input` on `card` | 3.09:1 | 3.0:1 | ✅ pass |
 | warm | light | filled | `input` on `popover` | 3.09:1 | 3.0:1 | ✅ pass |
 | warm | light | unfilled | `input` on `card` | 3.09:1 | 3.0:1 | ✅ pass |
 | warm | light | unfilled | `input` on `popover` | 3.09:1 | 3.0:1 | ✅ pass |
+| warm | light | filled | `input` on `muted` | 2.76:1 | 3.0:1 | ✅ pass |
+| warm | light | unfilled | `input` on `muted` | 2.76:1 | 3.0:1 | ✅ pass |
 | warm | dark | filled | `input` on `background` | 3.39:1 | 3.0:1 | ✅ pass |
 | warm | dark | filled | `input` on `card` | 3.00:1 | 3.0:1 | ✅ pass |
 | warm | dark | filled | `input` on `popover` | 3.00:1 | 3.0:1 | ✅ pass |
 | warm | dark | unfilled | `input` on `card` | 3.33:1 | 3.0:1 | ✅ pass |
 | warm | dark | unfilled | `input` on `popover` | 3.33:1 | 3.0:1 | ✅ pass |
+| warm | dark | filled | `input` on `muted` | 2.73:1 | 3.0:1 | ✅ pass |
+| warm | dark | unfilled | `input` on `muted` | 3.22:1 | 3.0:1 | ✅ pass |
 
-All 602 pairs meet their threshold.
+## Primary as text, focus ring and hover
+
+`primary-text` (the `link` button and thin primary strokes) on the surfaces it sits on,
+4.5:1; `ring`, 3:1; and the label of a hovered `primary` or `destructive` button, whose
+fill opacity is read from `src/components/ui/button.tsx`, 4.5:1. A "known gap" was under
+its threshold before it was measured; it may not get worse.
+
+| Theme | Mode | Pair | Ratio | Min | Result |
+|---|---|---|---:|---:|---|
+| cobalt | light | `primary-text` on `background` | 4.63:1 | 4.5:1 | ✅ pass |
+| cobalt | light | `primary-text` on `card` | 4.78:1 | 4.5:1 | ✅ pass |
+| cobalt | light | `primary-text` on `muted` | 4.20:1 | 4.5:1 | known gap |
+| cobalt | light | `primary-text` on `accent` | 4.08:1 | 4.5:1 | known gap |
+| cobalt | light | `ring` on `background` | 4.63:1 | 3.0:1 | ✅ pass |
+| cobalt | light | `ring` on `card` | 4.78:1 | 3.0:1 | ✅ pass |
+| cobalt | light | `primary-foreground` on `primary/90 over background` | 4.01:1 | 4.5:1 | known gap |
+| cobalt | light | `primary-foreground` on `primary/90 over card` | 3.97:1 | 4.5:1 | known gap |
+| cobalt | light | `destructive-foreground` on `destructive/90 over background` | 4.17:1 | 4.5:1 | known gap |
+| cobalt | light | `destructive-foreground` on `destructive/90 over card` | 4.17:1 | 4.5:1 | known gap |
+| cobalt | light | `background` on `primary-text` | 4.63:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `primary-text` on `background` | 7.95:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `primary-text` on `card` | 7.37:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `primary-text` on `muted` | 6.50:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `primary-text` on `accent` | 5.12:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `ring` on `background` | 7.95:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `ring` on `card` | 7.37:1 | 3.0:1 | ✅ pass |
+| cobalt | dark | `primary-foreground` on `primary/90 over background` | 6.75:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `primary-foreground` on `primary/90 over card` | 6.83:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `destructive-foreground` on `destructive/90 over background` | 5.02:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `destructive-foreground` on `destructive/90 over card` | 5.08:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `background` on `primary-text` | 7.95:1 | 3.0:1 | ✅ pass |
+| coral | light | `primary-text` on `background` | 6.12:1 | 4.5:1 | ✅ pass |
+| coral | light | `primary-text` on `card` | 6.39:1 | 4.5:1 | ✅ pass |
+| coral | light | `primary-text` on `muted` | 5.58:1 | 4.5:1 | ✅ pass |
+| coral | light | `primary-text` on `accent` | 5.30:1 | 4.5:1 | ✅ pass |
+| coral | light | `ring` on `background` | 6.12:1 | 3.0:1 | ✅ pass |
+| coral | light | `ring` on `card` | 6.39:1 | 3.0:1 | ✅ pass |
+| coral | light | `primary-foreground` on `primary/90 over background` | 5.48:1 | 4.5:1 | ✅ pass |
+| coral | light | `primary-foreground` on `primary/90 over card` | 5.49:1 | 4.5:1 | ✅ pass |
+| coral | light | `destructive-foreground` on `destructive/90 over background` | 6.63:1 | 4.5:1 | ✅ pass |
+| coral | light | `destructive-foreground` on `destructive/90 over card` | 6.61:1 | 4.5:1 | ✅ pass |
+| coral | light | `background` on `primary-text` | 6.12:1 | 3.0:1 | ✅ pass |
+| coral | dark | `primary-text` on `background` | 6.75:1 | 4.5:1 | ✅ pass |
+| coral | dark | `primary-text` on `card` | 5.84:1 | 4.5:1 | ✅ pass |
+| coral | dark | `primary-text` on `muted` | 5.69:1 | 4.5:1 | ✅ pass |
+| coral | dark | `primary-text` on `accent` | 4.59:1 | 4.5:1 | ✅ pass |
+| coral | dark | `ring` on `background` | 6.75:1 | 3.0:1 | ✅ pass |
+| coral | dark | `ring` on `card` | 5.84:1 | 3.0:1 | ✅ pass |
+| coral | dark | `primary-foreground` on `primary/90 over background` | 5.66:1 | 4.5:1 | ✅ pass |
+| coral | dark | `primary-foreground` on `primary/90 over card` | 5.77:1 | 4.5:1 | ✅ pass |
+| coral | dark | `destructive-foreground` on `destructive/90 over background` | 5.55:1 | 4.5:1 | ✅ pass |
+| coral | dark | `destructive-foreground` on `destructive/90 over card` | 5.46:1 | 4.5:1 | ✅ pass |
+| coral | dark | `background` on `primary-text` | 6.75:1 | 3.0:1 | ✅ pass |
+| jade | light | `primary-text` on `background` | 5.35:1 | 4.5:1 | ✅ pass |
+| jade | light | `primary-text` on `card` | 5.58:1 | 4.5:1 | ✅ pass |
+| jade | light | `primary-text` on `muted` | 4.95:1 | 4.5:1 | ✅ pass |
+| jade | light | `primary-text` on `accent` | 4.69:1 | 4.5:1 | ✅ pass |
+| jade | light | `ring` on `background` | 5.35:1 | 3.0:1 | ✅ pass |
+| jade | light | `ring` on `card` | 5.58:1 | 3.0:1 | ✅ pass |
+| jade | light | `primary-foreground` on `primary/90 over background` | 4.52:1 | 4.5:1 | ✅ pass |
+| jade | light | `primary-foreground` on `primary/90 over card` | 4.46:1 | 4.5:1 | known gap |
+| jade | light | `destructive-foreground` on `destructive/90 over background` | 4.35:1 | 4.5:1 | known gap |
+| jade | light | `destructive-foreground` on `destructive/90 over card` | 4.35:1 | 4.5:1 | known gap |
+| jade | light | `background` on `primary-text` | 5.35:1 | 3.0:1 | ✅ pass |
+| jade | dark | `primary-text` on `background` | 7.84:1 | 4.5:1 | ✅ pass |
+| jade | dark | `primary-text` on `card` | 7.08:1 | 4.5:1 | ✅ pass |
+| jade | dark | `primary-text` on `muted` | 6.77:1 | 4.5:1 | ✅ pass |
+| jade | dark | `primary-text` on `accent` | 5.35:1 | 4.5:1 | ✅ pass |
+| jade | dark | `ring` on `background` | 7.84:1 | 3.0:1 | ✅ pass |
+| jade | dark | `ring` on `card` | 7.08:1 | 3.0:1 | ✅ pass |
+| jade | dark | `primary-foreground` on `primary/90 over background` | 6.09:1 | 4.5:1 | ✅ pass |
+| jade | dark | `primary-foreground` on `primary/90 over card` | 6.16:1 | 4.5:1 | ✅ pass |
+| jade | dark | `destructive-foreground` on `destructive/90 over background` | 4.89:1 | 4.5:1 | ✅ pass |
+| jade | dark | `destructive-foreground` on `destructive/90 over card` | 4.95:1 | 4.5:1 | ✅ pass |
+| jade | dark | `background` on `primary-text` | 7.84:1 | 3.0:1 | ✅ pass |
+| lime | light | `primary-text` on `background` | 5.61:1 | 4.5:1 | ✅ pass |
+| lime | light | `primary-text` on `card` | 5.71:1 | 4.5:1 | ✅ pass |
+| lime | light | `primary-text` on `muted` | 5.15:1 | 4.5:1 | ✅ pass |
+| lime | light | `primary-text` on `accent` | 4.84:1 | 4.5:1 | ✅ pass |
+| lime | light | `ring` on `background` | 5.61:1 | 3.0:1 | ✅ pass |
+| lime | light | `ring` on `card` | 5.71:1 | 3.0:1 | ✅ pass |
+| lime | light | `primary-foreground` on `primary/90 over background` | 11.15:1 | 4.5:1 | ✅ pass |
+| lime | light | `primary-foreground` on `primary/90 over card` | 11.15:1 | 4.5:1 | ✅ pass |
+| lime | light | `destructive-foreground` on `destructive/90 over background` | 4.90:1 | 4.5:1 | ✅ pass |
+| lime | light | `destructive-foreground` on `destructive/90 over card` | 4.90:1 | 4.5:1 | ✅ pass |
+| lime | light | `background` on `primary-text` | 5.61:1 | 3.0:1 | ✅ pass |
+| lime | dark | `primary-text` on `background` | 11.40:1 | 4.5:1 | ✅ pass |
+| lime | dark | `primary-text` on `card` | 9.94:1 | 4.5:1 | ✅ pass |
+| lime | dark | `primary-text` on `muted` | 9.59:1 | 4.5:1 | ✅ pass |
+| lime | dark | `primary-text` on `accent` | 7.10:1 | 4.5:1 | ✅ pass |
+| lime | dark | `ring` on `background` | 11.40:1 | 3.0:1 | ✅ pass |
+| lime | dark | `ring` on `card` | 9.94:1 | 3.0:1 | ✅ pass |
+| lime | dark | `primary-foreground` on `primary/90 over background` | 9.44:1 | 4.5:1 | ✅ pass |
+| lime | dark | `primary-foreground` on `primary/90 over card` | 9.54:1 | 4.5:1 | ✅ pass |
+| lime | dark | `destructive-foreground` on `destructive/90 over background` | 5.49:1 | 4.5:1 | ✅ pass |
+| lime | dark | `destructive-foreground` on `destructive/90 over card` | 5.42:1 | 4.5:1 | ✅ pass |
+| lime | dark | `background` on `primary-text` | 11.40:1 | 3.0:1 | ✅ pass |
+| magenta | light | `primary-text` on `background` | 5.37:1 | 4.5:1 | ✅ pass |
+| magenta | light | `primary-text` on `card` | 5.77:1 | 4.5:1 | ✅ pass |
+| magenta | light | `primary-text` on `muted` | 4.95:1 | 4.5:1 | ✅ pass |
+| magenta | light | `primary-text` on `accent` | 4.66:1 | 4.5:1 | ✅ pass |
+| magenta | light | `ring` on `background` | 5.37:1 | 3.0:1 | ✅ pass |
+| magenta | light | `ring` on `card` | 5.77:1 | 3.0:1 | ✅ pass |
+| magenta | light | `primary-foreground` on `primary/90 over background` | 5.03:1 | 4.5:1 | ✅ pass |
+| magenta | light | `primary-foreground` on `primary/90 over card` | 4.99:1 | 4.5:1 | ✅ pass |
+| magenta | light | `destructive-foreground` on `destructive/90 over background` | 5.23:1 | 4.5:1 | ✅ pass |
+| magenta | light | `destructive-foreground` on `destructive/90 over card` | 5.17:1 | 4.5:1 | ✅ pass |
+| magenta | light | `background` on `primary-text` | 5.37:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `primary-text` on `background` | 7.10:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `primary-text` on `card` | 6.39:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `primary-text` on `muted` | 6.07:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `primary-text` on `accent` | 4.80:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `ring` on `background` | 7.10:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `ring` on `card` | 6.39:1 | 3.0:1 | ✅ pass |
+| magenta | dark | `primary-foreground` on `primary/90 over background` | 5.88:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `primary-foreground` on `primary/90 over card` | 5.99:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `destructive-foreground` on `destructive/90 over background` | 5.87:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `destructive-foreground` on `destructive/90 over card` | 5.94:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `background` on `primary-text` | 7.10:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `primary-text` on `background` | 6.46:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `primary-text` on `card` | 6.46:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `primary-text` on `muted` | 5.88:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `primary-text` on `accent` | 5.88:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `ring` on `background` | 6.46:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `ring` on `card` | 6.46:1 | 3.0:1 | ✅ pass |
+| modern-neutral | light | `primary-foreground` on `primary/90 over background` | 5.14:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `primary-foreground` on `primary/90 over card` | 5.14:1 | 4.5:1 | ✅ pass |
+| modern-neutral | light | `destructive-foreground` on `destructive/90 over background` | 4.35:1 | 4.5:1 | known gap |
+| modern-neutral | light | `destructive-foreground` on `destructive/90 over card` | 4.35:1 | 4.5:1 | known gap |
+| modern-neutral | light | `background` on `primary-text` | 6.46:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `primary-text` on `background` | 5.66:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `primary-text` on `card` | 4.82:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `primary-text` on `muted` | 4.82:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `primary-text` on `accent` | 3.34:1 | 4.5:1 | known gap |
+| modern-neutral | dark | `ring` on `background` | 5.66:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `ring` on `card` | 4.82:1 | 3.0:1 | ✅ pass |
+| modern-neutral | dark | `primary-foreground` on `primary/90 over background` | 4.82:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `primary-foreground` on `primary/90 over card` | 4.89:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `destructive-foreground` on `destructive/90 over background` | 4.73:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `destructive-foreground` on `destructive/90 over card` | 4.82:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `background` on `primary-text` | 5.66:1 | 3.0:1 | ✅ pass |
+| paper | light | `primary-text` on `background` | 11.00:1 | 4.5:1 | ✅ pass |
+| paper | light | `primary-text` on `card` | 11.38:1 | 4.5:1 | ✅ pass |
+| paper | light | `primary-text` on `muted` | 10.00:1 | 4.5:1 | ✅ pass |
+| paper | light | `primary-text` on `accent` | 9.25:1 | 4.5:1 | ✅ pass |
+| paper | light | `ring` on `background` | 11.00:1 | 3.0:1 | ✅ pass |
+| paper | light | `ring` on `card` | 11.38:1 | 3.0:1 | ✅ pass |
+| paper | light | `primary-foreground` on `primary/90 over background` | 8.67:1 | 4.5:1 | ✅ pass |
+| paper | light | `primary-foreground` on `primary/90 over card` | 8.61:1 | 4.5:1 | ✅ pass |
+| paper | light | `destructive-foreground` on `destructive/90 over background` | 4.75:1 | 4.5:1 | ✅ pass |
+| paper | light | `destructive-foreground` on `destructive/90 over card` | 4.75:1 | 4.5:1 | ✅ pass |
+| paper | light | `background` on `primary-text` | 11.00:1 | 3.0:1 | ✅ pass |
+| paper | dark | `primary-text` on `background` | 9.92:1 | 4.5:1 | ✅ pass |
+| paper | dark | `primary-text` on `card` | 8.68:1 | 4.5:1 | ✅ pass |
+| paper | dark | `primary-text` on `muted` | 8.39:1 | 4.5:1 | ✅ pass |
+| paper | dark | `primary-text` on `accent` | 6.23:1 | 4.5:1 | ✅ pass |
+| paper | dark | `ring` on `background` | 9.92:1 | 3.0:1 | ✅ pass |
+| paper | dark | `ring` on `card` | 8.68:1 | 3.0:1 | ✅ pass |
+| paper | dark | `primary-foreground` on `primary/90 over background` | 8.23:1 | 4.5:1 | ✅ pass |
+| paper | dark | `primary-foreground` on `primary/90 over card` | 8.32:1 | 4.5:1 | ✅ pass |
+| paper | dark | `destructive-foreground` on `destructive/90 over background` | 5.31:1 | 4.5:1 | ✅ pass |
+| paper | dark | `destructive-foreground` on `destructive/90 over card` | 5.38:1 | 4.5:1 | ✅ pass |
+| paper | dark | `background` on `primary-text` | 9.92:1 | 3.0:1 | ✅ pass |
+| plum | light | `primary-text` on `background` | 6.01:1 | 4.5:1 | ✅ pass |
+| plum | light | `primary-text` on `card` | 6.10:1 | 4.5:1 | ✅ pass |
+| plum | light | `primary-text` on `muted` | 5.49:1 | 4.5:1 | ✅ pass |
+| plum | light | `primary-text` on `accent` | 5.17:1 | 4.5:1 | ✅ pass |
+| plum | light | `ring` on `background` | 6.01:1 | 3.0:1 | ✅ pass |
+| plum | light | `ring` on `card` | 6.10:1 | 3.0:1 | ✅ pass |
+| plum | light | `primary-foreground` on `primary/90 over background` | 4.83:1 | 4.5:1 | ✅ pass |
+| plum | light | `primary-foreground` on `primary/90 over card` | 4.79:1 | 4.5:1 | ✅ pass |
+| plum | light | `destructive-foreground` on `destructive/90 over background` | 4.82:1 | 4.5:1 | ✅ pass |
+| plum | light | `destructive-foreground` on `destructive/90 over card` | 4.82:1 | 4.5:1 | ✅ pass |
+| plum | light | `background` on `primary-text` | 6.01:1 | 3.0:1 | ✅ pass |
+| plum | dark | `primary-text` on `background` | 6.99:1 | 4.5:1 | ✅ pass |
+| plum | dark | `primary-text` on `card` | 6.01:1 | 4.5:1 | ✅ pass |
+| plum | dark | `primary-text` on `muted` | 6.01:1 | 4.5:1 | ✅ pass |
+| plum | dark | `primary-text` on `accent` | 4.52:1 | 4.5:1 | ✅ pass |
+| plum | dark | `ring` on `background` | 6.99:1 | 3.0:1 | ✅ pass |
+| plum | dark | `ring` on `card` | 6.01:1 | 3.0:1 | ✅ pass |
+| plum | dark | `primary-foreground` on `primary/90 over background` | 5.91:1 | 4.5:1 | ✅ pass |
+| plum | dark | `primary-foreground` on `primary/90 over card` | 5.98:1 | 4.5:1 | ✅ pass |
+| plum | dark | `destructive-foreground` on `destructive/90 over background` | 5.42:1 | 4.5:1 | ✅ pass |
+| plum | dark | `destructive-foreground` on `destructive/90 over card` | 5.49:1 | 4.5:1 | ✅ pass |
+| plum | dark | `background` on `primary-text` | 6.99:1 | 3.0:1 | ✅ pass |
+| spartan | light | `primary-text` on `background` | 7.86:1 | 4.5:1 | ✅ pass |
+| spartan | light | `primary-text` on `card` | 7.86:1 | 4.5:1 | ✅ pass |
+| spartan | light | `primary-text` on `muted` | 7.15:1 | 4.5:1 | ✅ pass |
+| spartan | light | `primary-text` on `accent` | 7.15:1 | 4.5:1 | ✅ pass |
+| spartan | light | `ring` on `background` | 7.86:1 | 3.0:1 | ✅ pass |
+| spartan | light | `ring` on `card` | 7.86:1 | 3.0:1 | ✅ pass |
+| spartan | light | `primary-foreground` on `primary/90 over background` | 5.87:1 | 4.5:1 | ✅ pass |
+| spartan | light | `primary-foreground` on `primary/90 over card` | 5.87:1 | 4.5:1 | ✅ pass |
+| spartan | light | `destructive-foreground` on `destructive/90 over background` | 4.35:1 | 4.5:1 | known gap |
+| spartan | light | `destructive-foreground` on `destructive/90 over card` | 4.35:1 | 4.5:1 | known gap |
+| spartan | light | `background` on `primary-text` | 7.86:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `primary-text` on `background` | 3.72:1 | 4.5:1 | known gap |
+| spartan | dark | `primary-text` on `card` | 3.16:1 | 4.5:1 | known gap |
+| spartan | dark | `primary-text` on `muted` | 3.16:1 | 4.5:1 | known gap |
+| spartan | dark | `primary-text` on `accent` | 2.19:1 | 4.5:1 | known gap |
+| spartan | dark | `ring` on `background` | 3.72:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `ring` on `card` | 3.16:1 | 3.0:1 | ✅ pass |
+| spartan | dark | `primary-foreground` on `primary/90 over background` | 5.20:1 | 4.5:1 | ✅ pass |
+| spartan | dark | `primary-foreground` on `primary/90 over card` | 5.12:1 | 4.5:1 | ✅ pass |
+| spartan | dark | `destructive-foreground` on `destructive/90 over background` | 4.73:1 | 4.5:1 | ✅ pass |
+| spartan | dark | `destructive-foreground` on `destructive/90 over card` | 4.82:1 | 4.5:1 | ✅ pass |
+| spartan | dark | `background` on `primary-text` | 3.72:1 | 3.0:1 | ✅ pass |
+| sprout | light | `primary-text` on `background` | 5.00:1 | 4.5:1 | ✅ pass |
+| sprout | light | `primary-text` on `card` | 5.22:1 | 4.5:1 | ✅ pass |
+| sprout | light | `primary-text` on `muted` | 4.60:1 | 4.5:1 | ✅ pass |
+| sprout | light | `primary-text` on `accent` | 3.93:1 | 4.5:1 | known gap |
+| sprout | light | `ring` on `background` | 4.43:1 | 3.0:1 | ✅ pass |
+| sprout | light | `ring` on `card` | 4.62:1 | 3.0:1 | ✅ pass |
+| sprout | light | `primary-foreground` on `primary/90 over background` | 4.20:1 | 4.5:1 | known gap |
+| sprout | light | `primary-foreground` on `primary/90 over card` | 4.19:1 | 4.5:1 | known gap |
+| sprout | light | `destructive-foreground` on `destructive/90 over background` | 3.95:1 | 4.5:1 | known gap |
+| sprout | light | `destructive-foreground` on `destructive/90 over card` | 3.95:1 | 4.5:1 | known gap |
+| sprout | light | `background` on `primary-text` | 5.00:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `primary-text` on `background` | 7.01:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `primary-text` on `card` | 5.96:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `primary-text` on `muted` | 5.56:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `primary-text` on `accent` | 3.62:1 | 4.5:1 | known gap |
+| sprout | dark | `ring` on `background` | 7.01:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `ring` on `card` | 5.96:1 | 3.0:1 | ✅ pass |
+| sprout | dark | `primary-foreground` on `primary/90 over background` | 5.91:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `primary-foreground` on `primary/90 over card` | 5.99:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `destructive-foreground` on `destructive/90 over background` | 4.46:1 | 4.5:1 | known gap |
+| sprout | dark | `destructive-foreground` on `destructive/90 over card` | 4.51:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `background` on `primary-text` | 7.01:1 | 3.0:1 | ✅ pass |
+| walrus | light | `primary-text` on `background` | 6.81:1 | 4.5:1 | ✅ pass |
+| walrus | light | `primary-text` on `card` | 7.04:1 | 4.5:1 | ✅ pass |
+| walrus | light | `primary-text` on `muted` | 6.24:1 | 4.5:1 | ✅ pass |
+| walrus | light | `primary-text` on `accent` | 5.97:1 | 4.5:1 | ✅ pass |
+| walrus | light | `ring` on `background` | 6.81:1 | 3.0:1 | ✅ pass |
+| walrus | light | `ring` on `card` | 7.04:1 | 3.0:1 | ✅ pass |
+| walrus | light | `primary-foreground` on `primary/90 over background` | 5.48:1 | 4.5:1 | ✅ pass |
+| walrus | light | `primary-foreground` on `primary/90 over card` | 5.41:1 | 4.5:1 | ✅ pass |
+| walrus | light | `destructive-foreground` on `destructive/90 over background` | 4.43:1 | 4.5:1 | known gap |
+| walrus | light | `destructive-foreground` on `destructive/90 over card` | 4.40:1 | 4.5:1 | known gap |
+| walrus | light | `background` on `primary-text` | 6.81:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `primary-text` on `background` | 10.64:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `primary-text` on `card` | 9.79:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `primary-text` on `muted` | 8.57:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `primary-text` on `accent` | 6.67:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `ring` on `background` | 10.64:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `ring` on `card` | 9.79:1 | 3.0:1 | ✅ pass |
+| walrus | dark | `primary-foreground` on `primary/90 over background` | 8.78:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `primary-foreground` on `primary/90 over card` | 8.86:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `destructive-foreground` on `destructive/90 over background` | 5.07:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `destructive-foreground` on `destructive/90 over card` | 5.10:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `background` on `primary-text` | 10.64:1 | 3.0:1 | ✅ pass |
+| warm | light | `primary-text` on `background` | 5.39:1 | 4.5:1 | ✅ pass |
+| warm | light | `primary-text` on `card` | 5.52:1 | 4.5:1 | ✅ pass |
+| warm | light | `primary-text` on `muted` | 4.92:1 | 4.5:1 | ✅ pass |
+| warm | light | `primary-text` on `accent` | 4.46:1 | 4.5:1 | known gap |
+| warm | light | `ring` on `background` | 5.39:1 | 3.0:1 | ✅ pass |
+| warm | light | `ring` on `card` | 5.52:1 | 3.0:1 | ✅ pass |
+| warm | light | `primary-foreground` on `primary/90 over background` | 4.52:1 | 4.5:1 | ✅ pass |
+| warm | light | `primary-foreground` on `primary/90 over card` | 4.46:1 | 4.5:1 | known gap |
+| warm | light | `destructive-foreground` on `destructive/90 over background` | 4.53:1 | 4.5:1 | ✅ pass |
+| warm | light | `destructive-foreground` on `destructive/90 over card` | 4.51:1 | 4.5:1 | ✅ pass |
+| warm | light | `background` on `primary-text` | 5.39:1 | 3.0:1 | ✅ pass |
+| warm | dark | `primary-text` on `background` | 6.92:1 | 4.5:1 | ✅ pass |
+| warm | dark | `primary-text` on `card` | 6.13:1 | 4.5:1 | ✅ pass |
+| warm | dark | `primary-text` on `muted` | 5.58:1 | 4.5:1 | ✅ pass |
+| warm | dark | `primary-text` on `accent` | 4.09:1 | 4.5:1 | known gap |
+| warm | dark | `ring` on `background` | 6.92:1 | 3.0:1 | ✅ pass |
+| warm | dark | `ring` on `card` | 6.13:1 | 3.0:1 | ✅ pass |
+| warm | dark | `primary-foreground` on `primary/90 over background` | 5.80:1 | 4.5:1 | ✅ pass |
+| warm | dark | `primary-foreground` on `primary/90 over card` | 5.87:1 | 4.5:1 | ✅ pass |
+| warm | dark | `destructive-foreground` on `destructive/90 over background` | 5.36:1 | 4.5:1 | ✅ pass |
+| warm | dark | `destructive-foreground` on `destructive/90 over card` | 5.26:1 | 4.5:1 | ✅ pass |
+| warm | dark | `background` on `primary-text` | 6.92:1 | 3.0:1 | ✅ pass |
+
+All 1344 pairs meet their threshold, apart from 30 known gaps.

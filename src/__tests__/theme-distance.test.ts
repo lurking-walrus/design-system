@@ -12,7 +12,10 @@ import {
 	checkDistances,
 	comparePrimaries,
 	distanceTable,
+	freeHues,
+	freeHueTable,
 	themePrimaries,
+	withFreeHues,
 	withTable,
 } from "../../scripts/lib/theme-distance.mjs";
 
@@ -42,10 +45,8 @@ describe("the package's themes", () => {
 		expect(CLOSE_PAIRS.map((pair) => pair.themes.join(" + "))).toEqual([
 			"cobalt + modern-neutral",
 			"jade + spartan",
-			"jade + sprout",
 			"jade + walrus",
 			"spartan + sprout",
-			"spartan + walrus",
 		]);
 	});
 
@@ -53,6 +54,9 @@ describe("the package's themes", () => {
 		const doc = readFileSync(join(__dirname, "../../docs/THEMES.md"), "utf-8");
 		expect(doc, "run `pnpm themes:distance --write`").toBe(
 			withTable(doc, distanceTable(primaries, CLOSE_PAIRS)),
+		);
+		expect(doc, "run `pnpm themes:distance --write`").toBe(
+			withFreeHues(doc, freeHueTable(primaries)),
 		);
 	});
 });
@@ -86,6 +90,119 @@ describe("a new theme", () => {
 	it("measures hue the short way round the circle", () => {
 		const result = comparePrimaries("oklch(0.55 0.1 350)", "oklch(0.55 0.1 10)");
 		expect(result.hue).toBeCloseTo(20, 0);
+	});
+});
+
+describe("hues 20 to 30 degrees apart", () => {
+	const with_ = (hue: number, background: string) => ({
+		...theme(`oklch(0.55 0.1 ${hue})`),
+		neutrals: {
+			light: { background, foreground: "oklch(0.21 0.006 286)" },
+			dark: { background, foreground: "oklch(0.21 0.006 286)" },
+		},
+	});
+	const white = "oklch(1 0 0)";
+	const paperish = "oklch(0.96 0.02 85)";
+	const check = (hue: number, background: string) =>
+		checkDistances({ first: with_(200, white), second: with_(hue, background) }, []);
+
+	it("pass when the neutrals differ", () => {
+		expect(check(225, paperish)).toEqual([]);
+	});
+
+	// `#18181b` to `#202023`, and a larger step: a grey ink change nobody sees.
+	it.each(["oklch(0.245 0.006 286)", "oklch(0.32 0.006 286)"])(
+		"fail when the ink is only lightened to %s",
+		(foreground) => {
+			const second = with_(221, white);
+			for (const mode of [second.neutrals.light, second.neutrals.dark]) {
+				mode.foreground = foreground;
+			}
+			expect(checkDistances({ first: with_(200, white), second }, [])).toHaveLength(2);
+		},
+	);
+
+	// Two inks of one lightness, `tint` apart in the a/b plane.
+	const inked = (tint: number) => {
+		const pair = { first: with_(200, white), second: with_(225, white) };
+		for (const [added, chroma] of [
+			[pair.first, 0],
+			[pair.second, tint],
+		] as const) {
+			for (const mode of [added.neutrals.light, added.neutrals.dark]) {
+				mode.foreground = `oklch(0.3 ${chroma} 170)`;
+			}
+		}
+		return checkDistances(pair, []);
+	};
+
+	it("fail when the ink tints differ by just under the threshold", () => {
+		expect(inked(0.039)).toHaveLength(2);
+	});
+
+	it("pass when the ink tints differ by just over it, on the same ground", () => {
+		expect(inked(0.041)).toEqual([]);
+	});
+
+	it("fail for a copy of `warm` 21.6° away with an ink 0.021 more tinted", () => {
+		const warm = themePrimaries({ warm: readFileSync(join(THEMES_DIR, "warm.css"), "utf-8") })
+			.warm as ReturnType<typeof with_> | undefined;
+		if (!warm) throw new Error("no warm theme");
+		const turn = (value: string) =>
+			value.replace(/ ([\d.]+)\)$/, (_, hue) => ` ${(Number(hue) + 21.6).toFixed(2)})`);
+		const tint = (value: string) =>
+			value.replace(
+				/ ([\d.]+) ([\d.]+)\)$/,
+				(_, c, h) => ` ${(Number(c) + 0.021).toFixed(3)} ${h})`,
+			);
+		const copy = {
+			...warm,
+			light: turn(warm.light),
+			dark: turn(warm.dark),
+			neutrals: { ...warm.neutrals },
+		};
+		for (const mode of ["light", "dark"] as const) {
+			const neutrals = warm.neutrals[mode];
+			copy.neutrals[mode] = { ...neutrals, foreground: tint(neutrals.foreground) };
+		}
+		expect(checkDistances({ warm, copy }, [])).toHaveLength(2);
+	});
+
+	it("fail when the neutrals are the same", () => {
+		expect(check(225, white)).toHaveLength(2);
+	});
+
+	it("fail under 20 degrees even with different neutrals", () => {
+		expect(check(219, paperish)).toHaveLength(2);
+	});
+
+	it("need the neutrals to differ in the mode where the hues are close", () => {
+		const second = with_(225, paperish);
+		second.neutrals.dark = with_(225, white).neutrals.dark;
+		const problems = checkDistances({ first: with_(200, white), second }, []);
+		expect(problems).toEqual([expect.stringContaining("(dark)")]);
+	});
+
+	it("do not relax the rule for a near-grey copy", () => {
+		const copy = { ...with_(200, paperish), ...theme("oklch(0.55 0.03 200)") };
+		expect(checkDistances({ first: with_(200, white), copy }, [])).toHaveLength(2);
+	});
+});
+
+describe("free hues", () => {
+	it("leaves out everything within 30 degrees of a theme in that mode", () => {
+		const blue = {
+			...theme("oklch(0.55 0.1 200)"),
+			neutrals: {
+				light: { background: "oklch(1 0 0)", foreground: "oklch(0.2 0 0)" },
+				dark: { background: "oklch(0.2 0 0)", foreground: "oklch(1 0 0)" },
+			},
+		};
+		const free = freeHues({ blue }, blue.neutrals);
+		expect(free.both).toHaveLength(2);
+		const [below, above] = free.both;
+		expect(below?.[1]).toBeLessThanOrEqual(171);
+		expect(above?.[0]).toBeGreaterThanOrEqual(229);
 	});
 });
 

@@ -9,12 +9,19 @@ import { join } from "node:path";
 import {
 	alertClasses,
 	avatarClasses,
+	hoverClasses,
+	KNOWN_GAPS,
 	navClasses,
 	scoreAlerts,
 	scoreAvatar,
 	scoreControls,
+	scoreHover,
 	scoreNav,
+	scorePrimaryText,
+	scoreRing,
 	scoreStatus,
+	scoreSwitch,
+	switchClasses,
 	scoreThemeMode,
 	tokensInBlock,
 } from "./lib/color-contrast.mjs";
@@ -30,7 +37,12 @@ const alert = alertClasses(readFileSync("src/components/ui/alert.tsx", "utf-8"))
 const avatar = avatarClasses(readFileSync("src/components/ui/avatar.tsx", "utf-8"));
 const nav = navClasses(readFileSync("src/components/ui/sidebar.tsx", "utf-8"));
 
+const hover = hoverClasses(readFileSync("src/components/ui/button.tsx", "utf-8"));
+
+const thumbRing = switchClasses(readFileSync("src/components/ui/switch.tsx", "utf-8"));
+
 const rows = [];
+const stateRows = [];
 const alertRows = [];
 const navRows = [];
 const avatarRows = [];
@@ -52,6 +64,18 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			rows.push({ theme, mode, ...r });
 		}
+		const gaps = KNOWN_GAPS[`${theme} ${mode}`] ?? {};
+		for (const r of [
+			...scorePrimaryText(tokens, gaps),
+			...scoreRing(tokens, gaps),
+			...scoreHover(tokens, hover, gaps),
+		]) {
+			if (!r.pass) failCount++;
+			stateRows.push({ theme, mode, ...r });
+		}
+		const thumb = scoreSwitch(tokens, thumbRing);
+		if (!thumb.pass) failCount++;
+		stateRows.push({ theme, mode, name: "checked switch thumb on its ring", ...thumb });
 		for (const r of scoreAlerts(tokens, alert)) {
 			if (!r.pass) failCount++;
 			alertRows.push({ theme, mode, ...r });
@@ -64,7 +88,7 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			statusRows.push({ theme, mode, ...r });
 		}
-		for (const r of scoreControls(tokens)) {
+		for (const r of scoreControls(tokens, gaps)) {
 			if (!r.pass) failCount++;
 			controlRows.push({ theme, mode, ...r });
 		}
@@ -187,15 +211,35 @@ ${controlRows
 	)
 	.join("\n")}`;
 
+const stateSection = `
+
+## Primary as text, focus ring and hover
+
+\`primary-text\` (the \`link\` button and thin primary strokes) on the surfaces it sits on,
+4.5:1; \`ring\`, 3:1; and the label of a hovered \`primary\` or \`destructive\` button, whose
+fill opacity is read from \`src/components/ui/button.tsx\`, 4.5:1. A "known gap" was under
+its threshold before it was measured; it may not get worse.
+
+| Theme | Mode | Pair | Ratio | Min | Result |
+|---|---|---|---:|---:|---|
+${stateRows
+	.map(
+		(r) =>
+			`| ${r.theme} | ${r.mode} | \`${r.fg}\` on \`${r.bg}\` | ${r.ratio.toFixed(2)}:1 | ${r.minRatio.toFixed(1)}:1 | ${r.known && r.pass ? "known gap" : result(r)} |`,
+	)
+	.join("\n")}`;
+
+const known = stateRows.filter((r) => r.known && r.pass).length;
 const total =
+	stateRows.length +
 	rows.length +
 	alertRows.length +
 	navRows.length +
 	avatarRows.length +
 	statusRows.length +
 	controlRows.length;
-const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
+const footer = `\n\n${failCount === 0 ? `All ${total} pairs meet their threshold, apart from ${known} known gaps.` : `${failCount} of ${total} pairs fall short of their threshold.`}\n`;
 
-writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + controlSection + footer);
+writeFileSync(OUT_FILE, header + body + alertSection + navSection + avatarSection + statusSection + controlSection + stateSection + footer);
 console.log(`wrote ${total} rows (${failCount} failing) to ${OUT_FILE}`);
 if (failCount > 0) process.exitCode = 1;

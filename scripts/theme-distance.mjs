@@ -6,7 +6,9 @@ import { join } from "node:path";
 import {
 	checkDistances,
 	distanceTable,
+	freeHueTable,
 	themePrimaries,
+	withFreeHues,
 	withTable,
 } from "./lib/theme-distance.mjs";
 
@@ -22,9 +24,11 @@ const primaries = themePrimaries(
 );
 
 console.log(distanceTable(primaries));
+console.log(`\n${freeHueTable(primaries)}`);
 if (process.argv.includes("--write")) {
-	writeFileSync(DOC, withTable(readFileSync(DOC, "utf-8"), distanceTable(primaries)));
-	console.log(`\nwrote the table to ${DOC}`);
+	const doc = withTable(readFileSync(DOC, "utf-8"), distanceTable(primaries));
+	writeFileSync(DOC, withFreeHues(doc, freeHueTable(primaries)));
+	console.log(`\nwrote the tables to ${DOC}`);
 }
 const problems = checkDistances(primaries);
 for (const problem of problems) console.error(problem);

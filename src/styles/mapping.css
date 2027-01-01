@@ -19,6 +19,8 @@
 	--color-muted-foreground: var(--muted-foreground);
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);
+	/* Primary as text or a thin stroke. A theme of your own without it gets `--primary`. */
+	--color-primary-text: var(--primary-text, var(--primary));
 	--color-secondary: var(--secondary);
 	--color-secondary-foreground: var(--secondary-foreground);
 	--color-accent: var(--accent);

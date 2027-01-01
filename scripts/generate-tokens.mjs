@@ -22,6 +22,7 @@ const COLOR_PROPS = [
 	"muted-foreground",
 	"primary",
 	"primary-foreground",
+	"primary-text",
 	"secondary",
 	"secondary-foreground",
 	"accent",
@@ -67,10 +68,17 @@ function mustGet(props, name) {
 	return value;
 }
 
+/** `var(--other)` in a colour token is that token's value in the same block. */
+function colorValue(props, name) {
+	const value = mustGet(props, name);
+	const alias = value.match(/^var\(--([a-z0-9-]+)\)$/)?.[1];
+	return alias ? colorValue(props, alias) : value;
+}
+
 function pickColors(props) {
 	const out = {};
 	for (const prop of COLOR_PROPS) {
-		out[toCamelCase(prop)] = mustGet(props, prop);
+		out[toCamelCase(prop)] = colorValue(props, prop);
 	}
 	return out;
 }

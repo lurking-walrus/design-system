@@ -79,8 +79,8 @@ other by load order.
 ### Pick a theme
 
 The [README table](../README.md#feels-themes) lists every theme and its look. Among
-them: `modern-neutral` (the default), `cobalt`, `spartan`, `sprout`, `warm` and
-`walrus`. Replace `<name>` in the imports above with the theme's file name. Each theme
+them: `modern-neutral` (the default), `cobalt`, `spartan`, `jade`, `sprout`, `warm`,
+`walrus`, `plum`, `paper`, `lime`, `coral` and `magenta`. Replace `<name>` in the imports above with the theme's file name. Each theme
 has light and dark values. Dark mode is the `dark` class on `<html>`.
 
 Each product has its own theme. Don't reuse another product's, and don't override brand

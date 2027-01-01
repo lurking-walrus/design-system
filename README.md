@@ -245,7 +245,8 @@ with one above. That's asserted in CI, not just assumed:
   than left to be re-derived by hand.
 - **The axe scan excludes its `color-contrast` rule**: the token check above measures
   contrast instead, and holds `Button` and `Badge` text, including
-  `primary-foreground` on `primary`, to 4.5:1. See
+  `primary-foreground` on `primary`, to 4.5:1, including hovered buttons and `primary-text`
+  (known gaps in older themes are listed in the report). See
   [ADR-0014](./docs/adr/0014-accessibility-verified-in-ci.md) for the
   reasoning and exactly what's covered by which check.
 
@@ -349,6 +350,11 @@ one may vary and how to add one.
 | Sprout | `@kornorg/design-system/themes/sprout.css` | Warm cream ground, fresh spring-green primary, sunny sand accent, generous 16px radius — friendly and rounded |
 | Warm | `@kornorg/design-system/themes/warm.css` | Cream and clay neutrals, toasted-amber primary, golden warning, 10px radius — a hearth-lit look |
 | Walrus | `@kornorg/design-system/themes/walrus.css` | Tusk-ivory ground, sea-ink text, deep teal primary (glacial in dark), 10px radius — a cold-water look |
+| Plum | `@kornorg/design-system/themes/plum.css` | Violet-tinted neutral greys, violet-purple accent, 8px radius |
+| Paper | `@kornorg/design-system/themes/paper.css` | Warm paper neutrals, burgundy primary (rose in dark), 10px radius |
+| Lime | `@kornorg/design-system/themes/lime.css` | Warm-green-tinted neutral greys, bright lime primary in both modes with deep green `primary-text` in light, 8px radius |
+| Coral | `@kornorg/design-system/themes/coral.css` | Warm paper ground, green-black ink, coral primary, 10px radius |
+| Magenta | `@kornorg/design-system/themes/magenta.css` | Dark-first: magenta on cool near-black, cool light grey in light, 8px radius |
 
 `@kornorg/design-system/styles.css` re-exports Modern Neutral as the default. Some
 feels also have their own Claude Design project (see `.design-sync/NOTES.md` for which).
