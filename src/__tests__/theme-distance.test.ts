@@ -109,12 +109,24 @@ describe("hues 20 to 30 degrees apart", () => {
 		expect(check(225, paperish)).toEqual([]);
 	});
 
-	it("fail when one neutral is only nudged to unlock the relaxation", () => {
-		const second = with_(221.5, white);
+	// `#18181b` to `#202023`, and a larger step: a grey ink change nobody sees.
+	it.each(["oklch(0.245 0.006 286)", "oklch(0.32 0.006 286)"])(
+		"fail when the ink is only lightened to %s",
+		(foreground) => {
+			const second = with_(221, white);
+			for (const mode of [second.neutrals.light, second.neutrals.dark]) {
+				mode.foreground = foreground;
+			}
+			expect(checkDistances({ first: with_(200, white), second }, [])).toHaveLength(2);
+		},
+	);
+
+	it("pass when the ink has another tint on the same ground", () => {
+		const second = with_(225, white);
 		for (const mode of [second.neutrals.light, second.neutrals.dark]) {
-			mode.foreground = "oklch(0.236 0.006 286)";
+			mode.foreground = "oklch(0.3 0.04 170)";
 		}
-		expect(checkDistances({ first: with_(200, white), second }, [])).toHaveLength(2);
+		expect(checkDistances({ first: with_(200, white), second }, [])).toEqual([]);
 	});
 
 	it("fail when the neutrals are the same", () => {

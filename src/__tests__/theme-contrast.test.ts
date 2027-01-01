@@ -26,7 +26,9 @@ import {
 	scorePrimaryText,
 	scoreRing,
 	scoreStatus,
+	scoreSwitch,
 	scoreThemeMode,
+	switchClasses,
 	tokensInBlock,
 } from "../../scripts/lib/color-contrast.mjs";
 
@@ -38,6 +40,9 @@ const alert = alertClasses(readFileSync(join(__dirname, "../components/ui/alert.
 const avatar = avatarClasses(readFileSync(join(__dirname, "../components/ui/avatar.tsx"), "utf-8"));
 const nav = navClasses(readFileSync(join(__dirname, "../components/ui/sidebar.tsx"), "utf-8"));
 const hover = hoverClasses(readFileSync(join(__dirname, "../components/ui/button.tsx"), "utf-8"));
+const thumbRing = switchClasses(
+	readFileSync(join(__dirname, "../components/ui/switch.tsx"), "utf-8"),
+);
 const gapsFor = (key: string): Record<string, number> =>
 	(KNOWN_GAPS as Record<string, Record<string, number>>)[key] ?? {};
 
@@ -94,6 +99,11 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 					...scoreHover(tokens, hover, gaps),
 				])("$name meets $minRatio:1, or is no worse than recorded", ({ ratio, pass }) => {
 					expect(pass, `contrast ${ratio.toFixed(2)}:1`).toBe(true);
+				});
+
+				it("checked Switch thumb meets 3:1 against its ring", () => {
+					const { ratio, pass } = scoreSwitch(tokens, thumbRing);
+					expect(pass, `contrast ${ratio.toFixed(2)}:1, needs 3:1`).toBe(true);
 				});
 
 				it.each(scoreAlerts(tokens, alert))(

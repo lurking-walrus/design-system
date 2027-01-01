@@ -30,7 +30,8 @@ falls short, it is listed under [known exceptions](#known-exceptions).
   text.
 - **Two primary roles.** `primary` fills: the primary button, the default badge, the checked
   checkbox and switch. `primary-text` is the brand as text or a thin stroke on the page: the
-  `link` button, the border of a checked checkbox and of a checked switch. It is
+  `link` button, the border of a checked checkbox and of a checked switch, and the ring round
+  a checked switch's thumb. It is
   `var(--primary)` unless a theme's fill is too light to read, as in `coral` and `lime` in
   light; those set `ring` to the same value.
 - **Status colours mean the same everywhere**: `destructive` is red, `success` green,
@@ -71,7 +72,6 @@ There are no `info`, chart or sidebar tokens.
 |---|---|
 | `cobalt` light, `spartan` dark, `sprout`, `warm`, `modern-neutral` dark | `primary-text` is under 4.5:1 on some surfaces. |
 | `cobalt`, `jade`, `sprout`, `warm` (light) | The label of a hovered `primary` button is under 4.5:1. |
-| `coral`, `lime` (light) | The fill is bright, so the switch thumb on it is under 3:1; the thumb's position and the track's border carry the state. |
 | All | The `Label` of a disabled control is 70% opacity, not 50%. |
 | Older themes | Hovered `destructive` button text, and status colours as words, are under 4.5:1. See [known gaps](./UI-STANDARD.md#11-known-gaps-in-the-library-today). |
 | `sprout` | A second hue: `accent` is a sand colour. |
@@ -89,8 +89,9 @@ every other theme:
 - **0.04** apart in the OKLab a/b plane. This is ΔE-OK without lightness, so a lighter or
   darker step of one colour does not count as a new colour.
 
-**Neutrals differ** in a mode when `--background` or `--foreground`, as painted, is at least
-**0.035** apart in OKLab (ΔE-OK with lightness), whichever of the two is further apart.
+**Neutrals differ** in a mode when, as painted, `--background` is at least **0.035** apart in
+OKLab (ΔE-OK with lightness), or `--foreground` is at least **0.02** apart in the a/b plane. A
+lighter or darker ink on the same ground is not seen, so the ink's lightness never counts.
 
 A primary with chroma under 0.04 is **neutral**. Against a hued theme it must still be 0.04
 apart in the a/b plane and, if its chroma is 0.02 or more, 30° of hue apart too: a greyed
@@ -101,13 +102,12 @@ lightness. Different neutrals do not relax either rule.
 closest pairs measured up to 28.3° in their closer mode, and the next pair 32.6°. The a/b distance asks that a difference in hue be visible: 0.04 is what 30°
 measures at a chroma of about 0.077, close to the quietest brand colour here (`spartan`,
 0.073). Between 20° and 30°, the ground and the ink have to tell the two products apart.
-The 0.035 comes from the themes: pairs that share a look measure 0 (the two zinc themes),
-0.018 (zinc and `plum`'s faint violet) or 0.021 (`warm` and `paper`, in light), and a single
-foreground nudge of 0.026 must not be enough. The pairs that lean on the relaxation
-measure 0.037 or more.
+Grounds that share a look measure under 0.035: most light grounds are within 0.02 of each
+other, so in light it is usually the ink's tint that counts. The pairs that lean on the
+relaxation have inks 0.025 or more apart in tint, or grounds 0.037 or more apart.
 
 Pairs that the check passes only because their neutrals differ say so in the table below,
-with the neutral difference in light and dark. Three pairs are still closer than the rules:
+with the ground and ink-tint differences in light and dark. Three pairs are still closer than the rules:
 they are marked "kept" and listed in `CLOSE_PAIRS` in `scripts/lib/theme-distance.mjs`. The
 check fails if one of their measures that is under its threshold gets smaller. Do not add a
 new theme to that list.
@@ -125,13 +125,13 @@ like another through its radius, fonts or other surfaces, so compare the showcas
 | jade | spartan | 14.0° / 0.025 | 12.6° / 0.035 | kept |
 | jade | walrus | 32.3° / 0.047 | 13.0° / 0.031 | kept |
 | spartan | sprout | 14.0° / 0.041 | 17.4° / 0.060 | kept |
-| coral | warm | 20.1° / 0.051 | 29.1° / 0.074 | distinct by neutrals (ΔE 0.069 / 0.037) |
-| magenta | paper | 25.4° / 0.123 | 25.2° / 0.137 | distinct by neutrals (ΔE 0.069 / 0.060) |
-| spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | distinct by neutrals (ΔE 0.032 / 0.047) |
-| magenta | plum | 27.0° / 0.100 | 27.0° / 0.106 | distinct by neutrals (ΔE 0.051 / 0.059) |
-| jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | distinct by neutrals (ΔE 0.088 / 0.055) |
-| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | distinct by neutrals (ΔE 0.039 / 0.045) |
-| coral | paper | 28.9° / 0.073 | 32.6° / 0.084 | distinct by neutrals (ΔE 0.080 / 0.031) |
+| coral | warm | 20.1° / 0.051 | 29.1° / 0.074 | distinct by neutrals (ground / ink: 0.007 / 0.054, 0.037 / 0.002) |
+| magenta | paper | 25.4° / 0.123 | 25.2° / 0.137 | distinct by neutrals (ground / ink: 0.027 / 0.068, 0.060 / 0.040) |
+| spartan | walrus | 46.3° / 0.061 | 25.6° / 0.041 | distinct by neutrals (ground / ink: 0.017 / 0.032, 0.047 / 0.012) |
+| magenta | plum | 27.0° / 0.100 | 27.0° / 0.106 | distinct by neutrals (ground / ink: 0.034 / 0.042, 0.059 / 0.025) |
+| jade | sprout | 28.0° / 0.051 | 30.0° / 0.069 | distinct by neutrals (ground / ink: 0.002 / 0.045, 0.052 / 0.006) |
+| cobalt | modern-neutral | 28.5° / 0.148 | 43.5° / 0.123 | distinct by neutrals (ground / ink: 0.016 / 0.025, 0.045 / 0.010) |
+| coral | paper | 28.9° / 0.073 | 32.6° / 0.084 | distinct by neutrals (ground / ink: 0.003 / 0.050, 0.031 / 0.002) |
 | modern-neutral | plum | 31.1° / 0.137 | 31.0° / 0.091 | distinct |
 | cobalt | walrus | 32.2° / 0.093 | 38.5° / 0.096 | distinct |
 | lime | sprout | 38.0° / 0.116 | 34.0° / 0.101 | distinct |
@@ -199,8 +199,8 @@ depends on the new theme's own neutrals, so the table gives three cases.
 <!-- theme-free-hues:start -->
 | New theme's neutrals | Free in light | Free in dark | Free in both |
 |---|---|---|---|
-| Zinc, as `modern-neutral` | 70° to 88° | none | none |
-| Warm paper, as `paper` | 80° to 88° | none | none |
+| Zinc, as `modern-neutral` | 70° to 98° | none | none |
+| Warm paper, as `paper` | 80° to 98° | none | none |
 | Unlike every theme (best case) | 70° to 98° | 82° to 98°, 254° to 257° | 82° to 98° |
 <!-- theme-free-hues:end -->
 

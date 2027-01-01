@@ -981,11 +981,11 @@ one (`Checkbox`, `Switch` track) is blended over the surface.
 | cobalt | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | unfilled | `input` on `card` | 3.28:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | unfilled | `input` on `popover` | 3.28:1 | 3.0:1 | ✅ pass |
-| coral | light | filled | `input` on `background` | 3.28:1 | 3.0:1 | ✅ pass |
-| coral | light | filled | `input` on `card` | 3.43:1 | 3.0:1 | ✅ pass |
-| coral | light | filled | `input` on `popover` | 3.43:1 | 3.0:1 | ✅ pass |
-| coral | light | unfilled | `input` on `card` | 3.43:1 | 3.0:1 | ✅ pass |
-| coral | light | unfilled | `input` on `popover` | 3.43:1 | 3.0:1 | ✅ pass |
+| coral | light | filled | `input` on `background` | 3.41:1 | 3.0:1 | ✅ pass |
+| coral | light | filled | `input` on `card` | 3.56:1 | 3.0:1 | ✅ pass |
+| coral | light | filled | `input` on `popover` | 3.56:1 | 3.0:1 | ✅ pass |
+| coral | light | unfilled | `input` on `card` | 3.56:1 | 3.0:1 | ✅ pass |
+| coral | light | unfilled | `input` on `popover` | 3.56:1 | 3.0:1 | ✅ pass |
 | coral | dark | filled | `input` on `background` | 3.50:1 | 3.0:1 | ✅ pass |
 | coral | dark | filled | `input` on `card` | 3.02:1 | 3.0:1 | ✅ pass |
 | coral | dark | filled | `input` on `popover` | 3.02:1 | 3.0:1 | ✅ pass |
@@ -1001,11 +1001,11 @@ one (`Checkbox`, `Switch` track) is blended over the surface.
 | jade | dark | filled | `input` on `popover` | 3.01:1 | 3.0:1 | ✅ pass |
 | jade | dark | unfilled | `input` on `card` | 3.33:1 | 3.0:1 | ✅ pass |
 | jade | dark | unfilled | `input` on `popover` | 3.33:1 | 3.0:1 | ✅ pass |
-| lime | light | filled | `input` on `background` | 3.24:1 | 3.0:1 | ✅ pass |
-| lime | light | filled | `input` on `card` | 3.30:1 | 3.0:1 | ✅ pass |
-| lime | light | filled | `input` on `popover` | 3.30:1 | 3.0:1 | ✅ pass |
-| lime | light | unfilled | `input` on `card` | 3.30:1 | 3.0:1 | ✅ pass |
-| lime | light | unfilled | `input` on `popover` | 3.30:1 | 3.0:1 | ✅ pass |
+| lime | light | filled | `input` on `background` | 3.37:1 | 3.0:1 | ✅ pass |
+| lime | light | filled | `input` on `card` | 3.43:1 | 3.0:1 | ✅ pass |
+| lime | light | filled | `input` on `popover` | 3.43:1 | 3.0:1 | ✅ pass |
+| lime | light | unfilled | `input` on `card` | 3.43:1 | 3.0:1 | ✅ pass |
+| lime | light | unfilled | `input` on `popover` | 3.43:1 | 3.0:1 | ✅ pass |
 | lime | dark | filled | `input` on `background` | 3.52:1 | 3.0:1 | ✅ pass |
 | lime | dark | filled | `input` on `card` | 3.07:1 | 3.0:1 | ✅ pass |
 | lime | dark | filled | `input` on `popover` | 3.07:1 | 3.0:1 | ✅ pass |
@@ -1111,6 +1111,7 @@ its threshold before it was measured; it may not get worse.
 | cobalt | light | `primary-foreground` on `primary/90 over card` | 3.97:1 | 4.5:1 | known gap |
 | cobalt | light | `destructive-foreground` on `destructive/90 over background` | 4.17:1 | 4.5:1 | known gap |
 | cobalt | light | `destructive-foreground` on `destructive/90 over card` | 4.17:1 | 4.5:1 | known gap |
+| cobalt | light | `background` on `primary-text` | 4.63:1 | 3.0:1 | ✅ pass |
 | cobalt | dark | `primary-text` on `background` | 7.95:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `primary-text` on `card` | 7.37:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `primary-text` on `muted` | 6.50:1 | 4.5:1 | ✅ pass |
@@ -1121,6 +1122,7 @@ its threshold before it was measured; it may not get worse.
 | cobalt | dark | `primary-foreground` on `primary/90 over card` | 6.83:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `destructive-foreground` on `destructive/90 over background` | 5.02:1 | 4.5:1 | ✅ pass |
 | cobalt | dark | `destructive-foreground` on `destructive/90 over card` | 5.08:1 | 4.5:1 | ✅ pass |
+| cobalt | dark | `background` on `primary-text` | 7.95:1 | 3.0:1 | ✅ pass |
 | coral | light | `primary-text` on `background` | 6.12:1 | 4.5:1 | ✅ pass |
 | coral | light | `primary-text` on `card` | 6.39:1 | 4.5:1 | ✅ pass |
 | coral | light | `primary-text` on `muted` | 5.58:1 | 4.5:1 | ✅ pass |
@@ -1131,6 +1133,7 @@ its threshold before it was measured; it may not get worse.
 | coral | light | `primary-foreground` on `primary/90 over card` | 5.49:1 | 4.5:1 | ✅ pass |
 | coral | light | `destructive-foreground` on `destructive/90 over background` | 6.63:1 | 4.5:1 | ✅ pass |
 | coral | light | `destructive-foreground` on `destructive/90 over card` | 6.61:1 | 4.5:1 | ✅ pass |
+| coral | light | `background` on `primary-text` | 6.12:1 | 3.0:1 | ✅ pass |
 | coral | dark | `primary-text` on `background` | 6.75:1 | 4.5:1 | ✅ pass |
 | coral | dark | `primary-text` on `card` | 5.84:1 | 4.5:1 | ✅ pass |
 | coral | dark | `primary-text` on `muted` | 5.69:1 | 4.5:1 | ✅ pass |
@@ -1141,6 +1144,7 @@ its threshold before it was measured; it may not get worse.
 | coral | dark | `primary-foreground` on `primary/90 over card` | 5.77:1 | 4.5:1 | ✅ pass |
 | coral | dark | `destructive-foreground` on `destructive/90 over background` | 5.55:1 | 4.5:1 | ✅ pass |
 | coral | dark | `destructive-foreground` on `destructive/90 over card` | 5.46:1 | 4.5:1 | ✅ pass |
+| coral | dark | `background` on `primary-text` | 6.75:1 | 3.0:1 | ✅ pass |
 | jade | light | `primary-text` on `background` | 5.35:1 | 4.5:1 | ✅ pass |
 | jade | light | `primary-text` on `card` | 5.58:1 | 4.5:1 | ✅ pass |
 | jade | light | `primary-text` on `muted` | 4.95:1 | 4.5:1 | ✅ pass |
@@ -1151,6 +1155,7 @@ its threshold before it was measured; it may not get worse.
 | jade | light | `primary-foreground` on `primary/90 over card` | 4.46:1 | 4.5:1 | known gap |
 | jade | light | `destructive-foreground` on `destructive/90 over background` | 4.35:1 | 4.5:1 | known gap |
 | jade | light | `destructive-foreground` on `destructive/90 over card` | 4.35:1 | 4.5:1 | known gap |
+| jade | light | `background` on `primary-text` | 5.35:1 | 3.0:1 | ✅ pass |
 | jade | dark | `primary-text` on `background` | 7.84:1 | 4.5:1 | ✅ pass |
 | jade | dark | `primary-text` on `card` | 7.08:1 | 4.5:1 | ✅ pass |
 | jade | dark | `primary-text` on `muted` | 6.77:1 | 4.5:1 | ✅ pass |
@@ -1161,6 +1166,7 @@ its threshold before it was measured; it may not get worse.
 | jade | dark | `primary-foreground` on `primary/90 over card` | 6.16:1 | 4.5:1 | ✅ pass |
 | jade | dark | `destructive-foreground` on `destructive/90 over background` | 4.89:1 | 4.5:1 | ✅ pass |
 | jade | dark | `destructive-foreground` on `destructive/90 over card` | 4.95:1 | 4.5:1 | ✅ pass |
+| jade | dark | `background` on `primary-text` | 7.84:1 | 3.0:1 | ✅ pass |
 | lime | light | `primary-text` on `background` | 5.61:1 | 4.5:1 | ✅ pass |
 | lime | light | `primary-text` on `card` | 5.71:1 | 4.5:1 | ✅ pass |
 | lime | light | `primary-text` on `muted` | 5.15:1 | 4.5:1 | ✅ pass |
@@ -1171,6 +1177,7 @@ its threshold before it was measured; it may not get worse.
 | lime | light | `primary-foreground` on `primary/90 over card` | 11.15:1 | 4.5:1 | ✅ pass |
 | lime | light | `destructive-foreground` on `destructive/90 over background` | 4.90:1 | 4.5:1 | ✅ pass |
 | lime | light | `destructive-foreground` on `destructive/90 over card` | 4.90:1 | 4.5:1 | ✅ pass |
+| lime | light | `background` on `primary-text` | 5.61:1 | 3.0:1 | ✅ pass |
 | lime | dark | `primary-text` on `background` | 11.40:1 | 4.5:1 | ✅ pass |
 | lime | dark | `primary-text` on `card` | 9.94:1 | 4.5:1 | ✅ pass |
 | lime | dark | `primary-text` on `muted` | 9.59:1 | 4.5:1 | ✅ pass |
@@ -1181,6 +1188,7 @@ its threshold before it was measured; it may not get worse.
 | lime | dark | `primary-foreground` on `primary/90 over card` | 9.54:1 | 4.5:1 | ✅ pass |
 | lime | dark | `destructive-foreground` on `destructive/90 over background` | 5.49:1 | 4.5:1 | ✅ pass |
 | lime | dark | `destructive-foreground` on `destructive/90 over card` | 5.42:1 | 4.5:1 | ✅ pass |
+| lime | dark | `background` on `primary-text` | 11.40:1 | 3.0:1 | ✅ pass |
 | magenta | light | `primary-text` on `background` | 5.37:1 | 4.5:1 | ✅ pass |
 | magenta | light | `primary-text` on `card` | 5.77:1 | 4.5:1 | ✅ pass |
 | magenta | light | `primary-text` on `muted` | 4.95:1 | 4.5:1 | ✅ pass |
@@ -1191,6 +1199,7 @@ its threshold before it was measured; it may not get worse.
 | magenta | light | `primary-foreground` on `primary/90 over card` | 4.99:1 | 4.5:1 | ✅ pass |
 | magenta | light | `destructive-foreground` on `destructive/90 over background` | 5.23:1 | 4.5:1 | ✅ pass |
 | magenta | light | `destructive-foreground` on `destructive/90 over card` | 5.17:1 | 4.5:1 | ✅ pass |
+| magenta | light | `background` on `primary-text` | 5.37:1 | 3.0:1 | ✅ pass |
 | magenta | dark | `primary-text` on `background` | 7.10:1 | 4.5:1 | ✅ pass |
 | magenta | dark | `primary-text` on `card` | 6.39:1 | 4.5:1 | ✅ pass |
 | magenta | dark | `primary-text` on `muted` | 6.07:1 | 4.5:1 | ✅ pass |
@@ -1201,6 +1210,7 @@ its threshold before it was measured; it may not get worse.
 | magenta | dark | `primary-foreground` on `primary/90 over card` | 5.99:1 | 4.5:1 | ✅ pass |
 | magenta | dark | `destructive-foreground` on `destructive/90 over background` | 5.87:1 | 4.5:1 | ✅ pass |
 | magenta | dark | `destructive-foreground` on `destructive/90 over card` | 5.94:1 | 4.5:1 | ✅ pass |
+| magenta | dark | `background` on `primary-text` | 7.10:1 | 3.0:1 | ✅ pass |
 | modern-neutral | light | `primary-text` on `background` | 6.46:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `primary-text` on `card` | 6.46:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `primary-text` on `muted` | 5.88:1 | 4.5:1 | ✅ pass |
@@ -1211,6 +1221,7 @@ its threshold before it was measured; it may not get worse.
 | modern-neutral | light | `primary-foreground` on `primary/90 over card` | 5.14:1 | 4.5:1 | ✅ pass |
 | modern-neutral | light | `destructive-foreground` on `destructive/90 over background` | 4.35:1 | 4.5:1 | known gap |
 | modern-neutral | light | `destructive-foreground` on `destructive/90 over card` | 4.35:1 | 4.5:1 | known gap |
+| modern-neutral | light | `background` on `primary-text` | 6.46:1 | 3.0:1 | ✅ pass |
 | modern-neutral | dark | `primary-text` on `background` | 5.66:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `primary-text` on `card` | 4.82:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `primary-text` on `muted` | 4.82:1 | 4.5:1 | ✅ pass |
@@ -1221,6 +1232,7 @@ its threshold before it was measured; it may not get worse.
 | modern-neutral | dark | `primary-foreground` on `primary/90 over card` | 4.89:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `destructive-foreground` on `destructive/90 over background` | 4.73:1 | 4.5:1 | ✅ pass |
 | modern-neutral | dark | `destructive-foreground` on `destructive/90 over card` | 4.82:1 | 4.5:1 | ✅ pass |
+| modern-neutral | dark | `background` on `primary-text` | 5.66:1 | 3.0:1 | ✅ pass |
 | paper | light | `primary-text` on `background` | 11.00:1 | 4.5:1 | ✅ pass |
 | paper | light | `primary-text` on `card` | 11.38:1 | 4.5:1 | ✅ pass |
 | paper | light | `primary-text` on `muted` | 10.00:1 | 4.5:1 | ✅ pass |
@@ -1231,6 +1243,7 @@ its threshold before it was measured; it may not get worse.
 | paper | light | `primary-foreground` on `primary/90 over card` | 8.61:1 | 4.5:1 | ✅ pass |
 | paper | light | `destructive-foreground` on `destructive/90 over background` | 4.75:1 | 4.5:1 | ✅ pass |
 | paper | light | `destructive-foreground` on `destructive/90 over card` | 4.75:1 | 4.5:1 | ✅ pass |
+| paper | light | `background` on `primary-text` | 11.00:1 | 3.0:1 | ✅ pass |
 | paper | dark | `primary-text` on `background` | 9.92:1 | 4.5:1 | ✅ pass |
 | paper | dark | `primary-text` on `card` | 8.68:1 | 4.5:1 | ✅ pass |
 | paper | dark | `primary-text` on `muted` | 8.39:1 | 4.5:1 | ✅ pass |
@@ -1241,6 +1254,7 @@ its threshold before it was measured; it may not get worse.
 | paper | dark | `primary-foreground` on `primary/90 over card` | 8.32:1 | 4.5:1 | ✅ pass |
 | paper | dark | `destructive-foreground` on `destructive/90 over background` | 5.31:1 | 4.5:1 | ✅ pass |
 | paper | dark | `destructive-foreground` on `destructive/90 over card` | 5.38:1 | 4.5:1 | ✅ pass |
+| paper | dark | `background` on `primary-text` | 9.92:1 | 3.0:1 | ✅ pass |
 | plum | light | `primary-text` on `background` | 6.01:1 | 4.5:1 | ✅ pass |
 | plum | light | `primary-text` on `card` | 6.10:1 | 4.5:1 | ✅ pass |
 | plum | light | `primary-text` on `muted` | 5.49:1 | 4.5:1 | ✅ pass |
@@ -1251,6 +1265,7 @@ its threshold before it was measured; it may not get worse.
 | plum | light | `primary-foreground` on `primary/90 over card` | 4.79:1 | 4.5:1 | ✅ pass |
 | plum | light | `destructive-foreground` on `destructive/90 over background` | 4.82:1 | 4.5:1 | ✅ pass |
 | plum | light | `destructive-foreground` on `destructive/90 over card` | 4.82:1 | 4.5:1 | ✅ pass |
+| plum | light | `background` on `primary-text` | 6.01:1 | 3.0:1 | ✅ pass |
 | plum | dark | `primary-text` on `background` | 6.99:1 | 4.5:1 | ✅ pass |
 | plum | dark | `primary-text` on `card` | 6.01:1 | 4.5:1 | ✅ pass |
 | plum | dark | `primary-text` on `muted` | 6.01:1 | 4.5:1 | ✅ pass |
@@ -1261,6 +1276,7 @@ its threshold before it was measured; it may not get worse.
 | plum | dark | `primary-foreground` on `primary/90 over card` | 5.98:1 | 4.5:1 | ✅ pass |
 | plum | dark | `destructive-foreground` on `destructive/90 over background` | 5.42:1 | 4.5:1 | ✅ pass |
 | plum | dark | `destructive-foreground` on `destructive/90 over card` | 5.49:1 | 4.5:1 | ✅ pass |
+| plum | dark | `background` on `primary-text` | 6.99:1 | 3.0:1 | ✅ pass |
 | spartan | light | `primary-text` on `background` | 7.86:1 | 4.5:1 | ✅ pass |
 | spartan | light | `primary-text` on `card` | 7.86:1 | 4.5:1 | ✅ pass |
 | spartan | light | `primary-text` on `muted` | 7.15:1 | 4.5:1 | ✅ pass |
@@ -1271,6 +1287,7 @@ its threshold before it was measured; it may not get worse.
 | spartan | light | `primary-foreground` on `primary/90 over card` | 5.87:1 | 4.5:1 | ✅ pass |
 | spartan | light | `destructive-foreground` on `destructive/90 over background` | 4.35:1 | 4.5:1 | known gap |
 | spartan | light | `destructive-foreground` on `destructive/90 over card` | 4.35:1 | 4.5:1 | known gap |
+| spartan | light | `background` on `primary-text` | 7.86:1 | 3.0:1 | ✅ pass |
 | spartan | dark | `primary-text` on `background` | 3.72:1 | 4.5:1 | known gap |
 | spartan | dark | `primary-text` on `card` | 3.16:1 | 4.5:1 | known gap |
 | spartan | dark | `primary-text` on `muted` | 3.16:1 | 4.5:1 | known gap |
@@ -1281,6 +1298,7 @@ its threshold before it was measured; it may not get worse.
 | spartan | dark | `primary-foreground` on `primary/90 over card` | 5.12:1 | 4.5:1 | ✅ pass |
 | spartan | dark | `destructive-foreground` on `destructive/90 over background` | 4.73:1 | 4.5:1 | ✅ pass |
 | spartan | dark | `destructive-foreground` on `destructive/90 over card` | 4.82:1 | 4.5:1 | ✅ pass |
+| spartan | dark | `background` on `primary-text` | 3.72:1 | 3.0:1 | ✅ pass |
 | sprout | light | `primary-text` on `background` | 5.00:1 | 4.5:1 | ✅ pass |
 | sprout | light | `primary-text` on `card` | 5.22:1 | 4.5:1 | ✅ pass |
 | sprout | light | `primary-text` on `muted` | 4.60:1 | 4.5:1 | ✅ pass |
@@ -1291,6 +1309,7 @@ its threshold before it was measured; it may not get worse.
 | sprout | light | `primary-foreground` on `primary/90 over card` | 4.19:1 | 4.5:1 | known gap |
 | sprout | light | `destructive-foreground` on `destructive/90 over background` | 3.95:1 | 4.5:1 | known gap |
 | sprout | light | `destructive-foreground` on `destructive/90 over card` | 3.95:1 | 4.5:1 | known gap |
+| sprout | light | `background` on `primary-text` | 5.00:1 | 3.0:1 | ✅ pass |
 | sprout | dark | `primary-text` on `background` | 7.01:1 | 4.5:1 | ✅ pass |
 | sprout | dark | `primary-text` on `card` | 5.96:1 | 4.5:1 | ✅ pass |
 | sprout | dark | `primary-text` on `muted` | 5.56:1 | 4.5:1 | ✅ pass |
@@ -1301,6 +1320,7 @@ its threshold before it was measured; it may not get worse.
 | sprout | dark | `primary-foreground` on `primary/90 over card` | 5.99:1 | 4.5:1 | ✅ pass |
 | sprout | dark | `destructive-foreground` on `destructive/90 over background` | 4.46:1 | 4.5:1 | known gap |
 | sprout | dark | `destructive-foreground` on `destructive/90 over card` | 4.51:1 | 4.5:1 | ✅ pass |
+| sprout | dark | `background` on `primary-text` | 7.01:1 | 3.0:1 | ✅ pass |
 | walrus | light | `primary-text` on `background` | 6.81:1 | 4.5:1 | ✅ pass |
 | walrus | light | `primary-text` on `card` | 7.04:1 | 4.5:1 | ✅ pass |
 | walrus | light | `primary-text` on `muted` | 6.24:1 | 4.5:1 | ✅ pass |
@@ -1311,6 +1331,7 @@ its threshold before it was measured; it may not get worse.
 | walrus | light | `primary-foreground` on `primary/90 over card` | 5.41:1 | 4.5:1 | ✅ pass |
 | walrus | light | `destructive-foreground` on `destructive/90 over background` | 4.43:1 | 4.5:1 | known gap |
 | walrus | light | `destructive-foreground` on `destructive/90 over card` | 4.40:1 | 4.5:1 | known gap |
+| walrus | light | `background` on `primary-text` | 6.81:1 | 3.0:1 | ✅ pass |
 | walrus | dark | `primary-text` on `background` | 10.64:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `primary-text` on `card` | 9.79:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `primary-text` on `muted` | 8.57:1 | 4.5:1 | ✅ pass |
@@ -1321,6 +1342,7 @@ its threshold before it was measured; it may not get worse.
 | walrus | dark | `primary-foreground` on `primary/90 over card` | 8.86:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `destructive-foreground` on `destructive/90 over background` | 5.07:1 | 4.5:1 | ✅ pass |
 | walrus | dark | `destructive-foreground` on `destructive/90 over card` | 5.10:1 | 4.5:1 | ✅ pass |
+| walrus | dark | `background` on `primary-text` | 10.64:1 | 3.0:1 | ✅ pass |
 | warm | light | `primary-text` on `background` | 5.39:1 | 4.5:1 | ✅ pass |
 | warm | light | `primary-text` on `card` | 5.52:1 | 4.5:1 | ✅ pass |
 | warm | light | `primary-text` on `muted` | 4.92:1 | 4.5:1 | ✅ pass |
@@ -1331,6 +1353,7 @@ its threshold before it was measured; it may not get worse.
 | warm | light | `primary-foreground` on `primary/90 over card` | 4.46:1 | 4.5:1 | known gap |
 | warm | light | `destructive-foreground` on `destructive/90 over background` | 4.53:1 | 4.5:1 | ✅ pass |
 | warm | light | `destructive-foreground` on `destructive/90 over card` | 4.51:1 | 4.5:1 | ✅ pass |
+| warm | light | `background` on `primary-text` | 5.39:1 | 3.0:1 | ✅ pass |
 | warm | dark | `primary-text` on `background` | 6.92:1 | 4.5:1 | ✅ pass |
 | warm | dark | `primary-text` on `card` | 6.13:1 | 4.5:1 | ✅ pass |
 | warm | dark | `primary-text` on `muted` | 5.58:1 | 4.5:1 | ✅ pass |
@@ -1341,5 +1364,6 @@ its threshold before it was measured; it may not get worse.
 | warm | dark | `primary-foreground` on `primary/90 over card` | 5.87:1 | 4.5:1 | ✅ pass |
 | warm | dark | `destructive-foreground` on `destructive/90 over background` | 5.36:1 | 4.5:1 | ✅ pass |
 | warm | dark | `destructive-foreground` on `destructive/90 over card` | 5.26:1 | 4.5:1 | ✅ pass |
+| warm | dark | `background` on `primary-text` | 6.92:1 | 3.0:1 | ✅ pass |
 
-All 1272 pairs meet their threshold, apart from 30 known gaps.
+All 1296 pairs meet their threshold, apart from 30 known gaps.

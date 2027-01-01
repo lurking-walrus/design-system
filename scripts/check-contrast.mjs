@@ -20,6 +20,8 @@ import {
 	scorePrimaryText,
 	scoreRing,
 	scoreStatus,
+	scoreSwitch,
+	switchClasses,
 	scoreThemeMode,
 	tokensInBlock,
 } from "./lib/color-contrast.mjs";
@@ -36,6 +38,8 @@ const avatar = avatarClasses(readFileSync("src/components/ui/avatar.tsx", "utf-8
 const nav = navClasses(readFileSync("src/components/ui/sidebar.tsx", "utf-8"));
 
 const hover = hoverClasses(readFileSync("src/components/ui/button.tsx", "utf-8"));
+
+const thumbRing = switchClasses(readFileSync("src/components/ui/switch.tsx", "utf-8"));
 
 const rows = [];
 const stateRows = [];
@@ -69,6 +73,9 @@ for (const file of themeFiles) {
 			if (!r.pass) failCount++;
 			stateRows.push({ theme, mode, ...r });
 		}
+		const thumb = scoreSwitch(tokens, thumbRing);
+		if (!thumb.pass) failCount++;
+		stateRows.push({ theme, mode, name: "checked switch thumb on its ring", ...thumb });
 		for (const r of scoreAlerts(tokens, alert)) {
 			if (!r.pass) failCount++;
 			alertRows.push({ theme, mode, ...r });

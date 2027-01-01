@@ -474,6 +474,24 @@ export function scoreRing(tokens, gaps = {}) {
 	});
 }
 
+/** Read the ring of the checked Switch's thumb out of switch.tsx's source, like alertClasses. */
+export function switchClasses(source) {
+	const ring = source.match(
+		/data-\[state=checked\]:\[box-shadow:[^"]*0_0_0_1px_var\(--([a-z-]+),/,
+	)?.[1];
+	if (!ring) throw new Error("Switch has no ring on its checked thumb");
+	return ring;
+}
+
+/** The checked Switch's thumb (`background`) against the ring that surrounds it: 3:1. */
+export function scoreSwitch(tokens, ring) {
+	const ratio = luminanceRatio(
+		srgbLuminance(required(tokens, "background")),
+		srgbLuminance(required(tokens, ring)),
+	);
+	return { fg: "background", bg: ring, ratio, minRatio: 3, pass: ratio >= 3 };
+}
+
 /** Read the hovered fills' opacity out of button.tsx's source, like alertClasses. */
 export function hoverClasses(source) {
 	return ["primary", "destructive"].map((fill) => {

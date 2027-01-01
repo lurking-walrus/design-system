@@ -15,6 +15,10 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
 				// The 2px border, not an outline: an outline would cover the focus ring.
 				"aria-[invalid=true]:border-destructive",
 				"aria-[invalid=true]:data-[state=checked]:border-destructive",
+				// Checked, a gap sets the red border apart from the fill, as on `Checkbox`.
+				"aria-[invalid=true]:data-[state=checked]:inset-ring-1 aria-[invalid=true]:data-[state=checked]:inset-ring-background",
+				// The thumb shrinks so that its ring stays inside the red border.
+				"aria-[invalid=true]:data-[state=checked]:*:scale-75",
 				className,
 			)}
 			{...props}
@@ -23,6 +27,9 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
 				className={cn(
 					"pointer-events-none block size-4 rounded-full bg-background shadow-sm motion-safe:transition-transform",
 					"data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0",
+					// A 1px `primary-text` ring: the thumb alone is under 3:1 on a bright fill. It is
+					// listed after the shadow, so where it equals `primary` nothing looks different.
+					"data-[state=checked]:[box-shadow:var(--shadow-sm,0_0_#0000),0_0_0_1px_var(--primary-text,var(--primary))]",
 				)}
 			/>
 		</SwitchPrimitive.Root>

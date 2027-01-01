@@ -209,7 +209,6 @@ tokens across all themes, light and dark.
 | Hovered `destructive` button text is under 4.5:1 in `cobalt`, `jade`, `modern-neutral`, `spartan`, `sprout` and `walrus` light, and `sprout` dark (lowest `sprout` light, 3.95:1). | 2.2 | Check your theme and mode. |
 | Hovered `primary` button text is under 4.5:1 in `cobalt` light (3.97:1), `sprout` light (4.19:1), and on a card in `jade` and `warm` light (4.46:1). | 2.2 | Check your theme and mode. |
 | `text-primary-text` (the `link` button) is under 4.5:1 on some surfaces: `spartan` dark everywhere, `cobalt` light on `muted` and `accent`, and `sprout`, `warm` and `modern-neutral` dark on `accent`. `text-success`, `text-warning` and `text-destructive` are under 4.5:1 in several. | 2.2 | Do not use status colours for words. Check links. |
-| The checked `Switch` thumb on a bright fill (`coral` and `lime` light) is under 3:1. | 2.3 | Position carries the state; add a visible label. |
 | `Alert`'s icon on its tint is about 2.85:1 for warning in all themes, and for success in one. Its translucent border is about 1.9:1. | 2.3 | The words carry the meaning. |
 | `ConfirmDialog` has no place for an error. | 5.11 | Put it in `description`, as in the [adoption guide](./ADOPTION.md#4-states-every-page-needs). |
 | `Checkbox` is 16px and `Switch` 20px high. `Button`, `Input`, `Select` and tabs are under 44px by default. | 4.9, 4.10 | Check spacing; enlarge primary targets. |

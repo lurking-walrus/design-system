@@ -352,7 +352,7 @@ one may vary and how to add one.
 | Walrus | `@kornorg/design-system/themes/walrus.css` | Tusk-ivory ground, sea-ink text, deep teal primary (glacial in dark), 10px radius — a cold-water look |
 | Plum | `@kornorg/design-system/themes/plum.css` | Violet-tinted neutral greys, violet-purple accent, 8px radius |
 | Paper | `@kornorg/design-system/themes/paper.css` | Warm paper neutrals, burgundy primary (rose in dark), 10px radius |
-| Lime | `@kornorg/design-system/themes/lime.css` | Warm-green-tinted neutral greys, lime accent (deep in light, bright in dark), 8px radius |
+| Lime | `@kornorg/design-system/themes/lime.css` | Warm-green-tinted neutral greys, bright lime primary in both modes with deep green `primary-text` in light, 8px radius |
 | Coral | `@kornorg/design-system/themes/coral.css` | Warm paper ground, green-black ink, coral primary, 10px radius |
 | Magenta | `@kornorg/design-system/themes/magenta.css` | Dark-first: magenta on cool near-black, cool light grey in light, 8px radius |
 

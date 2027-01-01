@@ -26,15 +26,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radius.
 - `pnpm themes:distance` prints the hues still free for a new theme, and
   [Themes](./docs/THEMES.md) records them.
-- The contrast check measures `primary-text`, the focus ring and hovered button labels.
+- The contrast check measures `primary-text`, the focus ring, hovered button labels and the
+  checked switch thumb against its ring.
   Pairs that earlier themes miss are recorded and may not get worse.
 
 ### Changed
 
 - The theme distance rule: two hued primaries may be 20° of hue apart, instead of 30°, when
-  the themes' `background` or `foreground` differ by at least 0.035 in OKLab. Three pairs
+  the themes' `background` differs by at least 0.035 in OKLab, or their `foreground` differs
+  in tint by at least 0.02. Three pairs
   pass under it and left the list of kept pairs: `cobalt` and `modern-neutral`, `jade` and
   `sprout`, `spartan` and `walrus`.
+
+- The checked `Switch` has a 2px border in `primary-text` and a ring of the same colour round
+  its thumb, and an invalid checked `Switch` has a gap inside its red border and a smaller
+  thumb. In every theme this shifts some faint edge pixels (135 to 184 per switch at 1x, each at most 11 of 255), so
+  adopters' pixel-comparison baselines for switches need updating.
 
 No earlier theme's colours changed.
 
