@@ -26,6 +26,7 @@ import {
 	scorePrimaryText,
 	scoreRing,
 	scoreStatus,
+	scoreStatusText,
 	scoreSwitch,
 	scoreThemeMode,
 	switchClasses,
@@ -60,11 +61,16 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 		]);
 	});
 
-	it("lists known gaps for older themes only: a new theme must pass", () => {
-		expect([...new Set(Object.keys(KNOWN_GAPS).map((key) => key.split(" ")[0]))]).toEqual([
+	// coral, lime, magenta and plum are listed only for checks added after them.
+	it("lists known gaps for themes that predate a check: a new theme must pass", () => {
+		expect([...new Set(Object.keys(KNOWN_GAPS).map((key) => key.split(" ")[0]))].sort()).toEqual([
 			"cobalt",
+			"coral",
 			"jade",
+			"lime",
+			"magenta",
 			"modern-neutral",
+			"plum",
 			"spartan",
 			"sprout",
 			"walrus",
@@ -95,6 +101,7 @@ describe("theme token contrast (WCAG 2.1 AA)", () => {
 				const gaps = gapsFor(`${theme} ${mode}`);
 				it.each([
 					...scorePrimaryText(tokens, gaps),
+					...scoreStatusText(tokens, gaps),
 					...scoreRing(tokens, gaps),
 					...scoreHover(tokens, hover, gaps),
 				])("$name meets $minRatio:1, or is no worse than recorded", ({ ratio, pass }) => {

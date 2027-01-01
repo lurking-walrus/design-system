@@ -43,11 +43,12 @@ falls short, it is listed under [known exceptions](#known-exceptions).
     4.5:1;
   - `primary-text` on `background`, `card`, `muted` and `accent`, and the label of a hovered
     `primary` or `destructive` button, 4.5:1;
-  - `ring`, `input` control borders, status colours as icons and borders, and the avatar
+  - `destructive` and `warning` as words on `accent`, 4.5:1;
+  - `ring`, `input` control borders (also on `muted` and `secondary`), status colours as icons and borders, and the avatar
     outline, 3:1.
 
-  Older themes that were under a floor when it was first measured are listed in `KNOWN_GAPS`
-  in `scripts/lib/color-contrast.mjs`; they may not get worse, and no theme is added.
+  Themes that were under a floor when it was first measured are listed in `KNOWN_GAPS`
+  in `scripts/lib/color-contrast.mjs`; they may not get worse, and no new theme is added.
 - **Focus** is a solid 2px `ring`, at least 3:1 on `background` and `card`.
 - **Dark mode is designed, not inverted**: a dark background, `card` and `popover` lighter
   than it, and `primary` lighter than in light mode, in the same hue family.
@@ -201,7 +202,7 @@ depends on the new theme's own neutrals, so the table gives three cases.
 | New theme's neutrals | Free in light | Free in dark | Free in both |
 |---|---|---|---|
 | Zinc, as `modern-neutral` | 80° to 88° | none | none |
-| Warm paper, as `paper` | 80° to 88° | none | none |
+| Paper neutrals, as `paper` | 80° to 88° | none | none |
 | Unlike every theme (best case) | 70° to 98° | 82° to 98°, 254° to 257° | 82° to 98° |
 <!-- theme-free-hues:end -->
 

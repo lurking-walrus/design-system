@@ -290,10 +290,10 @@ export function freeHues(primaries, neutrals = null, thresholds = THRESHOLDS) {
 	return { light: ranges(light), dark: ranges(dark), both: ranges(both) };
 }
 
-/** The neutrals the table is worked out for: a zinc theme's, a warm-paper theme's, none. */
+/** The neutrals the table is worked out for: a zinc theme's, `paper`'s, none. */
 const NEUTRAL_EXAMPLES = [
 	["Zinc, as `modern-neutral`", "modern-neutral"],
-	["Warm paper, as `paper`", "paper"],
+	["Paper neutrals, as `paper`", "paper"],
 	["Unlike every theme (best case)", null],
 ];
 

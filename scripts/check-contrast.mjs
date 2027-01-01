@@ -20,6 +20,7 @@ import {
 	scorePrimaryText,
 	scoreRing,
 	scoreStatus,
+	scoreStatusText,
 	scoreSwitch,
 	switchClasses,
 	scoreThemeMode,
@@ -67,6 +68,7 @@ for (const file of themeFiles) {
 		const gaps = KNOWN_GAPS[`${theme} ${mode}`] ?? {};
 		for (const r of [
 			...scorePrimaryText(tokens, gaps),
+			...scoreStatusText(tokens, gaps),
 			...scoreRing(tokens, gaps),
 			...scoreHover(tokens, hover, gaps),
 		]) {
@@ -217,7 +219,8 @@ const stateSection = `
 
 \`primary-text\` (the \`link\` button and thin primary strokes) on the surfaces it sits on,
 4.5:1; \`ring\`, 3:1; and the label of a hovered \`primary\` or \`destructive\` button, whose
-fill opacity is read from \`src/components/ui/button.tsx\`, 4.5:1. A "known gap" was under
+fill opacity is read from \`src/components/ui/button.tsx\`, 4.5:1; and \`destructive\` and
+\`warning\` as words on \`accent\`, 4.5:1. A "known gap" was under
 its threshold before it was measured; it may not get worse.
 
 | Theme | Mode | Pair | Ratio | Min | Result |

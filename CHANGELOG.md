@@ -17,8 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     darker `warning` with a near-white label, and a lighter, translucent-ink `overlay`.
   - Dark: the neutrals turn from warm brown to cool green-grey, with a darker `card` and
     `popover`, and new `success` and `warning` fills.
-  - Light `input` is a little darker, so that it is 3:1 on `secondary` too.
+  - `input` is a little stronger in both modes, so that it is 3:1 on `secondary` too.
+  - Light `accent` is a shade lighter and dark `destructive` a shade lighter, so that
+    `destructive` and `warning` words are 4.5:1 on `accent`.
   - The brand colour, light ink, radius and shadows are unchanged.
+- The contrast check measures `input` on `secondary`, and `destructive` and `warning` as
+  words on `accent`. Themes that miss them are recorded; their colours are unchanged.
 
 ## [0.22.0] - 2026-12-31
 
