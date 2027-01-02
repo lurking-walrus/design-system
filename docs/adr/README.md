@@ -36,7 +36,7 @@ Each record uses a short [MADR](https://adr.github.io/madr/)-style template:
 | 0005 | Use Drizzle ORM with Neon serverless Postgres | Superseded by ADR-0011 |
 | 0006 | Validate environment variables at the boundary | Superseded by ADR-0011 |
 | 0007 | Use next-safe-action for Server Actions | Superseded by ADR-0011 |
-| [0008](./0008-e2e-local-only.md) | Run Playwright E2E locally, not in CI | Accepted |
+| [0008](./0008-e2e-local-only.md) | Run Playwright E2E locally, not in CI | Superseded by ADR-0018 |
 | [0009](./0009-security-headers.md) | Set baseline HTTP security headers | Accepted |
 | 0010 | Unit test with Vitest in a Node environment | Superseded by ADR-0013 |
 | [0011](./0011-design-system-package.md) | Repurpose the repo as a distributable design-system package | Accepted |
@@ -46,3 +46,4 @@ Each record uses a short [MADR](https://adr.github.io/madr/)-style template:
 | [0015](./0015-typescript-7-and-tsdown.md) | TypeScript 7, and tsdown instead of tsup for the package build | Accepted |
 | [0016](./0016-pnpm-12.md) | Pin pnpm 12 via `packageManager` | Accepted |
 | [0017](./0017-node-for-consumers.md) | Ask consumers for Node 20, develop on Node 24 | Accepted |
+| [0018](./0018-e2e-on-every-pull-request.md) | Run the whole Playwright suite on every pull request | Accepted |

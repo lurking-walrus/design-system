@@ -1,6 +1,6 @@
 # ADR-0008: Run Playwright E2E locally, not in CI
 
-- Status: Accepted
+- Status: Superseded by ADR-0018
 - Date: 2026-06-19
 
 ## Context

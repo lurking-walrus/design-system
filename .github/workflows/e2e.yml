@@ -1,10 +1,7 @@
-name: Accessibility
+name: E2E
 
-# ADR-0008 keeps Playwright E2E out of the general CI run. This is the
-# dedicated, narrowly-scoped exception it anticipated: only the axe-core scan
-# in e2e/accessibility.spec.ts, not the full E2E suite, so it stays fast and
-# doesn't reopen the flake surface ADR-0008 was written to avoid. See
-# ADR-0014.
+# Every Playwright test in e2e/, the accessibility scan (ADR-0014) among them,
+# on every pull request: a merge can publish to the apps. See ADR-0018.
 on:
   pull_request:
   push:
@@ -16,8 +13,9 @@ permissions:
   contents: read
 
 jobs:
-  axe:
-    name: axe-core scan of /design-system
+  e2e:
+    name: Browser tests (Playwright)
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -33,8 +31,8 @@ jobs:
       - name: Install Playwright's Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run axe-core against the showcase (light + dark)
-        run: pnpm e2e e2e/accessibility.spec.ts
+      - name: Run the browser tests
+        run: pnpm e2e
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
