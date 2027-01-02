@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
-// Sizing, motion and colour scheme, as computed by a real browser. Local only (ADR-0008).
+// Sizing, motion and colour scheme, as computed by a real browser.
 
 async function open(page: Page, theme = "light") {
 	await page.addInitScript((value) => localStorage.setItem("theme", value), theme);

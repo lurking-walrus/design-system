@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-// What toasts need a real browser for: computed colours, real timers, focus and axe. Local only (ADR-0008).
+// What toasts need a real browser for: computed colours, real timers, focus and axe.
 
 async function open(page: Page, theme = "light") {
 	await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
@@ -311,12 +311,13 @@ test.describe("touch on a short phone", () => {
 		await expect(toasts(page).first()).toHaveCSS("touch-action", "pan-y");
 		const session = await page.context().newCDPSession(page);
 		const before = await list.evaluate((node) => node.scrollTop);
-		await session.send("Input.synthesizeScrollGesture", {
-			x: 120,
-			y: 200,
-			yDistance: 250,
-			gestureSourceType: "touch",
-		});
+		// Real touches: on Linux, Chromium never scrolls for a synthesized vertical gesture.
+		const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...touchPoints: object[]) =>
+			session.send("Input.dispatchTouchEvent", { type, touchPoints } as never);
+		await touch("touchStart", { x: 120, y: 200 });
+		for (let moved = 25; moved <= 250; moved += 25)
+			await touch("touchMove", { x: 120, y: 200 + moved });
+		await touch("touchEnd");
 		await expect.poll(() => list.evaluate((node) => node.scrollTop)).toBeLessThan(before - 100);
 		await expect(toasts(page)).toHaveCount(3);
 	});
