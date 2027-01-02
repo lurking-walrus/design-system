@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
-// What Field needs a real browser for: computed colours, label clicks and axe. Local only (ADR-0008).
+// What Field needs a real browser for: computed colours, label clicks and axe.
 
 async function open(page: Page, theme: string) {
 	await page.addInitScript((value) => localStorage.setItem("theme", value), theme);

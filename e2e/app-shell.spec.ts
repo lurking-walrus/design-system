@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 // The parts of AppShell that need a real layout: which of the column and the
-// sheet shows at each width, overflow, target sizes and focus. Local only (ADR-0008).
+// sheet shows at each width, overflow, target sizes and focus.
 
 const MOBILE = { width: 390, height: 844 };
 const DESKTOP = { width: 1280, height: 800 };

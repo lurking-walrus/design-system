@@ -233,7 +233,7 @@ with one above. That's asserted in CI, not just assumed:
 
 - **`@axe-core/playwright` scans the full showcase** (`/design-system`, every
   component, one page) in both light and dark on every PR
-  (`.github/workflows/accessibility.yml`, `e2e/accessibility.spec.ts`) — ARIA
+  (`.github/workflows/e2e.yml`, `e2e/accessibility.spec.ts`) — ARIA
   roles/labels/state, Dialog focus trapping, keyboard operability, landmark
   structure.
 - **Every theme's color tokens are checked for WCAG contrast**: all feels ×
@@ -366,7 +366,7 @@ pnpm dev            # run the component showcase at /design-system
 pnpm build          # build the package → dist/ (JS + .d.ts + styles.css + fonts)
 pnpm check:fix      # Biome lint + format
 pnpm test           # Vitest unit tests
-pnpm e2e            # Playwright (local)
+pnpm e2e            # Playwright (also on every pull request)
 pnpm check:contrast # Regenerate docs/accessibility/contrast.md after a token change
 pnpm themes:distance # How far apart the themes' primary colours are
 ```
